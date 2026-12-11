@@ -54,7 +54,7 @@ export function Rutas({ destino }: { destino: string }) {
           const Icono = r.icono;
           return (
           <li key={r.titulo} className="flex flex-col rounded-lg bg-esmeralda-suave p-6">
-            <span className="grid size-11 place-items-center rounded-full bg-background text-esmeralda"><Icono className="size-5" /></span>
+            <span className="mx-auto grid size-14 place-items-center rounded-full bg-background text-esmeralda"><Icono className="size-7" /></span>
             <h3 className="mt-3">{r.titulo}</h3>
             <p className="mt-2 flex-1 text-sm">{r.texto}</p>
             <Button asChild variant="esmeralda" className="mt-5 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight">
