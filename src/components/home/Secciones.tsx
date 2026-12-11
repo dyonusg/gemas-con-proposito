@@ -55,7 +55,7 @@ export function Rutas({ destino }: { destino: string }) {
             <span className="text-3xl" aria-hidden>{r.icono}</span>
             <h3 className="mt-3">{r.titulo}</h3>
             <p className="mt-2 flex-1 text-sm">{r.texto}</p>
-            <Button asChild variant={r.familias ? "rubi" : "esmeralda"} className="mt-5 h-auto min-h-11 w-full justify-center whitespace-normal py-2 text-center">
+            <Button asChild variant={r.familias ? "rubi" : "esmeralda"} className="mt-5 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight">
               {r.familias ? <Link to="/familias">{r.boton}<ArrowRight /></Link> : <Link to={destino}>{r.boton}<ArrowRight /></Link>}
             </Button>
           </li>
