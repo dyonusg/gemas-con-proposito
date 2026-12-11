@@ -4,8 +4,8 @@ import { PaginaLegal, Apartado } from "@/components/legal/Legal";
 import { Button } from "@/components/ui/button";
 import { cabecera } from "@/components/legal/head";
 
-import fotoDaniela from "@/assets/daniela_yonusg.jpg.asset.json";
-import fotoJuan from "@/assets/juan_escalante.jpg.asset.json";
+import fotoDaniela from "@/assets/daniela_yonusg_perfil.jpg.asset.json";
+import fotoJuan from "@/assets/juan_escalante_perfil.jpg.asset.json";
 
 type PersonaEquipo = { nombre: string; papel: string; motivo: string; foto?: string; linkedin?: string };
 const EQUIPO: PersonaEquipo[] = [
