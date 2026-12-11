@@ -23,6 +23,7 @@ export type Database = {
           usado_en: string | null
           usado_por: string | null
         }
+        ComputedFields: never
         Insert: {
           codigo: string
           correo?: string | null
@@ -52,6 +53,7 @@ export type Database = {
           proposito: string
           referencia: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entorno?: string
@@ -84,6 +86,7 @@ export type Database = {
           sentimiento: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acompanado?: string | null
           comentario?: string | null
@@ -106,17 +109,18 @@ export type Database = {
       }
       estados_usuario: {
         Row: {
-          estado: Json
+          estado: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          estado?: Json
+          estado?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          estado?: Json
+          estado?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -158,6 +162,7 @@ export type Database = {
           oracion_fuente: string | null
           pagina_libro: number | null
         }
+        ComputedFields: never
         Insert: {
           actividad_familia?: string | null
           cancion_titulo?: string | null
@@ -226,6 +231,7 @@ export type Database = {
           tipo: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           compartir?: string
           created_at?: string
@@ -266,6 +272,7 @@ export type Database = {
           leccion_hasta: number
           texto: string
         }
+        ComputedFields: never
         Insert: {
           fuente?: string | null
           id?: number
@@ -294,6 +301,7 @@ export type Database = {
           mentor_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alias?: string
           alias_normalizado?: string | null
@@ -329,6 +337,7 @@ export type Database = {
           reconocimiento: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confirmado?: boolean
           confirmado_por?: string | null
@@ -368,6 +377,7 @@ export type Database = {
           leccion_numero: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           estado?: string
@@ -400,6 +410,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -432,7 +443,7 @@ export type Database = {
         Returns: boolean
       }
       mis_acompanados: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           alias: string
           id: string
