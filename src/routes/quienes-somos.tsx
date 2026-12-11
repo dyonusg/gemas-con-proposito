@@ -11,7 +11,7 @@ import fotoJuan from "@/assets/juan_escalante_perfil.jpg.asset.json";
 type PersonaEquipo = { nombre: string; papel: string; motivo: string; foto?: string; linkedin?: string };
 const EQUIPO: PersonaEquipo[] = [
   { nombre: "Daniela Yonusg", papel: "Madre y experta en gestión del cambio en entornos IT con más de 12 años de experiencia", motivo: "Buscaba un espacio sencillo para cultivar cualidades con nuestros peques en casa y en el barrio.", foto: fotoDaniela.url, linkedin: "https://www.linkedin.com/in/dyonusg/" },
-  { nombre: "Juan Escalante", papel: "Director de tecnología con más de 15 años de experiencia en consultoría para banca y seguros", motivo: "Quería que otras familias tuvieran a mano lo que a nosotros nos costó encontrar.", foto: fotoJuan.url, linkedin: "https://www.linkedin.com/in/juanescalante22/" },
+  { nombre: "Juan Escalante", papel: "Padre y director de tecnología con más de 15 años de experiencia en consultoría para banca y seguros", motivo: "Quería que otras familias tuvieran a mano lo que a nosotros nos costó encontrar.", foto: fotoJuan.url, linkedin: "https://www.linkedin.com/in/juanescalante22/" },
 ];
 
 export const Route = createFileRoute("/quienes-somos")({
