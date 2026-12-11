@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { siguientePaso, contarDirigidos, esMenor, cumpleEdadMinima, MIN_AGE, puedeAccederPorEdad } from "./camino";
+import { siguientePaso, contarDirigidos, esMenor, cumpleEdadMinima, MIN_AGE, puedeAccederPorEdad, necesitaAvisoPermiso } from "./camino";
 
 describe("camino de colaborador a facilitador", () => {
   it("empieza por preparar los materiales", () => {
@@ -80,9 +80,16 @@ describe("edad mínima para crear cuenta", () => {
 
 describe("consentimiento para el acceso", () => {
   const hoy = new Date("2026-12-11T12:00:00");
-  it("a los 13 solo permite acceso con consentimiento", () => {
+  it("a los 13 una casilla no permite el acceso sin aceptación familiar verificada", () => {
     expect(puedeAccederPorEdad("2013-12-11", false, hoy)).toBe(false);
-    expect(puedeAccederPorEdad("2013-12-11", true, hoy)).toBe(true);
+    expect(puedeAccederPorEdad("2013-12-11", true, hoy)).toBe(false);
+  });
+  it("a los 13 permite el acceso con aceptación familiar verificada y consentimiento en papel", () => {
+    expect(puedeAccederPorEdad("2013-12-11", true, hoy, true)).toBe(true);
+    expect(puedeAccederPorEdad("2013-12-11", false, hoy, true)).toBe(false);
+  });
+  it("a los 14 mantiene el acceso actual sin exigir el nuevo correo familiar", () => {
+    expect(puedeAccederPorEdad("2012-12-11", true, hoy)).toBe(true);
   });
   it("no permite acceso antes de los 13 ni con consentimiento", () => {
     expect(puedeAccederPorEdad("2013-12-12", true, hoy)).toBe(false);
@@ -97,5 +104,18 @@ describe("consentimiento para el acceso", () => {
   it("no permite acceso con una fecha vacía o inválida", () => {
     expect(puedeAccederPorEdad("", true, hoy)).toBe(false);
     expect(puedeAccederPorEdad("inválida", true, hoy)).toBe(false);
+  });
+});
+
+describe("aviso único del permiso para acompañar", () => {
+  const hoy = new Date("2026-12-11T12:00:00");
+  it("se muestra de los 13 a los 15 años", () => {
+    for (const ano of [2013, 2012, 2011]) expect(necesitaAvisoPermiso(`${ano}-12-11`, false, hoy)).toBe(true);
+  });
+  it("no vuelve a aparecer después de leerlo", () => {
+    expect(necesitaAvisoPermiso("2012-12-11", true, hoy)).toBe(false);
+  });
+  it("no se muestra antes de los 13 ni desde los 16 ni con fechas inválidas", () => {
+    for (const fecha of ["2014-12-11", "2010-12-11", "", "inválida"]) expect(necesitaAvisoPermiso(fecha, false, hoy)).toBe(false);
   });
 });

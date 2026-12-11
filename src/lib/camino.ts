@@ -12,7 +12,9 @@ export function contarDirigidos(pasos: Partial<Record<PasoId, RegistroPaso>>) {
 
 /** Edad mínima para crear una cuenta. Cámbiala solo aquí. */
 export const MIN_AGE = 13;
-export const textoEdadMinima = () => `Para crear una cuenta necesitas tener al menos ${MIN_AGE} años. Las familias pueden usar /familias sin cuenta.`;
+export const textoEdadMinima = () => `Gemas es para personas de ${MIN_AGE} años en adelante. ¡Te esperamos dentro de poco! Mientras tanto, tu familia puede ver la gema de la semana sin cuenta.`;
+export const AVISO_PERMISO_FAMILIAR = "Para acompañar a los peques en un grupo necesitas además el permiso de tu familia. Quien coordina tu grupo te lo pedirá.";
+export const CONSENTIMIENTO_NO_DISPONIBLE = "Para empezar con 13 años necesitamos el consentimiento de tu familia por correo. Esta opción todavía no está disponible. No hemos enviado ningún correo de consentimiento.";
 
 /** Edad en años cumplidos en la fecha de referencia. */
 export function edad(fechaNacimiento: string, hoy: Date = new Date()): number {
@@ -33,9 +35,16 @@ export function esMenor(fechaNacimiento: string, hoy: Date = new Date()): boolea
   return hoy < cumple18;
 }
 
-/** El acceso requiere edad suficiente y consentimiento en papel si es menor. */
-export function puedeAccederPorEdad(fechaNacimiento: string, consentimiento: boolean, hoy: Date = new Date()): boolean {
-  return cumpleEdadMinima(fechaNacimiento, hoy) && (!esMenor(fechaNacimiento, hoy) || consentimiento);
+/** A los 13 una casilla no sustituye la aceptación familiar verificada. */
+export function puedeAccederPorEdad(fechaNacimiento: string, consentimiento: boolean, hoy: Date = new Date(), consentimientoFamiliarVerificado = false): boolean {
+  return cumpleEdadMinima(fechaNacimiento, hoy)
+    && (edad(fechaNacimiento, hoy) !== 13 || consentimientoFamiliarVerificado)
+    && (!esMenor(fechaNacimiento, hoy) || consentimiento);
+}
+
+export function necesitaAvisoPermiso(fechaNacimiento: string, visto: boolean, hoy: Date = new Date()): boolean {
+  const anos = edad(fechaNacimiento, hoy);
+  return !visto && anos >= 13 && anos <= 15;
 }
 
 import type { Compartir } from "./store";

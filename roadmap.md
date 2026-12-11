@@ -1,4 +1,8 @@
 # Tasks
+- [ ] Enable the age-13 family email consent flow, signed acceptance, guardian email/date retention, resend and deletion after 15 days; waiting for the owner’s email sending domain.
+- [x] Update privacy with the minimum age, planned guardian email/date retention and withdrawal contact, explicitly marking email consent as not yet enabled.
+- [x] Add under-13 pre-sign-in protection and the one-time family-permission notice; verify the preparatory age-13 block.
+- [ ] Complete post-sign-in cleanup of under-13 provisional identities and enforce pending-consent access in data permissions as part of the family-consent flow.
 - [x] Apply the requested copy consistency changes and verify FAQ, quiz, legal pages and home metadata.
 - [x] Allow account access from age 13, retain family consent for minors and check profile gating and privacy copy.
 - [x] Refresh «Quiénes somos» and verify collaboration links and the /donar redirect.

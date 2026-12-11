@@ -1,5 +1,5 @@
 import { Pendiente } from "@/components/legal/Legal";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { CalendarIcon } from "lucide-react";
 import { Shell } from "@/components/gemas/Shell";
@@ -8,7 +8,7 @@ import { FechaNacimiento, MESES } from "@/components/gemas/FechaNacimiento";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { actualizar, useGemas } from "@/lib/store";
-import { edad, esMenor, esCodigoMentor, cumpleEdadMinima, puedeAccederPorEdad, textoEdadMinima } from "@/lib/camino";
+import { edad, esMenor, esCodigoMentor, cumpleEdadMinima, puedeAccederPorEdad, textoEdadMinima, CONSENTIMIENTO_NO_DISPONIBLE } from "@/lib/camino";
 import { aliasValido } from "@/lib/cuenta";
 import { esperarGuardado } from "@/lib/nube";
 export const Route = createFileRoute("/_authenticated/perfil")({
@@ -40,7 +40,7 @@ function Perfil() {
     } catch { setAviso("No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."); }
     finally { setOcupado(false); }
   };
-  return <Shell nav={Boolean(e.alias && e.fechaNacimiento)}><h1 className="mt-5 text-3xl font-semibold">Tu perfil</h1>
+  return <Shell nav={Boolean(e.alias && e.fechaNacimiento && puedeAccederPorEdad(e.fechaNacimiento, e.consentimiento))}><h1 className="mt-5 text-3xl font-semibold">Tu perfil</h1>
     <form className="mt-5 space-y-4" onSubmit={guardar}>
       <ElegirRol valor={tipo} onChange={setTipo} />
       <label className="block text-sm font-bold">Elige un alias<input required minLength={2} maxLength={20} value={alias} onChange={(ev) => setAlias(ev.target.value)} placeholder="Por ejemplo: Rayo" className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 font-normal" /></label>
@@ -48,8 +48,9 @@ function Perfil() {
       <label className="block text-sm font-bold" htmlFor="nacimiento">Tu fecha de nacimiento</label>
       <Button id="nacimiento" type="button" variant="outline" className="h-12 w-full justify-start" aria-expanded={calendario} onClick={() => setCalendario(!calendario)}><CalendarIcon />{nacimiento ? `${dia} de ${(MESES[(mes ?? 1) - 1] ?? "").toLowerCase()} de ${ano}` : "Toca para elegir"}</Button>
       {calendario && <div className="rounded-2xl border-2 border-input bg-card p-3"><FechaNacimiento value={nacimiento} onChange={(v) => { setNacimiento(v); setCalendario(false); }} /></div>}
-      {!edadOk && <p role="alert" className="rounded-[8px] bg-ambar-suave p-3 text-sm">{textoEdadMinima()}</p>}
-      {menor && <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consiente} onChange={(ev) => setConsiente(ev.target.checked)} className="mt-1 size-5 accent-esmeralda" /><span>Mi madre, mi padre o la persona que me tutela ha firmado el consentimiento en papel para participar en Gemas.{edad(nacimiento) < 14 && <span className="mt-1 block">Incluye su consentimiento para el tratamiento de mis datos y para crear mi cuenta.</span>}{edad(nacimiento) < 16 && <span className="mt-1 block">También tengo su permiso para acompañar a niñas y niños.</span>}<span className="mt-1 block"><Pendiente>quién guarda ese consentimiento y cómo se solicita</Pendiente></span></span></label>}
+      {!edadOk && <div role="alert" className="rounded-[8px] bg-ambar-suave p-3 text-sm"><p>{textoEdadMinima()}</p><Link to="/familias" className="mt-2 inline-block font-bold underline">Ver la gema de la semana</Link></div>}
+      {edad(nacimiento) === 13 && <p role="status" className="rounded-xl bg-ambar-suave p-3 text-sm">{CONSENTIMIENTO_NO_DISPONIBLE}</p>}
+      {menor && edad(nacimiento) >= 14 && <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consiente} onChange={(ev) => setConsiente(ev.target.checked)} className="mt-1 size-5 accent-esmeralda" /><span>Mi madre, mi padre o la persona que me tutela ha firmado el consentimiento en papel para participar en Gemas.{edad(nacimiento) < 16 && <span className="mt-1 block">También tengo su permiso para acompañar a niñas y niños.</span>}<span className="mt-1 block"><Pendiente>quién guarda ese consentimiento y cómo se solicita</Pendiente></span></span></label>}
       {pideCodigo && <label className="block text-sm font-bold">Código de registro de mentor<input required value={codigo} onChange={(ev) => setCodigo(ev.target.value.toUpperCase())} placeholder="Por ejemplo: K7PX2QAB" className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 font-normal tracking-widest" /><span className="mt-1 block text-xs font-normal text-muted-foreground">Para ser mentor necesitas un código que te da la administración de Gemas. El código está reservado para el correo con el que entras y sirve una sola vez.</span></label>}
       {tipo !== "mentor" && <label className="block text-sm font-bold">Código de tu mentor (opcional)<input value={mentor} onChange={(ev) => setMentor(ev.target.value)} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-xs font-normal" /><span className="mt-1 block text-xs font-normal text-muted-foreground">Al vincularte, puede consultar tus avances y solo las reflexiones que compartas.</span></label>}
       {aviso && <p role="alert" className="rounded-xl bg-ambar-suave p-3 text-sm">{aviso}</p>}

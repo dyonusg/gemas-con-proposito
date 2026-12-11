@@ -1,7 +1,11 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { sincronizar } from "@/lib/nube";
-import { puedeAccederPorEdad } from "@/lib/camino";
+import { puedeAccederPorEdad, necesitaAvisoPermiso, AVISO_PERMISO_FAMILIAR } from "@/lib/camino";
+import { actualizar, useGemas } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { esperarGuardado } from "@/lib/nube";
+import { useState } from "react";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -12,7 +16,24 @@ export const Route = createFileRoute("/_authenticated")({
     const { data: perfil, error: perfilError } = await supabase.from("profiles").select("alias_normalizado, fecha_nacimiento, consentimiento_papel").eq("id", data.user.id).single();
     if (perfilError) throw perfilError;
     if ((!perfil.alias_normalizado || !perfil.fecha_nacimiento || !puedeAccederPorEdad(perfil.fecha_nacimiento, perfil.consentimiento_papel === true)) && location.pathname !== "/perfil") throw redirect({ to: "/perfil", replace: true });
-    return { uid: data.user.id };
+    return { uid: data.user.id, perfilCompleto: Boolean(perfil.alias_normalizado && perfil.fecha_nacimiento && puedeAccederPorEdad(perfil.fecha_nacimiento, perfil.consentimiento_papel === true)) };
   },
-  component: Outlet,
+  component: PantallasPrivadas,
 });
+
+function PantallasPrivadas() {
+  const { perfilCompleto } = Route.useRouteContext();
+  const e = useGemas();
+  const [ocupado, setOcupado] = useState(false);
+  if (perfilCompleto && necesitaAvisoPermiso(e.fechaNacimiento ?? "", e.avisoPermisoVisto)) return <main className="mx-auto min-h-screen max-w-md px-6 py-12">
+    <h1 className="text-2xl font-semibold">Antes de acompañar a un grupo</h1>
+    <p className="mt-4">{AVISO_PERMISO_FAMILIAR}</p>
+    <Button className="mt-6 w-full" disabled={ocupado} onClick={async () => {
+      setOcupado(true);
+      actualizar((s) => ({ ...s, avisoPermisoVisto: true }));
+      await esperarGuardado();
+      setOcupado(false);
+    }}>Entendido</Button>
+  </main>;
+  return <Outlet />;
+}

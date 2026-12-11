@@ -4,7 +4,10 @@ import { cabecera } from "@/components/legal/head";
 import { MIN_AGE } from "@/lib/camino";
 
 export const Route = createFileRoute("/privacidad")({
-  head: () => cabecera("/privacidad", "Política de privacidad", "Qué datos trata Gemas, para qué, durante cuánto tiempo y cómo ejercer tus derechos."),
+  head: () => {
+    const h = cabecera("/privacidad", "Política de privacidad", "Qué datos trata Gemas, para qué, durante cuánto tiempo y cómo ejercer tus derechos.");
+    return { ...h, meta: [...h.meta, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] };
+  },
   component: Privacidad,
 });
 
@@ -35,7 +38,9 @@ function Privacidad() {
         <p><Pendiente>plazos de conservación de cada dato</Pendiente></p>
       </Apartado>
       <Apartado titulo="Menores de edad">
-        <p>La edad mínima para crear una cuenta es de {MIN_AGE} años. Si tienes 13 años, tu madre, tu padre o la persona que te tutela debe consentir el tratamiento de tus datos antes de empezar. En España, a partir de los 14 años una persona puede consentir por sí misma el tratamiento de sus datos (art. 7 LOPDGDD). Para menores de 18 años se pide además el consentimiento en papel de su familia. Si tienes menos de 16 años, también necesitas su permiso para acompañar a niñas y niños.</p>
+        <p>La edad mínima para crear una cuenta es de {MIN_AGE} años. Con 13 años, necesitamos el consentimiento de tu madre, tu padre o la persona que ejerce la patria potestad o tutela antes de activar tu cuenta. Una casilla marcada por ti no sustituye ese consentimiento.</p>
+        <p>El proceso de consentimiento por correo todavía no está habilitado: por ahora, el acceso con 13 años permanece bloqueado y no recogemos el correo de tu familia. Cuando esté habilitado, de la persona que consienta guardaremos únicamente su correo y la fecha del consentimiento. Podrá retirarlo cuando quiera escribiendo a <a className="underline" href="mailto:hola@gemasconproposito.com">hola@gemasconproposito.com</a>.</p>
+        <p>En España, a partir de los 14 años una persona puede consentir por sí misma el tratamiento de sus datos (art. 7 LOPDGDD). Para menores de 18 años se mantiene el consentimiento en papel de su familia. Si tienes menos de 16 años, también necesitas su permiso para acompañar a niñas y niños.</p>
       </Apartado>
       <Apartado titulo="Tus derechos">
         <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <Pendiente>email</Pendiente>. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (<a className="underline" href="https://www.aepd.es" target="_blank" rel="noreferrer">www.aepd.es</a>).</p>
@@ -45,6 +50,8 @@ function Privacidad() {
       </Apartado>
       <Apartado titulo="Estadísticas de visitas">
         <p>Contamos estadísticas básicas de visitas para todas las personas que visitan la web: páginas visitadas, de dónde llegan, país, navegador, sistema operativo y tipo de dispositivo, tiempo en cada página, velocidad de carga, errores y los botones y enlaces en los que se pulsa. Este recuento no usa cookies, no guarda nada en tu dispositivo, no conserva direcciones IP y no te identifica. Los datos detallados se guardan 90 días y los resúmenes diarios, un año. Lovable recoge estos datos por nosotros; la <a className="underline" href="https://lovable.dev/privacy" target="_blank" rel="noreferrer">política de privacidad de Lovable</a> explica cómo los trata.</p>
+        <p>Registramos los clics para todas las personas que visitan la web, salvo si el navegador envía una señal de Control Global de Privacidad (GPC). Contamos estadísticas básicas de visitas para todas las personas: páginas visitadas, tiempo en cada página, velocidad de carga y errores. Esto no usa cookies ni te identifica.</p>
+        <p>Nuestro proveedor de alojamiento establece una cookie estrictamente necesaria. Hace que cada página que cargas proceda de la misma versión de la web. No contiene información sobre ti y caduca en un máximo de 7 días.</p>
         <p>Más detalle en la <Link to="/cookies" className="underline">política de cookies</Link>.</p>
       </Apartado>
       <Apartado titulo="Sin publicidad ni venta de datos">
