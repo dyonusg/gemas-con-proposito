@@ -20,7 +20,7 @@ const PREGUNTAS: [string, ReactNode][] = [
   ["¿De dónde viene el contenido?", <>Se inspira en programas educativos con años de experiencia, como el del Instituto Ruhí. Puedes ver el detalle en <Link to="/fuentes" className="underline">Fuentes y créditos</Link>.</>],
   ["¿Hay oraciones o contenido religioso?", "No hay oraciones. Cada sesión incluye una cita de inspiración de uno de los grandes educadores espirituales de la humanidad, como Buda, Jesús o Bahá'u'lláh, para reflexionar sobre la cualidad de la semana. Está abierto a familias de cualquier creencia."],
   ["¿Qué pasa con mis datos y los de los niños?", <>Solo guardamos lo necesario para tu cuenta: correo, alias, fecha de nacimiento, tu progreso y las reflexiones que escribas, que son privadas salvo que las compartas con tu mentor. No recogemos nombres, fotos ni datos de niñas y niños. Más información en la <Link to="/privacidad" className="underline">política de privacidad</Link>.</>],
-  ["¿Cuánto cuesta?", "Nada. Gemas es gratuita y sin ánimo de lucro."],
+  ["¿Cuánto cuesta?", "Nada para las familias ni para quien empieza: las sesiones, el camino y la tarjeta para familias son gratis y lo seguirán siendo. Más adelante habrá opciones de pago para colegios y entidades, y herramientas extra para facilitadores."],
 ];
 
 function Preguntas() {

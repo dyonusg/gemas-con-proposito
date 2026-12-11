@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, Heart, Share2, RotateCcw, Lock } from "lucide-react";
+import { ArrowRight, Share2, RotateCcw, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gema } from "./Gema";
 import { Reveal, useVisible } from "./Reveal";
@@ -12,7 +12,7 @@ export function Hero({ destino }: { destino: string }) {
     <section id="hero" className="relative bg-background">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-8 px-6 pt-8 pb-12 md:grid-cols-2 md:px-8 md:py-20">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-card">✨ Gratis · Sin ánimo de lucro · Para todas las familias</span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-card">✨ Gratis para familias · Sin publicidad · Para todas las familias</span>
           <h1 className="text-display mt-5">Ayuda a los peques a descubrir lo mejor que llevan dentro.</h1>
           <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan cualidades como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo y nunca solo.</p>
           <p className="mt-4 font-display text-lg italic text-amatista">Lo mejor de ti puede hacer brillar lo mejor de otros.</p>
@@ -290,8 +290,8 @@ export function FinalCTA({ destino }: { destino: string }) {
 export function SupportBlock() {
   return (
     <section id="quienes-somos" className="mx-auto flex max-w-5xl scroll-mt-20 flex-col items-start justify-between gap-4 px-6 py-10 md:flex-row md:items-center md:px-8">
-      <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Gemas es un proyecto educativo sin ánimo de lucro. Tu apoyo hace posibles los campus de verano e invierno, los grupos en los barrios, los libros y materiales para los peques y la mejora de la app.</p>
-      <Button asChild variant="outline" className="shrink-0"><Link to="/donar"><Heart />Apoyar Gemas</Link></Button>
+      <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Gemas es un proyecto educativo e independiente. Lo esencial es gratis para siempre para familias y para quien empieza, sin publicidad y sin vender datos. Acompañamos a personas que quieren crear espacios donde niñas y niños de 5 a 11 años descubren y cultivan sus cualidades.</p>
+      <Button asChild variant="outline" className="shrink-0"><Link to="/quienes-somos">Quiénes somos</Link></Button>
     </section>
   );
 }

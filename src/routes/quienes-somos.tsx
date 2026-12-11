@@ -3,13 +3,13 @@ import { PaginaLegal, Apartado, Pendiente } from "@/components/legal/Legal";
 import { cabecera } from "@/components/legal/head";
 
 export const Route = createFileRoute("/quienes-somos")({
-  head: () => cabecera("/quienes-somos", "Quiénes somos", "Gemas es un proyecto educativo, independiente y sin ánimo de lucro."),
+  head: () => cabecera("/quienes-somos", "Quiénes somos", "Gemas es un proyecto educativo e independiente. Lo esencial es gratis para siempre para familias y para quien empieza."),
   component: QuienesSomos,
 });
 
 function QuienesSomos() {
   return (
-    <PaginaLegal titulo="Quiénes somos" entradilla="Gemas es un proyecto educativo, independiente y sin ánimo de lucro. Acompañamos a personas que quieren crear espacios donde niñas y niños de 5 a 11 años descubren y cultivan sus cualidades.">
+    <PaginaLegal titulo="Quiénes somos" entradilla="Gemas es un proyecto educativo e independiente. Lo esencial es gratis para siempre para familias y para quien empieza, sin publicidad y sin vender datos. Acompañamos a personas que quieren crear espacios donde niñas y niños de 5 a 11 años descubren y cultivan sus cualidades.">
       <Apartado titulo="Por qué «Gemas»">
         <p>Partimos de una idea sencilla: cada niño es como una mina llena de gemas de valor incalculable, como la bondad, la paciencia o la generosidad. La educación las saca a la luz y las pule.</p>
       </Apartado>

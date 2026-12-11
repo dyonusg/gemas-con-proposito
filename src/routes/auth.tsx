@@ -75,6 +75,5 @@ function Autenticacion() {
       <Button variant="link" disabled={cargando} onClick={() => void pedirCodigo()}>Enviar un código nuevo</Button>
       <Button variant="link" disabled={cargando} onClick={() => { setCorreoEnviado(""); setCodigo(""); setAviso(""); }}>Cambiar correo</Button>
     </div> : <p className="mt-4 text-xs text-muted-foreground">Si es tu primera vez, al entrar elegirás si recorres el camino o acompañas a otras personas.</p>}
-    <Link to="/donar" className="mt-6 block rounded-lg bg-ambar-suave p-4 text-center text-sm font-bold">💛 ¿Quieres apoyar Gemas? Haz una donación, sin necesidad de cuenta</Link>
   </div>;
 }
