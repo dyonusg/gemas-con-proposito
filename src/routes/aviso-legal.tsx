@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PaginaLegal, Apartado, Pendiente } from "@/components/legal/Legal";
 import { cabecera } from "@/components/legal/head";
+import { EMAIL_CONTACTO, mailtoContacto } from "@/lib/contacto";
 
 export const Route = createFileRoute("/aviso-legal")({
   head: () => {
@@ -17,7 +18,7 @@ function AvisoLegal() {
         <p><Pendiente>nombre o entidad, NIF y dirección del titular</Pendiente></p>
       </Apartado>
       <Apartado titulo="Contacto">
-        <p><Pendiente>email de contacto</Pendiente></p>
+        <p><a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a></p>
       </Apartado>
       <Apartado titulo="Finalidad">
         <p>Gemas es un proyecto con finalidad educativa que acompaña a personas que quieren crear espacios donde niñas y niños de 5 a 11 años descubren y cultivan sus cualidades. El uso de la web es gratuito.</p>

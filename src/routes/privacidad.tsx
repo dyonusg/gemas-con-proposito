@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PaginaLegal, Apartado, Pendiente } from "@/components/legal/Legal";
 import { cabecera } from "@/components/legal/head";
 import { MIN_AGE } from "@/lib/camino";
+import { EMAIL_CONTACTO, mailtoContacto } from "@/lib/contacto";
 
 export const Route = createFileRoute("/privacidad")({
   head: () => {
@@ -24,7 +25,7 @@ function Privacidad() {
   return (
     <PaginaLegal titulo="Política de privacidad" entradilla="Conforme al Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).">
       <Apartado titulo="Responsable del tratamiento">
-        <p><Pendiente>nombre o entidad, NIF, dirección, email de contacto</Pendiente></p>
+        <p><Pendiente>nombre o entidad, NIF y dirección</Pendiente> Email de contacto: <a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a></p>
       </Apartado>
       <Apartado titulo="Qué datos tratamos, para qué y con qué base legal">
         <ul className="space-y-3">
@@ -39,11 +40,11 @@ function Privacidad() {
       </Apartado>
       <Apartado titulo="Menores de edad">
         <p>La edad mínima para crear una cuenta es de {MIN_AGE} años. Con 13 años, necesitamos el consentimiento de tu madre, tu padre o la persona que ejerce la patria potestad o tutela antes de activar tu cuenta. Una casilla marcada por ti no sustituye ese consentimiento.</p>
-        <p>El proceso de consentimiento por correo todavía no está habilitado: por ahora, el acceso con 13 años permanece bloqueado y no recogemos el correo de tu familia. Cuando esté habilitado, de la persona que consienta guardaremos únicamente su correo y la fecha del consentimiento. Podrá retirarlo cuando quiera escribiendo a <a className="underline" href="mailto:hola@gemasconproposito.com">hola@gemasconproposito.com</a>.</p>
+        <p>El proceso de consentimiento por correo todavía no está habilitado: por ahora, el acceso con 13 años permanece bloqueado y no recogemos el correo de tu familia. Cuando esté habilitado, de la persona que consienta guardaremos únicamente su correo y la fecha del consentimiento. Podrá retirarlo cuando quiera escribiendo a <a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a>.</p>
         <p>En España, a partir de los 14 años una persona puede consentir por sí misma el tratamiento de sus datos (art. 7 LOPDGDD). Para menores de 18 años se mantiene el consentimiento en papel de su familia. Si tienes menos de 16 años, también necesitas su permiso para acompañar a niñas y niños.</p>
       </Apartado>
       <Apartado titulo="Tus derechos">
-        <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <Pendiente>email</Pendiente>. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (<a className="underline" href="https://www.aepd.es" target="_blank" rel="noreferrer">www.aepd.es</a>).</p>
+        <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a>. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (<a className="underline" href="https://www.aepd.es" target="_blank" rel="noreferrer">www.aepd.es</a>).</p>
       </Apartado>
       <Apartado titulo="Encargados del tratamiento">
         <p>Para prestar el servicio trabajamos con: el proveedor de alojamiento y base de datos de la app; Google, si eliges entrar con tu cuenta de Google; y Google Fonts, que sirve las tipografías de la web y recibe la dirección IP del navegador al cargarlas. <Pendiente>confirmar lista</Pendiente></p>

@@ -50,5 +50,6 @@ use the editor.
 
 - Step ids `dinamica`/`manualidad` stay as-is (shown as Juego cooperativo/Manualidad) so saved progress and `progreso_pasos` rows keep working.
 - Legal/info pages share `src/components/legal/Legal.tsx` (`PaginaLegal`, `Pendiente` for missing data, never invented) and the global `PiePagina` rendered in `__root.tsx`, so every screen gets the same footer links.
+- The public contact address comes from `EMAIL_CONTACTO` and `mailtoContacto` in `src/lib/contacto.ts`; screens that show or link it read it there so a pending email marker can never come back.
 - Only technical cookies/storage are used, so there is no cookie banner; adding any non-essential tracker requires a reject-by-default banner first.
 - AI craft ideas come from `idearManualidad` (src/lib/manualidad.functions.ts, auth-required, Lovable AI Gateway, strict JSON validated by `esIdea`); liked crafts live in `manualidades_guardadas`, owner-only via RLS, written from the browser client.
