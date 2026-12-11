@@ -42,7 +42,7 @@ export const NIVELES: { nombre: string; texto: string; ganas: string; color: Col
 
 export const COMPANIA: { titulo: string; emoji: string; detras: string }[] = [
   { titulo: "Compañero de camino", emoji: "🤝", detras: "Preparáis y vivís los grupos juntos. Siempre hay alguien a tu lado." },
-  { titulo: "Mentor", emoji: "🌱", detras: "Un facilitador con experiencia que te acompaña y te anima." },
+  { titulo: "Mentor", emoji: "🌱", detras: "Una persona con experiencia que te acompaña, confirma cada paso y te anima." },
   { titulo: "Comunidad", emoji: "✨", detras: "Personas como tú, con ganas de aportar algo bueno." },
 ];
 

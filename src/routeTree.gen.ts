@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
+import { Route as CentrosRouteImport } from './routes/centros'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FamiliasRouteImport } from './routes/familias'
 import { Route as FuentesRouteImport } from './routes/fuentes'
@@ -53,6 +54,11 @@ const AuthRoute = AuthRouteImport.update({
 const AvisoLegalRoute = AvisoLegalRouteImport.update({
   id: '/aviso-legal',
   path: '/aviso-legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CentrosRoute = CentrosRouteImport.update({
+  id: '/centros',
+  path: '/centros',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CookiesRoute = CookiesRouteImport.update({
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/centros': typeof CentrosRoute
   '/cookies': typeof CookiesRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/centros': typeof CentrosRoute
   '/cookies': typeof CookiesRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/centros': typeof CentrosRoute
   '/cookies': typeof CookiesRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/aviso-legal'
+    | '/centros'
     | '/cookies'
     | '/familias'
     | '/fuentes'
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/aviso-legal'
+    | '/centros'
     | '/cookies'
     | '/familias'
     | '/fuentes'
@@ -313,6 +324,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/aviso-legal'
+    | '/centros'
     | '/cookies'
     | '/familias'
     | '/fuentes'
@@ -342,6 +354,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
+  CentrosRoute: typeof CentrosRoute
   CookiesRoute: typeof CookiesRoute
   FamiliasRoute: typeof FamiliasRoute
   FuentesRoute: typeof FuentesRoute
@@ -382,6 +395,13 @@ declare module '@tanstack/react-router' {
       path: '/aviso-legal'
       fullPath: '/aviso-legal'
       preLoaderRoute: typeof AvisoLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/centros': {
+      id: '/centros'
+      path: '/centros'
+      fullPath: '/centros'
+      preLoaderRoute: typeof CentrosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cookies': {
@@ -579,6 +599,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   AvisoLegalRoute: AvisoLegalRoute,
+  CentrosRoute: CentrosRoute,
   CookiesRoute: CookiesRoute,
   FamiliasRoute: FamiliasRoute,
   FuentesRoute: FuentesRoute,

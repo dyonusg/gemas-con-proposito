@@ -20,6 +20,7 @@ export function Hero({ destino }: { destino: string }) {
             <Button asChild size="lg" className="h-14 px-7 shadow-soft"><Link to={destino}>Empieza tu camino<ArrowRight /></Link></Button>
             <Button asChild size="lg" variant="outline" className="h-14 px-6"><a href="#sesion">¿Cómo es una sesión?</a></Button>
           </div>
+          <Link to="/familias" className="mt-4 inline-block text-sm font-semibold text-esmeralda underline-offset-4 hover:underline">¿Eres familia? Mira la gema de esta semana →</Link>
         </div>
         <div className="mx-auto w-full max-w-[340px] rounded-[2rem] border border-border bg-card p-6 shadow-card md:max-w-[400px]">
           <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Así es el camino</p>
@@ -33,6 +34,35 @@ export function Hero({ destino }: { destino: string }) {
             ))}
           </ol>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const BRILLOS = [
+  { emoji: "🧒", titulo: "El del peque", texto: "Descubre y practica una cualidad con una canción, una historia, un juego y una manualidad.", fondo: "bg-esmeralda-suave" },
+  { emoji: "🙋", titulo: "El de quien acompaña", texto: "Al preparar cada sesión, descubre también sus propias gemas y ve el efecto de lo que hace.", fondo: "bg-amatista-suave" },
+  { emoji: "🏡", titulo: "El de la familia", texto: "Recibe la gema de la semana y una idea sencilla para seguir viviéndola en casa.", fondo: "bg-rubi-suave" },
+];
+
+export function PorQueExiste() {
+  return (
+    <section id="por-que" className="bg-perla py-14">
+      <div className="mx-auto max-w-5xl px-6 md:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2>Cada peque es una mina llena de gemas</h2>
+          <p className="text-entradilla mt-3">La bondad, la paciencia, la generosidad, la veracidad… Esas gemas no brillan solas: hace falta alguien que se anime a acompañarlas. Gemas existe para que cualquier persona pueda dar ese paso, y no lo dé sola.</p>
+        </div>
+        <h3 className="mt-10 text-center">Cada sesión enciende tres brillos</h3>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {BRILLOS.map((b) => (
+            <li key={b.titulo} className="rounded-lg bg-blanco p-6 shadow-soft">
+              <span className={`grid size-12 place-items-center rounded-full text-2xl ${b.fondo}`} aria-hidden>{b.emoji}</span>
+              <h3 className="mt-3 font-display">{b.titulo}</h3>
+              <p className="mt-2 text-sm">{b.texto}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -74,7 +104,7 @@ const PASOS_SESION = [
   { titulo: "Canción", texto: "Cantar juntos para recordar la cualidad con alegría." },
   { titulo: "Historia", texto: "Un relato que da vida a la cualidad." },
   { titulo: "Juego cooperativo", texto: "Jugar colaborando, sin ganadores ni perdedores." },
-  { titulo: "Manualidad", texto: "Crear con las manos y llevarse un recuerdo." },
+  { titulo: "Manualidad", texto: "Crear con las manos un objeto que recuerda la cualidad y llevárselo a casa." },
 ];
 
 export function AsiEsUnaSesion() {
@@ -230,9 +260,12 @@ export function Empezando({ destino }: { destino: string }) {
   return (
     <section className="mx-auto max-w-3xl px-6 py-14 text-center md:px-8">
       <Reveal className="rounded-lg bg-esmeralda-suave p-8">
-        <h2>Estamos empezando</h2>
-        <p className="text-entradilla mx-auto mt-3 max-w-xl">Gemas está en su primer piloto. Sé de las primeras personas en recorrer el camino y ayúdanos a mejorarlo.</p>
-        <Button asChild size="lg" variant="esmeralda" className="mt-6 h-12 px-6"><Link to={destino}>Empezar el nivel 1<ArrowRight /></Link></Button>
+        <h2>Estamos empezando, y queremos hacerlo bien</h2>
+        <p className="text-entradilla mx-auto mt-3 max-w-xl">Gemas vive su primer piloto en un campus de invierno, del 18 de diciembre de 2026 al 7 de enero de 2027. Medimos lo que de verdad importa: cuántas personas siguen acompañando a los peques tres meses después. Pronto compartiremos los resultados.</p>
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button asChild size="lg" variant="esmeralda" className="h-12 px-6"><Link to={destino}>Empezar el nivel 1<ArrowRight /></Link></Button>
+          <Button asChild size="lg" variant="outline" className="h-12 px-6"><Link to="/centros">¿Eres un centro o una entidad?</Link></Button>
+        </div>
       </Reveal>
     </section>
   );
