@@ -40,7 +40,7 @@ export function Hero({ destino }: { destino: string }) {
 
 const RUTAS = [
   { icono: "🌱", titulo: "Quiero empezar a servir", texto: "No necesitas experiencia. Te enseñamos cómo es una sesión y empiezas por el nivel 1, con un compañero de camino y un mentor.", boton: "Empezar el nivel 1", familias: false },
-  { icono: "🎵", titulo: "Ya acompaño un grupo", texto: "Prepara la sesión de esta semana: cita, canción, historia, juego y dibujo en un solo lugar.", boton: "Preparar mi sesión", familias: false },
+  { icono: "🎵", titulo: "Ya acompaño un grupo", texto: "Prepara la sesión de esta semana: cita, canción, historia, juego y manualidad en un solo lugar.", boton: "Preparar mi sesión", familias: false },
   { icono: "🏡", titulo: "Soy madre o padre", texto: "Descubre la gema de la semana y una idea sencilla para seguirla en casa.", boton: "Ver la gema de la semana", familias: true },
   { icono: "🤝", titulo: "Acompaño a otras personas", texto: "Si eres mentor o coordinas varios grupos, vincula a quien acompañas y sigue sus avances.", boton: "Acompañar", familias: false },
 ];
@@ -71,7 +71,7 @@ const PASOS_SESION = [
   { titulo: "Canción", texto: "Cantar juntos para recordar la virtud con alegría." },
   { titulo: "Historia", texto: "Un relato que da vida a la virtud." },
   { titulo: "Juego cooperativo", texto: "Jugar colaborando, sin ganadores ni perdedores." },
-  { titulo: "Dibujo", texto: "Expresar lo vivido y llevarse un recuerdo." },
+  { titulo: "Manualidad", texto: "Crear con las manos y llevarse un recuerdo." },
 ];
 
 export function AsiEsUnaSesion() {

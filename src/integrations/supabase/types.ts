@@ -225,6 +225,51 @@ export type Database = {
         }
         Relationships: []
       }
+      manualidades_guardadas: {
+        Row: {
+          como_refuerza: string
+          created_at: string
+          id: string
+          leccion_numero: number | null
+          materiales: string[]
+          pasos: string[]
+          titulo: string
+          user_id: string
+          virtud: string
+        }
+        ComputedFields: never
+        Insert: {
+          como_refuerza: string
+          created_at?: string
+          id?: string
+          leccion_numero?: number | null
+          materiales?: string[]
+          pasos?: string[]
+          titulo: string
+          user_id: string
+          virtud: string
+        }
+        Update: {
+          como_refuerza?: string
+          created_at?: string
+          id?: string
+          leccion_numero?: number | null
+          materiales?: string[]
+          pasos?: string[]
+          titulo?: string
+          user_id?: string
+          virtud?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "manualidades_guardadas_leccion_numero_fkey"
+            columns: ["leccion_numero"]
+            isOneToOne: false
+            referencedRelation: "lecciones"
+            referencedColumns: ["numero"]
+          },
+        ]
+      }
       notas: {
         Row: {
           compartir: string

@@ -44,6 +44,7 @@ use the editor.
 - Mentor role requires a one-use code from codigos_mentor reserved for one email and redeemed via canjear_codigo_mentor (matches the JWT email); elegir_tipo refuses mentor otherwise; the responsable role is the admin who generates codes.
 - Donations are anonymous Stripe embedded checkouts (one-time or monthly) built with price_data in EUR from src/utils/payments.functions.ts; the signed webhook at /api/public/payments/webhook records paid one-time sessions and every paid monthly invoice in donaciones (admin-only read). Purpose and amount rules live in src/lib/donacion.ts with tests.
 
-- Step ids `dinamica`/`manualidad` stay as-is (shown as Juego cooperativo/Dibujo) so saved progress and `progreso_pasos` rows keep working.
+- Step ids `dinamica`/`manualidad` stay as-is (shown as Juego cooperativo/Manualidad) so saved progress and `progreso_pasos` rows keep working.
 - Legal/info pages share `src/components/legal/Legal.tsx` (`PaginaLegal`, `Pendiente` for missing data, never invented) and the global `PiePagina` rendered in `__root.tsx`, so every screen gets the same footer links.
 - Only technical cookies/storage are used, so there is no cookie banner; adding any non-essential tracker requires a reject-by-default banner first.
+- AI craft ideas come from `idearManualidad` (src/lib/manualidad.functions.ts, auth-required, Lovable AI Gateway, strict JSON validated by `esIdea`); liked crafts live in `manualidades_guardadas`, owner-only via RLS, written from the browser client.

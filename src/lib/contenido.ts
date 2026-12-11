@@ -8,7 +8,7 @@ export const PASOS: { id: PasoId; titulo: string; corto: string; descripcion: st
   { id: "cancion", titulo: "Canción", corto: "Canción", descripcion: "Cantar juntos llena el grupo de alegría y ayuda a recordar la virtud.", color: "bg-esmeralda text-blanco" },
   { id: "historia", titulo: "Historia", corto: "Historia", descripcion: "La historia da vida a la virtud y ayuda a imaginar cómo vivirla.", color: "bg-esmeralda text-blanco" },
   { id: "dinamica", titulo: "Juego cooperativo", corto: "Juego", descripcion: "Jugar colaborando permite practicar la virtud y aprender unos de otros.", color: "bg-esmeralda text-blanco" },
-  { id: "manualidad", titulo: "Dibujo", corto: "Dibujo", descripcion: "Dibujar y crear ayuda a expresar lo vivido y llevarse un recuerdo de la virtud.", color: "bg-esmeralda text-blanco" },
+  { id: "manualidad", titulo: "Manualidad", corto: "Manualidad", descripcion: "Crear con las manos ayuda a expresar lo vivido y llevarse a casa un recuerdo de la virtud.", color: "bg-esmeralda text-blanco" },
 ];
 
 export const RUHI = "https://www.ruhi.org/es/";

@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Volume2, ExternalLink, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ManualidadIA } from "@/components/gemas/ManualidadIA";
 import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Shell";
 import { PASOS, RUHI, PREGUNTAS_REFLEXION, type PasoId } from "@/lib/contenido";
 import { useLeccion, type Leccion } from "@/lib/leccion";
@@ -123,8 +124,8 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
         <Seccion titulo="Para el juego cooperativo">
           <Checklist texto={l.dinamica_materiales} vacio="Este juego no necesita materiales." />
         </Seccion>
-        <Seccion titulo="Para el dibujo">
-          <Checklist texto={l.manualidad_materiales} vacio="Este dibujo no necesita materiales." />
+        <Seccion titulo="Para la manualidad">
+          <Checklist texto={l.manualidad_materiales} vacio="Esta manualidad no necesita materiales." />
         </Seccion>
         <Seccion titulo="Antes de la sesión">
           <Pautas items={["Reúne los materiales unos días antes y guárdalos en una bolsa.", "Prepara un ejemplo terminado para enseñarlo.", "Cuenta los peques que vendrán y prepara material de sobra."]} />
@@ -178,8 +179,11 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
           <p className="rounded-lg bg-esmeralda-suave p-4 text-sm">{suavizar(l.manualidad_materiales)}</p>
         </Seccion>
       )}
-      <Seccion titulo="El dibujo paso a paso">
+      <Seccion titulo="La manualidad paso a paso">
         <Pautas items={m.pasos} />
+      </Seccion>
+      <Seccion titulo="¿Quieres otra idea?">
+        <ManualidadIA virtud={l.cualidad} explicacion={l.explicacion_virtud} leccion={l.numero} />
       </Seccion>
     </>
   );

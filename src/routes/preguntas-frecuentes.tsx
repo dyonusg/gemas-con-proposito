@@ -11,7 +11,7 @@ export const Route = createFileRoute("/preguntas-frecuentes")({
 });
 
 const PREGUNTAS: [string, ReactNode][] = [
-  ["¿Qué es un espacio de virtudes?", "Es un encuentro semanal con un pequeño grupo de niñas y niños de 5 a 11 años. En cada sesión se trabaja una virtud, como la bondad, la paciencia o la generosidad, con una cita de inspiración, una canción, una historia, un juego cooperativo y un dibujo."],
+  ["¿Qué es un espacio de virtudes?", "Es un encuentro semanal con un pequeño grupo de niñas y niños de 5 a 11 años. En cada sesión se trabaja una virtud, como la bondad, la paciencia o la generosidad, con una cita de inspiración, una canción, una historia, un juego cooperativo y una manualidad."],
   ["¿Necesito experiencia?", "No. Empiezas por el nivel 1, con un compañero de camino y un mentor."],
   ["¿Cuánto tiempo pide?", "Alrededor de una hora a la semana, más la preparación."],
   ["¿Tengo que ir a un campus?", "No. Es una forma de empezar; también puedes empezar en tu barrio con un mentor."],
