@@ -53,13 +53,13 @@ export function ElegirRol({ valor, onChange }: { valor: TipoUsuario; onChange: (
               onClick={() => onChange(id)}
               className={cn(
                 "flex w-full items-start gap-3 rounded-2xl border-2 p-3 text-left transition-colors",
-                activo ? "border-menta bg-menta-soft" : "border-border bg-card hover:border-coral",
+                activo ? "border-esmeralda bg-esmeralda-suave" : "border-border bg-card hover:border-rubi",
               )}
             >
               <span
                 className={cn(
                   "mt-0.5 grid size-9 shrink-0 place-items-center rounded-full",
-                  activo ? "bg-menta text-tinta" : "bg-muted text-muted-foreground",
+                  activo ? "bg-esmeralda text-blanco" : "bg-muted text-muted-foreground",
                 )}
               >
                 <Icon className="size-4" aria-hidden />
@@ -67,7 +67,7 @@ export function ElegirRol({ valor, onChange }: { valor: TipoUsuario; onChange: (
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
                   <span className="text-sm font-bold">{titulo}</span>
-                  {activo && <CheckCircle2 className="size-4 shrink-0 text-menta" aria-hidden />}
+                  {activo && <CheckCircle2 className="size-4 shrink-0 text-esmeralda" aria-hidden />}
                 </span>
                 <span className="mt-0.5 block text-xs font-bold text-muted-foreground">{para}</span>
                 <span className="mt-1 block text-sm leading-snug">{hace}</span>

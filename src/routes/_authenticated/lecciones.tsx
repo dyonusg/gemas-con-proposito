@@ -35,7 +35,7 @@ function Lecciones() {
               <Link
                 to="/preparar/$paso"
                 params={{ paso: p.id }}
-                className="flex items-center gap-4 rounded-[20px] bg-card p-3 pr-4 shadow-card"
+                className="flex items-center gap-4 rounded-lg bg-card p-3 pr-4 shadow-card"
               >
                 <span className={`grid size-11 shrink-0 place-items-center rounded-full font-display text-lg font-bold ${p.color}`}>{i + 1}</span>
                 <span className="flex-1">

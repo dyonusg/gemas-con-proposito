@@ -68,11 +68,11 @@ function Autenticacion() {
         <label className="text-sm font-bold">Código del correo<input type="text" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6,8}" minLength={6} maxLength={8} value={codigo} disabled={cargando} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-center text-2xl font-bold" /></label>}
       <Button type="submit" disabled={cargando}>{cargando ? "Un momento…" : correoEnviado ? "Confirmar y entrar" : "Enviar código"}</Button>
     </form>
-    {aviso && <p role="status" className="mt-3 rounded-xl bg-sol-soft p-3 text-sm">{aviso}</p>}
+    {aviso && <p role="status" className="mt-3 rounded-xl bg-ambar-suave p-3 text-sm">{aviso}</p>}
     {correoEnviado ? <div className="mt-2 grid gap-1">
       <Button variant="link" disabled={cargando} onClick={() => void pedirCodigo()}>Enviar un código nuevo</Button>
       <Button variant="link" disabled={cargando} onClick={() => { setCorreoEnviado(""); setCodigo(""); setAviso(""); }}>Cambiar correo</Button>
     </div> : <p className="mt-4 text-xs text-muted-foreground">Si es tu primera vez, al entrar elegirás si recorres el camino o acompañas a otras personas.</p>}
-    <Link to="/donar" className="mt-6 block rounded-[20px] bg-coral-soft p-4 text-center text-sm font-bold">💛 ¿Quieres apoyar Gemas? Haz una donación, sin necesidad de cuenta</Link>
+    <Link to="/donar" className="mt-6 block rounded-lg bg-rubi-suave p-4 text-center text-sm font-bold">💛 ¿Quieres apoyar Gemas? Haz una donación, sin necesidad de cuenta</Link>
   </div>;
 }

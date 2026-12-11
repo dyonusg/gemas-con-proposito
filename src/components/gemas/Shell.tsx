@@ -53,16 +53,16 @@ export function Shell({ children, nav = true }: { children: ReactNode; nav?: boo
       <main className={`flex-1 px-5 ${nav ? "pb-28" : "pb-10"}`}>{children}</main>
       {nav && (
         <nav className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-md px-4 pb-4">
-          <ul style={{ gridTemplateColumns: `repeat(${NAV.length}, minmax(0, 1fr))` }} className="grid rounded-3xl bg-tinta p-2 shadow-card">
+          <ul style={{ gridTemplateColumns: `repeat(${NAV.length}, minmax(0, 1fr))` }} className="grid rounded-3xl bg-mina p-2 shadow-card">
             {NAV.map(({ to, label, icon: Icon }) => (
               <li key={to}>
                 <Link
                   to={to}
                   {...(to === "/" ? { activeOptions: { exact: true } } : {})}
-                  className="flex flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-bold text-nube/70"
-                  activeProps={{ className: "bg-nube/10 text-sol" }}
+                  className="flex flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-bold text-perla/70"
+                  activeProps={{ className: "bg-perla/10 text-ambar" }}
                 >
-                  <Icon className="size-5" strokeWidth={2.2} />
+                  <Icon className="size-5" strokeWidth={1.75} />
                   {label}
                 </Link>
               </li>
@@ -77,7 +77,7 @@ export function Shell({ children, nav = true }: { children: ReactNode; nav?: boo
 export function Destello({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 28 28" className={className} aria-hidden>
-      <path d="M14,0 Q16,12 28,14 Q16,16 14,28 Q12,16 0,14 Q12,12 14,0 Z" className="fill-sol" />
+      <path d="M14,0 Q16,12 28,14 Q16,16 14,28 Q12,16 0,14 Q12,12 14,0 Z" className="fill-ambar" />
     </svg>
   );
 }

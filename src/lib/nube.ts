@@ -23,7 +23,7 @@ async function subir(uid: string, e: Estado, version: number) {
   if (version !== generacion || usuario !== uid) return;
   const { data, error: authError } = await supabase.auth.getUser();
   if (authError || data.user?.id !== uid || version !== generacion) return;
-  const { error } = await supabase.from("estados_usuario").upsert({ user_id: uid, estado: JSON.parse(JSON.stringify(e)) as Json, updated_at: new Date().toISOString() });
+  const { error } = await supabase.from("estados_usuario").upsert({ user_id: uid, estado: JSON.parse(JSON.stringify(e)) as NonNullable<Json>, updated_at: new Date().toISOString() });
   if (error) throw error;
   const filas = PASOS.filter((p) => e.pasos[p.id]?.dirigido).map((p) => ({ user_id: uid, paso: p.id, leccion_numero: e.leccionActual }));
   if (filas.length && e.tipo !== "mentor") {

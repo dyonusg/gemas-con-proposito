@@ -8,7 +8,7 @@ import { Hero, GemQuiz, PathMap, ImpactChain, Stories, NeverAlone, GemCollection
 const TITULO = "Gemas · Descubre tus personajes mientras acompañas a los peques";
 const DESC = "Para jóvenes de 15 a 25: un camino por niveles, gratis y a tu ritmo, para aprender a acompañar grupos de peques. Nunca vas solo: tienes compañero de camino, mentor y una comunidad.";
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [ { title: TITULO }, { name: "description", content: DESC }, { property: "og:title", content: TITULO }, { property: "og:description", content: DESC }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" } ] }),
+  head: () => ({ meta: [ { title: TITULO }, { name: "description", content: DESC }, { property: "og:title", content: TITULO }, { property: "og:description", content: DESC }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://gemas-con-proposito.lovable.app/og-gemas.png" }, { name: "twitter:image", content: "https://gemas-con-proposito.lovable.app/og-gemas.png" } ] }),
   component: Inicio,
 });
 
@@ -18,7 +18,7 @@ function Inicio() {
   return <div className="min-h-screen bg-background">
     <header className="sticky top-0 z-20 border-b border-border/60 bg-background/75 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 md:px-8">
-        <Link to="/" aria-label="Gemas, inicio"><img src={logo.url} alt="Gemas" className="h-8 w-auto md:h-10" /></Link>
+        <Link to="/" aria-label="Gemas, inicio"><img src={logo.url} alt="Gemas" className="h-9 w-auto md:h-10" /></Link>
         <nav className="hidden gap-6 text-sm font-bold md:flex"><a href="#camino">Cómo funciona</a><a href="#impacto">Impacto</a><a href="#historias">Historias</a></nav>
         <Button asChild variant="outline" size="sm"><Link to={destino}>{uid ? "Mi espacio" : "Entrar"}<ArrowRight /></Link></Button>
       </div>

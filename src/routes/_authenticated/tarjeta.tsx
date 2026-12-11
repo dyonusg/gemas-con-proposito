@@ -62,7 +62,7 @@ function TarjetaPage() {
       <p className="text-sm text-muted-foreground">Compártela con quien quieras desde tu móvil: WhatsApp, correo o la app que prefieras. Gemas nunca ve tus contactos.</p>
       <SelectorLeccion etiqueta="Gema de la tarjeta" />
 
-      <div className="mt-5 overflow-hidden rounded-[20px] bg-card shadow-card">
+      <div className="mt-5 overflow-hidden rounded-lg bg-card shadow-card">
         <div className="h-2 bg-gema" />
         <div className="p-5">
           <div className="flex items-center gap-2">
@@ -74,11 +74,11 @@ function TarjetaPage() {
           <p className="mt-2 text-sm"><strong>Canción:</strong> {L.cancion}</p>
           <p className="mt-2 text-sm"><strong>Idea para casa:</strong> {L.idea}</p>
           <label htmlFor="mensaje" className="mt-4 block text-sm font-bold">Un mensajito para las familias <span className="font-normal text-muted-foreground">(opcional)</span></label>
-          <textarea id="mensaje" value={mensaje} onChange={(ev) => setMensaje(ev.target.value)} rows={2} placeholder="Ej.: ¡gracias por acompañar a vuestros peques cada semana!" className="mt-2 w-full rounded-xl border-2 border-input bg-background p-3 text-sm outline-none focus:border-coral" />
+          <textarea id="mensaje" value={mensaje} onChange={(ev) => setMensaje(ev.target.value)} rows={2} placeholder="Ej.: ¡gracias por acompañar a vuestros peques cada semana!" className="mt-2 w-full rounded-xl border-2 border-input bg-background p-3 text-sm outline-none focus:border-rubi" />
         </div>
       </div>
       {enviada && (
-        <p className="mt-3 rounded-2xl bg-menta-soft p-3 text-sm font-bold">
+        <p className="mt-3 rounded-2xl bg-esmeralda-suave p-3 text-sm font-bold">
           {copiada ? "No se pudo abrir el compartir, pero la tarjeta está copiada: pégala donde quieras." : "¡Tarjeta lista! Elige a quién enviarla desde tu móvil."}
         </p>
       )}
@@ -86,11 +86,11 @@ function TarjetaPage() {
 
       <Seccion titulo="Tarjetas enviadas">
         {e.tarjetas.length === 0 ? (
-          <p className="rounded-[20px] border-2 border-dashed border-border p-4 text-sm text-muted-foreground">Todavía no has enviado ninguna.</p>
+          <p className="rounded-lg border-2 border-dashed border-border p-4 text-sm text-muted-foreground">Todavía no has enviado ninguna.</p>
         ) : (
           <ul className="space-y-2">
             {e.tarjetas.map((t) => (
-              <li key={t.id} className="flex items-center justify-between rounded-[20px] bg-card p-4 shadow-card">
+              <li key={t.id} className="flex items-center justify-between rounded-lg bg-card p-4 shadow-card">
                 <span><strong>{t.virtud}</strong><span className="block text-xs text-muted-foreground">{t.fecha}</span></span>
                 <button
                   type="button"
@@ -102,7 +102,7 @@ function TarjetaPage() {
                       tarjetas: s.tarjetas.map((x) => (x.id === t.id ? { ...x, estado: x.estado === "reenviada" ? "enviada" : "reenviada" } : x)),
                     }))
                   }
-                  className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${t.estado === "reenviada" ? "bg-menta" : "bg-sol-soft"}`}
+                  className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${t.estado === "reenviada" ? "bg-esmeralda text-blanco" : "bg-ambar-suave"}`}
                 >
                   {t.estado === "reenviada" ? "Reenviada" : "Enviada"}
                 </button>

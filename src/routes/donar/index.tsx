@@ -52,7 +52,7 @@ function Donar() {
               <div className="space-y-2" role="radiogroup">
                 {PROPOSITOS.map((p) => (
                   <button key={p.id} type="button" role="radio" aria-checked={proposito === p.id} onClick={() => setProposito(p.id)}
-                    className={`w-full rounded-[20px] border-2 p-4 text-left ${proposito === p.id ? "border-coral bg-coral-soft" : "border-border bg-card"}`}>
+                    className={`w-full rounded-lg border-2 p-4 text-left ${proposito === p.id ? "border-rubi bg-rubi-suave" : "border-border bg-card"}`}>
                     <span className="block font-bold">{p.titulo}</span>
                     <span className="text-xs text-muted-foreground">{p.descripcion}</span>
                   </button>
@@ -61,15 +61,15 @@ function Donar() {
             </Seccion>
             <Seccion titulo="¿Con qué frecuencia?">
               <div className="grid grid-cols-2 gap-2">
-                <Button type="button" variant={!mensual ? "menta" : "soft"} aria-pressed={!mensual} onClick={() => setMensual(false)}>Una vez</Button>
-                <Button type="button" variant={mensual ? "menta" : "soft"} aria-pressed={mensual} onClick={() => setMensual(true)}>Cada mes</Button>
+                <Button type="button" variant={!mensual ? "esmeralda" : "soft"} aria-pressed={!mensual} onClick={() => setMensual(false)}>Una vez</Button>
+                <Button type="button" variant={mensual ? "esmeralda" : "soft"} aria-pressed={mensual} onClick={() => setMensual(true)}>Cada mes</Button>
               </div>
               {mensual && <p className="mt-2 text-xs text-muted-foreground">Se cobrará cada mes. Puedes pedir que la cancelemos en cualquier momento respondiendo al correo del recibo.</p>}
             </Seccion>
             <Seccion titulo="¿Cuánto quieres donar?">
               <div className="grid grid-cols-4 gap-2">
-                {IMPORTES.map((v) => <Button key={v} type="button" variant={importe === v ? "menta" : "soft"} aria-pressed={importe === v} onClick={() => setImporte(v)}>{v} €</Button>)}
-                <Button type="button" variant={importe === "otro" ? "menta" : "soft"} aria-pressed={importe === "otro"} onClick={() => setImporte("otro")}>Otro</Button>
+                {IMPORTES.map((v) => <Button key={v} type="button" variant={importe === v ? "esmeralda" : "soft"} aria-pressed={importe === v} onClick={() => setImporte(v)}>{v} €</Button>)}
+                <Button type="button" variant={importe === "otro" ? "esmeralda" : "soft"} aria-pressed={importe === "otro"} onClick={() => setImporte("otro")}>Otro</Button>
               </div>
               {importe === "otro" && (
                 <label className="mt-3 block text-sm font-bold">Importe en euros (mínimo 1 €)
@@ -85,7 +85,7 @@ function Donar() {
             <div className="mb-3 flex flex-wrap items-center gap-3">
               <Button variant="soft" size="sm" onClick={() => setPagando(false)}>← Cambiar donación</Button>
             </div>
-            {error && <p role="alert" className="mb-3 rounded-xl bg-sol-soft p-3 text-sm">No se pudo iniciar el pago: {error}</p>}
+            {error && <p role="alert" className="mb-3 rounded-xl bg-ambar-suave p-3 text-sm">No se pudo iniciar el pago: {error}</p>}
             <EmbeddedCheckoutProvider stripe={getStripe()} options={{ fetchClientSecret }}>
               <EmbeddedCheckout />
             </EmbeddedCheckoutProvider>

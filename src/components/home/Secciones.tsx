@@ -16,7 +16,7 @@ export function Hero({ destino }: { destino: string }) {
           <h1 className="mt-5 text-[40px] font-bold leading-[1.05] md:text-6xl">Lo mejor de ti puede hacer brillar lo mejor de otros.</h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed md:text-lg">Cada peque lleva dentro un montón de cualidades esperando brillar… y tú puedes ayudarle a descubrirlas. Subes nivel a nivel, misión a misión, aprendiendo a acompañar grupos de peques. Por el camino descubrirás lo mejor de ti, y entre todos armamos un mundo más bonito y más bondadoso.</p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
-            <Button asChild size="lg" className="h-14 px-7 text-base shadow-pop"><Link to={destino}>¡Empieza tu camino!<ArrowRight /></Link></Button>
+            <Button asChild size="lg" className="h-14 px-7 text-base shadow-soft"><Link to={destino}>¡Empieza tu camino!<ArrowRight /></Link></Button>
             <a href="#camino" className="text-sm font-bold underline underline-offset-4">¿Cómo funciona?</a>
           </div>
           <p className="mt-3 text-sm font-bold text-muted-foreground">Gratis · A tu ritmo · Siempre acompañado</p>
@@ -25,10 +25,10 @@ export function Hero({ destino }: { destino: string }) {
           <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Así se juega</p>
           <ol className="mt-4 space-y-3">
             {NIVELES.map((n, i) => (
-              <li key={n.nombre} className={`flex items-center gap-3 rounded-2xl p-2.5 ${i === 0 ? "bg-menta-soft" : "bg-background"}`}>
+              <li key={n.nombre} className={`flex items-center gap-3 rounded-2xl p-2.5 ${i === 0 ? "bg-esmeralda-suave" : "bg-background"}`}>
                 <Gema color={n.color} apagada={i > 1} className="size-10 shrink-0" />
                 <div className="min-w-0 flex-1"><p className="text-sm font-bold">Nivel {i + 1} · {n.nombre}</p><p className="truncate text-xs text-muted-foreground">{n.texto}</p></div>
-                {i === 0 && <span className="rounded-full bg-menta px-2 py-0.5 text-[10px] font-bold">Empiezas aquí</span>}
+                {i === 0 && <span className="rounded-full bg-esmeralda px-2 py-0.5 text-[10px] font-bold text-blanco">Empiezas aquí</span>}
               </li>
             ))}
           </ol>
@@ -44,17 +44,17 @@ function tarjetaStories(nombre: string, frase: string): Promise<Blob | null> {
   const css = getComputedStyle(document.documentElement);
   const v = (n: string) => css.getPropertyValue(n).trim();
   const g = x.createLinearGradient(0, 0, 1080, 1920);
-  g.addColorStop(0, v("--menta")); g.addColorStop(0.45, v("--sol")); g.addColorStop(0.75, v("--coral")); g.addColorStop(1, v("--lavanda"));
+  g.addColorStop(0, v("--esmeralda")); g.addColorStop(0.45, v("--ambar")); g.addColorStop(0.75, v("--gema-coral")); g.addColorStop(1, v("--amatista"));
   x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
-  x.fillStyle = v("--nube"); x.beginPath(); x.roundRect(90, 520, 900, 880, 60); x.fill();
-  x.fillStyle = v("--tinta"); x.textAlign = "center";
-  x.font = "bold 56px 'Nunito', sans-serif"; x.fillText("Mi personaje es", 540, 700);
-  x.font = "bold 110px 'Baloo 2', sans-serif"; x.fillText(nombre, 540, 860);
-  x.font = "48px 'Nunito', sans-serif";
+  x.fillStyle = v("--blanco"); x.beginPath(); x.roundRect(90, 520, 900, 880, 60); x.fill();
+  x.fillStyle = v("--mina"); x.textAlign = "center";
+  x.font = "bold 56px 'Figtree', sans-serif"; x.fillText("Mi personaje es", 540, 700);
+  x.font = "600 104px 'Fraunces', Georgia, serif"; x.fillText(nombre, 540, 860);
+  x.font = "48px 'Figtree', sans-serif";
   const palabras = frase.split(" "); let linea = ""; let y = 1010;
   for (const p of palabras) { if (x.measureText(linea + p).width > 760) { x.fillText(linea, 540, y); linea = ""; y += 66; } linea += p + " "; }
   x.fillText(linea, 540, y);
-  x.font = "bold 52px 'Baloo 2', sans-serif"; x.fillText("¡Descubre el tuyo en Gemas! ✨", 540, 1700);
+  x.font = "600 50px 'Fraunces', Georgia, serif"; x.fillText("¡Descubre el tuyo en Gemas! ✨", 540, 1700);
   return new Promise((r) => c.toBlob(r, "image/png"));
 }
 
@@ -77,7 +77,7 @@ export function GemQuiz({ destino }: { destino: string }) {
   return (
     <section id="descubre" className="mx-auto max-w-3xl px-6 py-14 md:px-8">
       <Reveal className="text-center">
-        <p className="text-xs font-bold uppercase tracking-wide text-menta">Minijuego · 30 segundos</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-esmeralda">Minijuego · 30 segundos</p>
         <h2 className="mt-2 text-3xl font-bold md:text-4xl">¡Descubre tu personaje!</h2>
         <p className="mt-2 text-muted-foreground">Tres preguntas, medio minuto y cero registro. A ver cuál te toca.</p>
       </Reveal>
@@ -85,18 +85,18 @@ export function GemQuiz({ destino }: { destino: string }) {
         {!terminado && actual ? (
           <div key={respuestas.length} className="animate-pop">
             <div className="flex gap-1.5" aria-label={`Pregunta ${respuestas.length + 1} de ${QUIZ.length}`}>
-              {QUIZ.map((_, i) => <span key={i} className={`h-2 flex-1 rounded-full ${i <= respuestas.length ? "bg-menta" : "bg-muted"}`} />)}
+              {QUIZ.map((_, i) => <span key={i} className={`h-2 flex-1 rounded-full ${i <= respuestas.length ? "bg-esmeralda" : "bg-muted"}`} />)}
             </div>
             <h3 className="mt-5 text-xl font-bold md:text-2xl">{actual.pregunta}</h3>
             <div className="mt-5 grid gap-3">
               {actual.opciones.map((o) => (
-                <button key={o.texto} type="button" onClick={() => setRespuestas([...respuestas, o.gema])} className="rounded-2xl border-2 border-border bg-background p-4 text-left font-bold transition hover:-translate-y-0.5 hover:border-menta focus-visible:border-menta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{o.texto}</button>
+                <button key={o.texto} type="button" onClick={() => setRespuestas([...respuestas, o.gema])} className="rounded-2xl border-2 border-border bg-background p-4 text-left font-bold transition hover:-translate-y-0.5 hover:border-esmeralda focus-visible:border-esmeralda focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{o.texto}</button>
               ))}
             </div>
           </div>
         ) : (
           <div className="relative animate-pop text-center">
-            <div className="confeti" aria-hidden>{Array.from({ length: 14 }).map((_, i) => <i key={i} style={{ left: `${(i * 7.3) % 100}%`, animationDelay: `${(i % 5) * 0.12}s` }} className={["bg-coral", "bg-sol", "bg-menta", "bg-lavanda"][i % 4]} />)}</div>
+            <div className="confeti" aria-hidden>{Array.from({ length: 14 }).map((_, i) => <i key={i} style={{ left: `${(i * 7.3) % 100}%`, animationDelay: `${(i % 5) * 0.12}s` }} className={["bg-rubi", "bg-ambar", "bg-esmeralda", "bg-amatista"][i % 4]} />)}</div>
             <Gema color={ganadora.color} className="brillo mx-auto size-24" />
             <p className="mt-4 text-sm font-bold text-muted-foreground">¡Redoble de tambores… tu personaje es!</p>
             <h3 className="text-3xl font-bold">{nombreGema(ganadora.nombre)}</h3>
@@ -124,7 +124,7 @@ function Nivel({ n, i }: { n: (typeof NIVELES)[number]; i: number }) {
         <p className="text-xs font-bold uppercase text-muted-foreground">Nivel {i + 1}</p>
         <h3 className="text-xl font-bold">{n.nombre}</h3>
         <p className="mt-1 text-sm leading-relaxed">{n.texto}</p>
-        <span className="mt-2 inline-block rounded-full bg-menta-soft px-2.5 py-1 text-xs font-bold">🔓 {n.ganas}</span>
+        <span className="mt-2 inline-block rounded-full bg-esmeralda-suave px-2.5 py-1 text-xs font-bold">🔓 {n.ganas}</span>
       </div>
     </li>
   );
@@ -171,7 +171,7 @@ export function ImpactChain() {
             <div className="onda relative flex size-20 flex-col items-center justify-center rounded-full bg-card shadow-card md:size-24" style={{ animationDelay: `${i * 0.5}s` }}>
               <span className="text-2xl" aria-hidden>{e}</span><span className="text-xs font-bold">{t}</span>
             </div>
-            {i < cadena.length - 1 && <ArrowRight className="size-5 text-coral" aria-hidden />}
+            {i < cadena.length - 1 && <ArrowRight className="size-5 text-rubi" aria-hidden />}
           </div>
         ))}
       </Reveal>
@@ -196,7 +196,7 @@ export function Stories() {
         {HISTORIAS.map((h) => { const g = gemaPorId(h.gema); return (
           <li key={h.nombre} className="flex aspect-[9/14] w-60 shrink-0 snap-center flex-col justify-between rounded-[2rem] bg-card p-5 shadow-card">
             <div className="flex items-center gap-3">
-              <span className="flex size-12 items-center justify-center rounded-full bg-gema font-display text-xl font-bold">{h.nombre[0]}</span>
+              <span className="flex size-12 items-center justify-center rounded-full bg-amatista font-display text-xl font-bold text-blanco">{h.nombre[0]}</span>
               <div><p className="font-bold">{h.nombre}, {h.edad}</p><p className="text-xs text-muted-foreground">{h.ciudad}</p></div>
             </div>
             <p className="font-display text-xl font-bold leading-snug">“{h.frase}”</p>
@@ -218,7 +218,7 @@ export function NeverAlone() {
           <button key={c.titulo} type="button" aria-pressed={girada === i} onClick={() => setGirada(girada === i ? null : i)} className="h-44 rounded-3xl perspective-[900px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <span className={`relative block size-full transition-transform duration-500 transform-3d ${girada === i ? "rotate-y-180" : ""}`}>
               <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl bg-card border border-border backface-hidden"><span className="text-4xl" aria-hidden>{c.emoji}</span><span className="text-lg font-bold">{c.titulo}</span></span>
-              <span className="absolute inset-0 flex items-center justify-center rounded-3xl bg-tinta p-6 text-center font-bold text-nube backface-hidden rotate-y-180">{c.detras}</span>
+              <span className="absolute inset-0 flex items-center justify-center rounded-3xl bg-mina p-6 text-center font-bold text-perla backface-hidden rotate-y-180">{c.detras}</span>
             </span>
           </button>
         ))}
@@ -231,18 +231,18 @@ export function GemCollection() {
   const [abierta, setAbierta] = useState<string | null>(null);
   const actual = GEMAS.find((g) => g.id === abierta);
   return (
-    <section className="bg-tinta py-14 text-nube">
+    <section className="bg-mina py-14 text-perla">
       <div className="mx-auto max-w-5xl px-6 md:px-8">
         <Reveal className="text-center"><h2 className="text-3xl font-bold md:text-4xl">¡Aquí se desbloquean los personajes!</h2></Reveal>
         <div className="mt-8 grid grid-cols-5 gap-3 md:gap-5">
           {GEMAS.map((g) => (
-            <button key={g.id} type="button" onClick={() => setAbierta(g.id)} onMouseEnter={() => setAbierta(g.id)} aria-label={`${g.nombre}: ${g.desbloqueo}`} className={`group flex aspect-square flex-col items-center justify-center rounded-2xl bg-nube/5 transition hover:bg-nube/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sol ${abierta === g.id ? "bg-nube/15" : ""}`}>
+            <button key={g.id} type="button" onClick={() => setAbierta(g.id)} onMouseEnter={() => setAbierta(g.id)} aria-label={`${g.nombre}: ${g.desbloqueo}`} className={`group flex aspect-square flex-col items-center justify-center rounded-2xl bg-perla/5 transition hover:bg-perla/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar ${abierta === g.id ? "bg-perla/15" : ""}`}>
               <Gema color={g.color} apagada={abierta !== g.id} className="size-8 transition group-hover:scale-110 md:size-12" />
               {abierta !== g.id && <Lock className="mt-1 size-3 opacity-50" aria-hidden />}
             </button>
           ))}
         </div>
-        <p className="mt-6 min-h-12 text-center" aria-live="polite">{actual ? <><b className="text-sol">{actual.nombre}</b> · {actual.desbloqueo}</> : "Toca un personaje y te contamos cómo se desbloquea."}</p>
+        <p className="mt-6 min-h-12 text-center" aria-live="polite">{actual ? <><b className="text-ambar">{actual.nombre}</b> · {actual.desbloqueo}</> : "Toca un personaje y te contamos cómo se desbloquea."}</p>
       </div>
     </section>
   );
@@ -250,12 +250,12 @@ export function GemCollection() {
 
 export function FinalCTA({ destino }: { destino: string }) {
   return (
-    <section className="relative overflow-hidden bg-sol-soft px-6 py-16 text-center">
+    <section className="relative overflow-hidden bg-ambar-suave px-6 py-16 text-center">
       <div className="particulas" aria-hidden>{Array.from({ length: 10 }).map((_, i) => <i key={i} style={{ left: `${i * 10 + 4}%`, animationDelay: `${i * 0.7}s` }} />)}</div>
       <div className="relative mx-auto max-w-xl">
         <h2 className="text-3xl font-bold md:text-4xl">Tus ganas de aportar ya son un comienzo.</h2>
         <p className="mt-3 text-lg font-bold">Vengas de donde vengas, aquí hay un sitio para ti. Ven como eres.</p>
-        <Button asChild size="lg" variant="outline" className="mt-7 h-14 border-tinta bg-tinta px-8 text-base text-nube hover:bg-tinta/90 hover:text-nube"><Link to={destino}>¡Empezar el nivel 1!<ArrowRight /></Link></Button>
+        <Button asChild size="lg" variant="outline" className="mt-7 h-14 border-mina bg-mina px-8 text-base text-perla hover:bg-mina/90 hover:text-perla"><Link to={destino}>¡Empezar el nivel 1!<ArrowRight /></Link></Button>
       </div>
     </section>
   );
@@ -280,7 +280,7 @@ export function CtaFlotante({ destino }: { destino: string }) {
   }, []);
   return (
     <div className={`fixed inset-x-4 bottom-4 z-30 transition md:hidden ${ver ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`}>
-      <Button asChild size="lg" className="h-14 w-full text-base shadow-pop"><Link to={destino}>¡Empieza tu camino!<ArrowRight /></Link></Button>
+      <Button asChild size="lg" className="h-14 w-full text-base shadow-soft"><Link to={destino}>¡Empieza tu camino!<ArrowRight /></Link></Button>
     </div>
   );
 }

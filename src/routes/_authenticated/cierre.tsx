@@ -40,54 +40,54 @@ function Cierre() {
 
       {e.encuesta ? (
         <>
-          <div className="mt-5 rounded-[20px] bg-tinta p-5 text-nube shadow-card">
+          <div className="mt-5 rounded-lg bg-mina p-5 text-perla shadow-card">
             <Destello className="size-8" />
             {quiereSeguir ? (
               <>
                 <h2 className="mt-2 text-2xl font-bold">Te va a escribir tu coordinador</h2>
-                <p className="mt-1 text-sm text-nube/80">
+                <p className="mt-1 text-sm text-perla/80">
                   El responsable del campus avisará al coordinador de tu zona. Te invitará en persona a servir en un grupo cerca de casa{e.encuesta.seguir.includes("compañero") ? `, junto a ${e.pareja} si es posible` : ""}.
                 </p>
               </>
             ) : (
               <>
                 <h2 className="mt-2 text-2xl font-bold">Gracias por servir</h2>
-                <p className="mt-1 text-sm text-nube/80">Cuando quieras volver, la puerta está abierta.</p>
+                <p className="mt-1 text-sm text-perla/80">Cuando quieras volver, la puerta está abierta.</p>
               </>
             )}
           </div>
           {omitida && (
-            <button onClick={() => actualizar((s) => ({ ...s, encuesta: null }))} className="mt-4 w-full text-center text-sm font-bold text-coral underline">
+            <button onClick={() => actualizar((s) => ({ ...s, encuesta: null }))} className="mt-4 w-full text-center text-sm font-bold text-rubi underline">
               ¿Al final te animas? Responder la encuesta
             </button>
           )}
-          <a href="https://www.bahai.es/contacto/" target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-between rounded-[20px] border-2 border-border bg-card p-4 text-sm font-bold">
+          <a href="https://www.bahai.es/contacto/" target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-between rounded-lg border-2 border-border bg-card p-4 text-sm font-bold">
             ¿Prefieres escribirnos tú? Contacta aquí <ExternalLink className="size-4" />
           </a>
         </>
       ) : (
         <Seccion titulo="Encuesta corta" extra={<span className="text-xs font-bold text-muted-foreground">Opcional</span>}>
-          <div className="space-y-5 rounded-[20px] bg-card p-5 shadow-card">
+          <div className="space-y-5 rounded-lg bg-card p-5 shadow-card">
             {PREGUNTAS.map((p) => (
               <fieldset key={p.key}>
                 <legend className="mb-2 font-bold">{p.texto}</legend>
                 <div className="flex flex-wrap gap-2">
                   {p.opciones.map((o) => (
-                    <button key={o} type="button" onClick={() => setR({ ...r, [p.key]: o })} className={`rounded-full border-2 px-4 py-2 text-sm font-bold ${r[p.key] === o ? "border-coral bg-coral-soft" : "border-border"}`}>
+                    <button key={o} type="button" onClick={() => setR({ ...r, [p.key]: o })} className={`rounded-full border-2 px-4 py-2 text-sm font-bold ${r[p.key] === o ? "border-rubi bg-rubi-suave" : "border-border"}`}>
                       {o}
                     </button>
                   ))}
                 </div>
               </fieldset>
             ))}
-            <textarea value={r.comentario} onChange={(ev) => setR({ ...r, comentario: ev.target.value })} rows={2} placeholder="¿Algo más? (opcional)" className="w-full rounded-xl border-2 border-input bg-background p-3 text-sm outline-none focus:border-coral" />
+            <textarea value={r.comentario} onChange={(ev) => setR({ ...r, comentario: ev.target.value })} rows={2} placeholder="¿Algo más? (opcional)" className="w-full rounded-xl border-2 border-input bg-background p-3 text-sm outline-none focus:border-rubi" />
             <Button size="lg" className="w-full" disabled={!completa} onClick={() => actualizar((s) => ({ ...s, encuesta: r }))}>Enviar</Button>
             {pidiendo ? (
-              <div className="rounded-[20px] bg-lavanda-soft p-4 text-center">
+              <div className="rounded-lg bg-amatista-suave p-4 text-center">
                 <p className="font-display text-lg font-bold">¿Nos regalas un minutito? 💛</p>
                 <p className="mt-1 text-sm text-muted-foreground">Tus respuestas nos ayudan muchísimo a cuidar mejor a quienes vienen detrás de ti. Son solo tres toques, de verdad.</p>
                 <div className="mt-3 flex flex-col gap-2">
-                  <Button variant="menta" onClick={() => setPidiendo(false)}>Vale, la respondo</Button>
+                  <Button variant="esmeralda" onClick={() => setPidiendo(false)}>Vale, la respondo</Button>
                   <Button variant="soft" onClick={() => actualizar((s) => ({ ...s, encuesta: { sentimiento: "", acompanado: "", seguir: "", comentario: "" } }))}>Ahora no, gracias</Button>
                 </div>
               </div>

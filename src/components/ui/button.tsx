@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[15px] font-bold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base leading-5 font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -15,11 +15,11 @@ const buttonVariants = cva(
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-foreground underline underline-offset-4 decoration-coral decoration-2",
-        menta: "bg-menta text-tinta shadow hover:bg-menta/90",
-        sol: "bg-sol text-tinta shadow hover:bg-sol/90",
-        tinta: "bg-tinta text-nube shadow hover:bg-tinta/90",
-        soft: "bg-card text-foreground border-2 border-border hover:border-coral",
+        link: "text-foreground underline underline-offset-4 decoration-rubi decoration-2",
+        esmeralda: "bg-esmeralda text-blanco shadow hover:bg-esmeralda/90",
+        ambar: "bg-ambar text-mina shadow hover:bg-ambar/90",
+        mina: "bg-mina text-perla shadow hover:bg-mina/90",
+        soft: "bg-card text-foreground border-2 border-border hover:border-rubi",
       },
       size: {
         default: "h-11 px-5 py-2",

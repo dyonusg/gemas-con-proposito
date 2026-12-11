@@ -34,20 +34,20 @@ function Camino() {
       <SelectorLeccion />
 
       {pasoSig ? (
-        <div className="mt-5 overflow-hidden rounded-[20px] bg-tinta p-5 text-nube shadow-card">
-          <p className="text-xs font-bold uppercase tracking-wider text-sol">Tu siguiente paso</p>
+        <div className="mt-5 overflow-hidden rounded-lg bg-mina p-5 text-perla shadow-card">
+          <p className="text-xs font-bold uppercase tracking-wider text-ambar">Tu siguiente paso</p>
           <h2 className="mt-1 text-2xl font-bold">{pasoSig.titulo}</h2>
-          <p className="mt-1 text-sm text-nube/80">{pasoSig.descripcion} Prepara solo esto.</p>
+          <p className="mt-1 text-sm text-perla/80">{pasoSig.descripcion} Prepara solo esto.</p>
           <Button asChild className="mt-4">
             <Link to="/preparar/$paso" params={{ paso: pasoSig.id }}>Preparar y ensayar</Link>
           </Button>
         </div>
       ) : (
-        <div className="mt-5 rounded-[20px] bg-sol p-5 shadow-card">
+        <div className="mt-5 rounded-lg bg-ambar p-5 shadow-card">
           <Destello className="size-8" />
           <h2 className="mt-2 text-2xl font-bold">¡Has facilitado un grupo entero!</h2>
           <p className="text-sm">Ya eres facilitador. Mira tu siguiente paso al terminar el campus.</p>
-          <Button asChild variant="tinta" className="mt-4"><Link to="/cierre">Seguir sirviendo</Link></Button>
+          <Button asChild variant="mina" className="mt-4"><Link to="/cierre">Seguir sirviendo</Link></Button>
         </div>
       )}
 
@@ -61,7 +61,7 @@ function Camino() {
                 <Link
                   to="/preparar/$paso"
                   params={{ paso: p.id }}
-                  className={`flex items-center gap-4 rounded-[20px] p-3 pr-4 ${esSig ? "bg-card shadow-card ring-2 ring-coral" : "bg-card/60"}`}
+                  className={`flex items-center gap-4 rounded-lg p-3 pr-4 ${esSig ? "bg-card shadow-card ring-2 ring-rubi" : "bg-card/60"}`}
                 >
                   <span className={`relative z-[1] grid size-11 shrink-0 place-items-center rounded-full font-display text-lg font-bold ${r?.dirigido ? p.color : "bg-muted text-muted-foreground"}`}>
                     {r?.dirigido ? <Check className="size-5" strokeWidth={3} /> : esSig ? i + 1 : <Lock className="size-4" />}
@@ -73,7 +73,7 @@ function Camino() {
                       {r?.dirigido ? (r.confirmado ? "Confirmado por tu mentor" : p.id === "materiales" ? "Listo · pendiente de confirmar" : "Dirigido · pendiente de confirmar") : esSig ? "Te toca" : "Más adelante"}
                     </span>
                   </span>
-                  {r?.confirmado && <BadgeCheck className="size-5 text-menta" />}
+                  {r?.confirmado && <BadgeCheck className="size-5 text-esmeralda" />}
                 </Link>
               </li>
             );
@@ -81,13 +81,13 @@ function Camino() {
         </ol>
       </Seccion>
 
-      <Link to="/guardar" className="mt-5 flex items-center justify-between rounded-[20px] border-2 border-dashed border-border bg-card p-4 text-sm">
+      <Link to="/guardar" className="mt-5 flex items-center justify-between rounded-lg border-2 border-dashed border-border bg-card p-4 text-sm">
         <span><strong>Mi cuenta</strong> · Perfil y vínculo con tu mentor.</span>
-        <span className="font-bold text-coral">Ver</span>
+        <span className="font-bold text-rubi">Ver</span>
       </Link>
 
       <Seccion titulo={`Camináis juntos: tú y ${e.pareja}`}>
-        <div className="rounded-[20px] bg-card p-4 shadow-card">
+        <div className="rounded-lg bg-card p-4 shadow-card">
           <FilaPareja nombre={e.alias ?? "Tú"} pasos={e.pasos} />
           <FilaPareja nombre={e.pareja} pasos={e.pasosPareja} />
           <p className="mt-3 text-xs text-muted-foreground">Preparad juntos el siguiente paso. Sin chat: os veis en el campus.</p>
@@ -98,7 +98,7 @@ function Camino() {
         <Seccion titulo="Lo que dice tu mentor">
           <ul className="space-y-2">
             {reconocimientos.map((p) => (
-              <li key={p.id} className="rounded-[20px] bg-sol-soft p-4">
+              <li key={p.id} className="rounded-lg bg-ambar-suave p-4">
                 <p className="font-display text-lg font-semibold">«{e.pasos[p.id]?.reconocimiento}»</p>
                 <p className="text-xs text-muted-foreground">Tras: {p.corto}</p>
               </li>

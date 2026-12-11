@@ -69,34 +69,34 @@ function Preparar() {
       <SelectorLeccion etiqueta="Virtud de esta lección" />
       {leccion ? <Ensayo key={`${paso.id}-${leccion.numero}`} id={paso.id} l={leccion} /> : <p className="mt-6 text-sm text-muted-foreground">Cargando la lección…</p>}
 
-      <div className="mt-5 rounded-[20px] bg-lavanda-soft p-4">
-        <p className="text-xs font-bold uppercase tracking-wider text-lavanda">{esMentor ? "Mis observaciones e ideas" : "Antes del grupo · Mis gemas"}</p>
+      <div className="mt-5 rounded-lg bg-amatista-suave p-4">
+        <p className="text-xs font-bold uppercase tracking-wider text-amatista">{esMentor ? "Mis observaciones e ideas" : "Antes del grupo · Mis gemas"}</p>
         <p className="mt-1 font-display text-lg font-semibold">{esMentor ? "¿Qué observas en los peques? ¿Qué ideas te surgen para el grupo?" : pregunta}</p>
         {guardada ? (
-          <p className="mt-2 flex items-center gap-2 text-sm font-bold"><Check className="size-4 text-menta" /> Guardada en <Link to="/reflexiones" className="underline">Mis reflexiones</Link></p>
+          <p className="mt-2 flex items-center gap-2 text-sm font-bold"><Check className="size-4 text-esmeralda" /> Guardada en <Link to="/reflexiones" className="underline">Mis reflexiones</Link></p>
         ) : (
           <>
-            <textarea value={reflexion} onChange={(ev) => setReflexion(ev.target.value)} rows={3} placeholder="Escribe con calma, solo lo ves tú." className="mt-3 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-lavanda" />
+            <textarea value={reflexion} onChange={(ev) => setReflexion(ev.target.value)} rows={3} placeholder="Escribe con calma, solo lo ves tú." className="mt-3 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-amatista" />
             {esMentor && <p className="mt-1 text-xs text-muted-foreground">Sin nombres ni datos personales de los peques, por favor.</p>}
-            <Button variant="tinta" size="sm" className="mt-2" onClick={guardarReflexion} disabled={!reflexion.trim()}>Guardar reflexión</Button>
+            <Button variant="mina" size="sm" className="mt-2" onClick={guardarReflexion} disabled={!reflexion.trim()}>Guardar reflexión</Button>
           </>
         )}
       </div>
 
-      <a href={leccion?.historia_url ?? RUHI} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-between rounded-[20px] border-2 border-border bg-card p-4 text-sm font-bold">
+      <a href={leccion?.historia_url ?? RUHI} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-between rounded-lg border-2 border-border bg-card p-4 text-sm font-bold">
         Material oficial de la lección en ruhi.org <ExternalLink className="size-4" />
       </a>
       <p className="mt-2 text-xs text-muted-foreground">La historia completa está en el material oficial; aquí solo tienes el resumen.</p>
 
       {!esMentor && (
-      <div className="mt-7 rounded-[20px] bg-card p-5 text-center shadow-card">
+      <div className="mt-7 rounded-lg bg-card p-5 text-center shadow-card">
         {registro?.dirigido ? (
           <>
             <Destello className="mx-auto size-8 animate-pop" />
             <p className="mt-2 font-display text-xl font-bold">{paso.id === "materiales" ? "¡Materiales listos!" : "¡Lo has dirigido!"}</p>
             <p className="text-sm text-muted-foreground">{registro.confirmado ? "Tu mentor lo ha confirmado." : "Tu mentor lo confirmará pronto."}</p>
             <div className="mt-4 flex flex-col gap-2">
-              <Button asChild variant="menta"><Link to="/gemas">Anotar un momento con los peques</Link></Button>
+              <Button asChild variant="esmeralda"><Link to="/gemas">Anotar un momento con los peques</Link></Button>
               <Button asChild variant="soft"><Link to="/tarjeta">Crear la tarjeta para las familias</Link></Button>
             </div>
           </>
@@ -132,13 +132,13 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
   if (id === "virtud")
     return (
       <Seccion titulo={`La virtud: ${l.cualidad}`} extra={<Escuchar texto={l.explicacion_virtud} />}>
-        <p className="rounded-[20px] bg-lavanda-soft p-5">{l.explicacion_virtud}</p>
+        <p className="rounded-lg bg-amatista-suave p-5">{l.explicacion_virtud}</p>
       </Seccion>
     );
   if (id === "cancion")
     return (
       <Seccion titulo="Ensaya la canción">
-        <div className="rounded-[20px] bg-menta-soft p-5">
+        <div className="rounded-lg bg-esmeralda-suave p-5">
           <p className="font-display text-xl font-semibold">{l.cancion_titulo}</p>
           {l.cancion_url && (
             <a href={l.cancion_url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-bold underline">
@@ -152,7 +152,7 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
     return (
       <>
         <Seccion titulo="La historia" extra={<Escuchar texto={l.historia_resumen} />}>
-          <p className="rounded-[20px] bg-coral-soft p-5">{l.historia_resumen}</p>
+          <p className="rounded-lg bg-rubi-suave p-5">{l.historia_resumen}</p>
           {l.historia_autor && <p className="mt-3 text-sm"><span className="font-bold">Autor y obra:</span> {l.historia_autor}</p>}
           {l.historia_url && (
             <a href={l.historia_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold underline">
@@ -178,7 +178,7 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
     <>
       {l.manualidad_materiales && (
         <Seccion titulo="Materiales">
-          <p className="rounded-[20px] bg-menta-soft p-4 text-sm">{suavizar(l.manualidad_materiales)}</p>
+          <p className="rounded-lg bg-esmeralda-suave p-4 text-sm">{suavizar(l.manualidad_materiales)}</p>
         </Seccion>
       )}
       <Seccion titulo="La manualidad paso a paso">
@@ -194,7 +194,7 @@ function Checklist({ texto, vacio }: { texto: string | null; vacio: string }) {
     .map((t) => suavizar(t.trim().replace(/\.$/, "")))
     .filter(Boolean);
   const [marcados, setMarcados] = useState<Set<number>>(new Set());
-  if (!items.length) return <p className="rounded-[20px] bg-sol-soft p-4 text-sm">{vacio}</p>;
+  if (!items.length) return <p className="rounded-lg bg-ambar-suave p-4 text-sm">{vacio}</p>;
   const toggle = (i: number) =>
     setMarcados((s) => {
       const n = new Set(s);
@@ -209,8 +209,8 @@ function Checklist({ texto, vacio }: { texto: string | null; vacio: string }) {
           const hecho = marcados.has(i);
           return (
             <li key={i}>
-              <button onClick={() => toggle(i)} aria-pressed={hecho} className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left text-sm shadow-card transition-colors ${hecho ? "bg-menta-soft" : "bg-card"}`}>
-                <span className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${hecho ? "border-menta bg-menta text-primary-foreground" : "border-border bg-card"}`}>
+              <button onClick={() => toggle(i)} aria-pressed={hecho} className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left text-sm shadow-card transition-colors ${hecho ? "bg-esmeralda-suave" : "bg-card"}`}>
+                <span className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${hecho ? "border-esmeralda bg-esmeralda text-primary-foreground" : "border-border bg-card"}`}>
                   {hecho && <Check className="size-4" strokeWidth={3} />}
                 </span>
                 <span className={hecho ? "text-muted-foreground line-through" : ""}>{t}</span>
@@ -234,7 +234,7 @@ function Pautas({ items }: { items: string[] }) {
     <ol className="space-y-2">
       {items.map((t, i) => (
         <li key={i} className="flex gap-3 rounded-2xl bg-card p-3 text-sm shadow-card">
-          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-sol font-bold">{i + 1}</span>
+          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ambar font-bold">{i + 1}</span>
           {t}
         </li>
       ))}
@@ -255,15 +255,15 @@ function PracticaCita({ cita, autor, fuente, url }: { cita: string; autor: strin
   const ocultarTodo = () => setOcultas(ocultas.size ? new Set() : new Set(palabras.map((_, i) => i)));
   return (
     <Seccion titulo="Memoriza la cita de inspiración" extra={<Button variant="soft" size="sm" onClick={() => escuchar(cita)}><Volume2 /> Escuchar</Button>}>
-      <div className="rounded-[20px] bg-sol-soft p-5">
-        <p className="flex flex-wrap gap-x-1.5 gap-y-2 font-display text-xl font-semibold">
+      <div className="rounded-lg bg-amatista-suave p-5">
+        <p className="cita-inspiracion flex flex-wrap gap-x-1.5 gap-y-2">
           {palabras.map((w, i) => (
-            <button key={i} onClick={() => toggle(i)} className={`rounded-lg px-1 ${ocultas.has(i) ? "bg-tinta/15 text-transparent" : ""}`}>
+            <button key={i} onClick={() => toggle(i)} className={`rounded-lg px-1 ${ocultas.has(i) ? "bg-mina/15 text-transparent" : ""}`}>
               {w}
             </button>
           ))}
         </p>
-        {autor && <p className="mt-3 font-bold">— {autor}</p>}
+        {autor && <p className="cita-autor mt-3">— {autor}</p>}
         {fuente && <p className="mt-1 text-xs text-muted-foreground">{fuente}</p>}
         {url && (
           <a href={url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold underline">
@@ -271,7 +271,7 @@ function PracticaCita({ cita, autor, fuente, url }: { cita: string; autor: strin
           </a>
         )}
         <p className="mt-3 text-xs text-muted-foreground">Toca palabras para esconderlas y dila de memoria.</p>
-        <Button variant="tinta" size="sm" className="mt-3" onClick={ocultarTodo}>
+        <Button variant="mina" size="sm" className="mt-3" onClick={ocultarTodo}>
           {ocultas.size ? <><Eye /> Mostrar todo</> : <><EyeOff /> Esconder todo</>}
         </Button>
       </div>
@@ -288,9 +288,9 @@ function Timeline({ actual, pasos }: { actual: PasoId; pasos: Record<string, { d
           const hecho = pasos[p.id]?.dirigido;
           return (
             <li key={p.id} className="relative flex flex-1 flex-col items-center">
-              {i > 0 && <span className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 ${hecho ? "bg-menta" : "bg-border"}`} />}
+              {i > 0 && <span className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 ${hecho ? "bg-esmeralda" : "bg-border"}`} />}
               <Link to="/preparar/$paso" params={{ paso: p.id }} aria-current={activo ? "step" : undefined} className="relative z-10 flex flex-col items-center gap-1">
-                <span className={`flex size-8 items-center justify-center rounded-full border-2 text-xs font-bold ${activo ? "border-coral bg-coral text-primary-foreground" : hecho ? "border-menta bg-menta text-primary-foreground" : "border-border bg-card text-muted-foreground"}`}>
+                <span className={`flex size-8 items-center justify-center rounded-full border-2 text-xs font-bold ${activo ? "border-rubi bg-rubi text-primary-foreground" : hecho ? "border-esmeralda bg-esmeralda text-primary-foreground" : "border-border bg-card text-muted-foreground"}`}>
                   {hecho && !activo ? <Check className="size-4" /> : i + 1}
                 </span>
                 <span className={`text-center text-[10px] leading-tight ${activo ? "font-bold text-foreground" : "text-muted-foreground"}`}>{p.corto}</span>
@@ -313,9 +313,9 @@ function SiguienteAnterior({ actual, volverA, esMentor }: { actual: PasoId; volv
         <Button asChild variant="soft" className="flex-1"><Link to="/preparar/$paso" params={{ paso: ant.id }}><ArrowLeft className="size-4" /> {ant.corto}</Link></Button>
       ) : <span className="flex-1" />}
       {sig ? (
-        <Button asChild variant="menta" className="flex-1"><Link to="/preparar/$paso" params={{ paso: sig.id }}>{sig.corto} <ArrowRight className="size-4" /></Link></Button>
+        <Button asChild variant="esmeralda" className="flex-1"><Link to="/preparar/$paso" params={{ paso: sig.id }}>{sig.corto} <ArrowRight className="size-4" /></Link></Button>
       ) : (
-        <Button asChild variant="menta" className="flex-1"><Link to={volverA}>{esMentor ? "Volver a Lecciones" : "Volver a Mi camino"}</Link></Button>
+        <Button asChild variant="esmeralda" className="flex-1"><Link to={volverA}>{esMentor ? "Volver a Lecciones" : "Volver a Mi camino"}</Link></Button>
       )}
     </div>
   );

@@ -70,78 +70,96 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-nube: var(--nube);
-  --color-tinta: var(--tinta);
-  --color-coral: var(--coral);
-  --color-coral-soft: var(--coral-soft);
-  --color-menta: var(--menta);
-  --color-menta-soft: var(--menta-soft);
-  --color-sol: var(--sol);
-  --color-sol-soft: var(--sol-soft);
-  --color-lavanda: var(--lavanda);
-  --color-lavanda-soft: var(--lavanda-soft);
+  --color-esmeralda: var(--esmeralda);
+  --color-esmeralda-suave: var(--esmeralda-suave);
+  --color-mina: var(--mina);
+  --color-perla: var(--perla);
+  --color-blanco: var(--blanco);
+  --color-amatista: var(--amatista);
+  --color-amatista-suave: var(--amatista-suave);
+  --color-ambar: var(--ambar);
+  --color-ambar-suave: var(--ambar-suave);
+  --color-rubi: var(--rubi);
+  --color-rubi-suave: var(--rubi-suave);
+  --color-pizarra: var(--pizarra);
+  --color-cuarzo: var(--cuarzo);
+  --color-gema-amatista: var(--gema-amatista);
+  --color-gema-turquesa: var(--gema-turquesa);
+  --color-gema-ambar: var(--gema-ambar);
+  --color-gema-coral: var(--gema-coral);
+  --color-gema-aguamarina: var(--gema-aguamarina);
+  --color-gema-cuarzo: var(--gema-cuarzo);
   --color-google-surface: var(--google-surface);
   --color-google-text: var(--google-text);
   --color-google-border: var(--google-border);
-  --font-display: "Baloo 2", system-ui, sans-serif;
-  --font-sans: "Nunito", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
   --shadow-card: var(--shadow-card);
-  --shadow-pop: var(--shadow-pop);
+  --shadow-soft: var(--shadow-soft);
 }
 
 :root {
   --google-surface: #ffffff;
   --google-text: #1f1f1f;
   --google-border: #747775;
-  --radius: 1.25rem;
+  --radius: 1rem;
   /* Marca Gemas */
-  --nube: oklch(0.983 0.014 78);
-  --tinta: oklch(0.27 0.06 277);
-  --coral: oklch(0.69 0.15 24);
-  --coral-soft: oklch(0.93 0.045 24);
-  --menta: oklch(0.68 0.11 180);
-  --menta-soft: oklch(0.93 0.04 180);
-  --sol: oklch(0.86 0.15 85);
-  --sol-soft: oklch(0.96 0.05 88);
-  --lavanda: oklch(0.56 0.18 290);
-  --lavanda-soft: oklch(0.93 0.04 290);
+  --esmeralda: oklch(0.5042 0.0908 175.6); /* #0F7562 */
+  --esmeralda-suave: oklch(0.9414 0.0230 172.8); /* #DDF1EA */
+  --mina: oklch(0.2753 0.0570 297.4); /* #2B2140 */
+  --perla: oklch(0.9671 0.0069 304.2); /* #F5F3F8 */
+  --blanco: oklch(1.0000 0 0); /* #FFFFFF */
+  --amatista: oklch(0.4866 0.1646 295.9); /* #6A44B0 */
+  --amatista-suave: oklch(0.9327 0.0252 303.5); /* #ECE5F7 */
+  --ambar: oklch(0.8056 0.1469 80.6); /* #F0B43C */
+  --ambar-suave: oklch(0.9549 0.0405 86.7); /* #FCEFD2 */
+  --rubi: oklch(0.5118 0.1638 13.6); /* #B0304A */
+  --rubi-suave: oklch(0.9325 0.0257 5.7); /* #F9E2E6 */
+  --pizarra: oklch(0.4708 0.0425 298.9); /* #5E5670 */
+  --cuarzo: oklch(0.9072 0.0167 301.2); /* #E2DEEA */
+  --gema-amatista: oklch(0.5314 0.1704 297.9); /* #7A4FC0 */
+  --gema-turquesa: oklch(0.6470 0.1048 193.2); /* #1FA2A0 */
+  --gema-ambar: oklch(0.7997 0.1506 78.2); /* #F2B035 */
+  --gema-coral: oklch(0.6712 0.1618 28.4); /* #E8685A */
+  --gema-aguamarina: oklch(0.7836 0.0904 193.7); /* #6CCBC9 */
+  --gema-cuarzo: oklch(0.8045 0.0902 6.1); /* #F2A7B6 */
 
-  --background: var(--nube);
-  --foreground: var(--tinta);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--tinta);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--tinta);
-  --primary: var(--menta);
-  --primary-foreground: var(--tinta);
-  --secondary: var(--menta-soft);
-  --secondary-foreground: var(--tinta);
-  --muted: oklch(0.955 0.015 78);
-  --muted-foreground: oklch(0.45 0.04 277);
-  --accent: var(--sol-soft);
-  --accent-foreground: var(--tinta);
+  --background: var(--perla);
+  --foreground: var(--mina);
+  --card: var(--blanco);
+  --card-foreground: var(--mina);
+  --popover: var(--blanco);
+  --popover-foreground: var(--mina);
+  --primary: var(--esmeralda);
+  --primary-foreground: var(--blanco);
+  --secondary: var(--esmeralda-suave);
+  --secondary-foreground: var(--mina);
+  --muted: var(--amatista-suave);
+  --muted-foreground: var(--pizarra);
+  --accent: var(--ambar-suave);
+  --accent-foreground: var(--mina);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0 0);
-  --border: oklch(0.9 0.02 78);
-  --input: oklch(0.9 0.02 78);
-  --ring: var(--menta);
-  --chart-1: var(--coral);
-  --chart-2: var(--menta);
-  --chart-3: var(--sol);
-  --chart-4: var(--lavanda);
-  --chart-5: var(--tinta);
-  --sidebar: var(--nube);
-  --sidebar-foreground: var(--tinta);
-  --sidebar-primary: var(--coral);
-  --sidebar-primary-foreground: var(--tinta);
-  --sidebar-accent: var(--sol-soft);
-  --sidebar-accent-foreground: var(--tinta);
-  --sidebar-border: oklch(0.9 0.02 78);
-  --sidebar-ring: var(--coral);
+  --border: var(--cuarzo);
+  --input: var(--cuarzo);
+  --ring: var(--amatista);
+  --chart-1: var(--esmeralda);
+  --chart-2: var(--amatista);
+  --chart-3: var(--ambar);
+  --chart-4: var(--rubi);
+  --chart-5: var(--mina);
+  --sidebar: var(--perla);
+  --sidebar-foreground: var(--mina);
+  --sidebar-primary: var(--esmeralda);
+  --sidebar-primary-foreground: var(--blanco);
+  --sidebar-accent: var(--ambar-suave);
+  --sidebar-accent-foreground: var(--mina);
+  --sidebar-border: var(--cuarzo);
+  --sidebar-ring: var(--amatista);
 
-  --gradient-gema: linear-gradient(135deg, var(--menta) 0%, var(--sol) 40%, var(--coral) 70%, var(--lavanda) 100%);
-  --shadow-card: 0 8px 24px -12px color-mix(in oklab, var(--tinta) 25%, transparent);
-  --shadow-pop: 0 6px 0 0 color-mix(in oklab, var(--tinta) 90%, transparent);
+  --gradient-gema: linear-gradient(135deg, var(--gema-turquesa) 0%, var(--gema-ambar) 40%, var(--gema-coral) 70%, var(--gema-amatista) 100%);
+  --shadow-card: 0 2px 8px rgb(43 33 64 / .08), 0 1px 2px rgb(43 33 64 / .06);
+  --shadow-soft: 0 2px 8px rgb(43 33 64 / .08), 0 1px 2px rgb(43 33 64 / .06);
 }
 
 @layer base {
@@ -154,10 +172,22 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
+  body { font-size: 16px; line-height: 24px; }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    line-height: 1.15;
+    font-weight: 600;
+    font-optical-sizing: auto;
+    text-transform: none;
   }
+  h1 { font-size: 30px; line-height: 36px; }
+  h2 { font-size: 22px; line-height: 28px; }
+  h3 { font-size: 18px; line-height: 24px; }
+  @media (min-width: 768px) {
+    h1 { font-size: 36px; line-height: 42px; }
+    h2 { font-size: 26px; line-height: 32px; }
+    h3 { font-size: 20px; line-height: 26px; }
+  }
+  svg.lucide { stroke-width: 1.75; }
 }
 
 @utility bg-gema {
@@ -192,14 +222,14 @@ html { scroll-behavior: smooth; }
 .girar { animation: girar 9s ease-in-out infinite; }
 .latido { animation: latido 2.4s ease-in-out infinite; }
 .brillo { animation: brillo 2.6s ease-in-out infinite; }
-.onda::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 3px solid var(--sol); animation: onda 2.5s ease-out infinite; animation-delay: inherit; }
+.onda::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 3px solid var(--ambar); animation: onda 2.5s ease-out infinite; animation-delay: inherit; }
 .confeti { position: absolute; inset: 0 0 auto; height: 0; }
 .confeti i { position: absolute; top: 0; width: 8px; height: 12px; border-radius: 2px; animation: confeti 1.4s ease-out forwards; opacity: 0; }
-.particulas i { position: absolute; bottom: -10px; width: 8px; height: 8px; border-radius: 9999px; background: var(--nube); opacity: .6; animation: subir 7s linear infinite; }
+.particulas i { position: absolute; bottom: -10px; width: 8px; height: 8px; border-radius: 9999px; background: var(--perla); opacity: .6; animation: subir 7s linear infinite; }
 @keyframes flotar { 50% { translate: 0 -10px; } }
 @keyframes girar { 50% { rotate: 8deg; scale: 1.04; } }
 @keyframes latido { 50% { scale: 1.03; } }
-@keyframes brillo { 50% { filter: brightness(1.2) drop-shadow(0 0 10px var(--sol)); } }
+@keyframes brillo { 50% { filter: brightness(1.2) drop-shadow(0 0 10px var(--ambar)); } }
 @keyframes onda { from { transform: scale(1); opacity: .8; } to { transform: scale(1.5); opacity: 0; } }
 @keyframes confeti { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(220px) rotate(540deg); } }
 @keyframes subir { to { transform: translateY(-420px); opacity: 0; } }
@@ -208,3 +238,9 @@ html { scroll-behavior: smooth; }
   .flotar, .girar, .latido, .brillo, .onda::after, .confeti i, .particulas i { animation: none !important; }
   .revelar { opacity: 1; transform: none; transition: none; }
 }
+
+@utility text-display { font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 44px; @media (min-width: 768px) { font-size: 56px; line-height: 62px; } }
+@utility text-entradilla { font-size: 18px; line-height: 28px; }
+@utility text-nota { font-size: 13px; line-height: 18px; font-weight: 500; }
+@utility cita-inspiracion { font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 30px; @media (min-width: 768px) { font-size: 20px; line-height: 32px; } }
+@utility cita-autor { font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--pizarra); }

@@ -33,7 +33,7 @@ function Mentor() {
       <h1 className="mt-2 text-[32px] font-bold leading-[38px]">Acompañar</h1>
       <p className="text-sm text-muted-foreground">Confirma los pasos de tus facilitadores en formación y reconoce su esfuerzo.</p>
       {uid === undefined ? null : uid ? <Acompanados uid={uid} /> : (
-        <div className="mt-5 rounded-[20px] bg-lavanda-soft p-5">
+        <div className="mt-5 rounded-lg bg-amatista-suave p-5">
           <p className="font-display text-lg font-bold">Para acompañar a otros necesitas una cuenta</p>
           <p className="mt-1 text-sm text-muted-foreground">Así tus facilitadores en formación pueden vincularse contigo y compartirte sus pasos.</p>
           <div className="mt-4 flex flex-col gap-2">
@@ -77,16 +77,16 @@ function Acompanados({ uid }: { uid: string }) {
 
   return (
     <>
-      <div className="mt-5 rounded-[20px] bg-sol-soft p-4">
+      <div className="mt-5 rounded-lg bg-ambar-suave p-4">
         <p className="text-sm font-bold">Tu código de mentor</p>
         <p className="text-xs text-muted-foreground">Compártelo con quien acompañas. Lo escribe en "Guardar mi camino".</p>
         <div className="mt-2 flex items-center gap-2">
           <code className="flex-1 truncate rounded-lg bg-card px-2 py-1.5 text-xs">{uid}</code>
-          <Button size="sm" variant="tinta" onClick={() => { navigator.clipboard.writeText(uid); toast.success("Código copiado"); }}><Copy /> Copiar</Button>
+          <Button size="sm" variant="mina" onClick={() => { navigator.clipboard.writeText(uid); toast.success("Código copiado"); }}><Copy /> Copiar</Button>
         </div>
       </div>
       {isLoading ? null : !data?.length ? (
-        <p className="mt-5 rounded-[20px] border-2 border-dashed border-border p-4 text-sm text-muted-foreground">Aún no acompañas a nadie. Comparte tu código para empezar.</p>
+        <p className="mt-5 rounded-lg border-2 border-dashed border-border p-4 text-sm text-muted-foreground">Aún no acompañas a nadie. Comparte tu código para empezar.</p>
       ) : data.map((c) => {
         const pendientes = c.pasos.filter((p) => !p.confirmado);
         return (
@@ -94,14 +94,14 @@ function Acompanados({ uid }: { uid: string }) {
             {pendientes.length === 0 ? <p className="text-sm text-muted-foreground">Nada por confirmar.</p> : (
               <ul className="space-y-3">
                 {pendientes.map((p) => (
-                  <li key={p.id} className="rounded-[20px] bg-card p-4 shadow-card">
+                  <li key={p.id} className="rounded-lg bg-card p-4 shadow-card">
                     <p className="font-bold">{titulo(p.paso)}</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {RECONOCIMIENTOS.map((r) => (
-                        <button key={r} onClick={() => setTexto({ ...texto, [p.id]: r })} className={`rounded-full border-2 px-3 py-1 text-xs font-bold ${texto[p.id] === r ? "border-sol bg-sol-soft" : "border-border"}`}>{r}</button>
+                        <button key={r} onClick={() => setTexto({ ...texto, [p.id]: r })} className={`rounded-full border-2 px-3 py-1 text-xs font-bold ${texto[p.id] === r ? "border-ambar bg-ambar-suave" : "border-border"}`}>{r}</button>
                       ))}
                     </div>
-                    <Button variant="menta" className="mt-3 w-full" onClick={() => confirmar(p.id)}><BadgeCheck /> Confirmar paso</Button>
+                    <Button variant="esmeralda" className="mt-3 w-full" onClick={() => confirmar(p.id)}><BadgeCheck /> Confirmar paso</Button>
                   </li>
                 ))}
               </ul>
@@ -110,7 +110,7 @@ function Acompanados({ uid }: { uid: string }) {
               <ul className="mt-3 space-y-2">
                 {c.notas.map((n) => (
                   <li key={n.id} className="flex gap-2 rounded-2xl bg-muted p-3 text-sm">
-                    <MessageCircle className="size-4 shrink-0 text-lavanda" />
+                    <MessageCircle className="size-4 shrink-0 text-amatista" />
                     <span>{n.leccion_numero ? <strong>Lección {n.leccion_numero}: </strong> : null}{n.texto}</span>
                   </li>
                 ))}

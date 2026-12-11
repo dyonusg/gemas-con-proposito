@@ -56,12 +56,12 @@ function Reflexiones() {
       <h1 className="mt-2 text-[32px] font-bold leading-[38px]">Mis reflexiones</h1>
       <div className="mt-4 grid grid-cols-2 gap-2" role="tablist" aria-label="Tipo de reflexión">
         {([ ["reflexiones", "Personales"], ["momentos", "Sobre los peques"] ] as const).map(([valor, titulo]) => (
-          <Button key={valor} role="tab" aria-selected={tipo === valor} variant={tipo === valor ? "tinta" : "soft"} onClick={() => { setTipo(valor); setEditando(null); setNueva(false); setFiltro("todas"); }}>{titulo}</Button>
+          <Button key={valor} role="tab" aria-selected={tipo === valor} variant={tipo === valor ? "mina" : "soft"} onClick={() => { setTipo(valor); setEditando(null); setNueva(false); setFiltro("todas"); }}>{titulo}</Button>
         ))}
       </div>
 
       {!nueva && !editando && (
-        <Button variant="tinta" className="mt-4 w-full" onClick={() => setNueva(true)}>Nueva reflexión</Button>
+        <Button variant="mina" className="mt-4 w-full" onClick={() => setNueva(true)}>Nueva reflexión</Button>
       )}
       {(nueva || editando) && (
         <Editor
@@ -83,17 +83,17 @@ function Reflexiones() {
 
       <ul className="mt-4 space-y-3">
         {!lista.length && (
-          <li className="rounded-[20px] border-2 border-dashed border-border p-4 text-sm text-muted-foreground">Aún no hay reflexiones aquí.</li>
+          <li className="rounded-lg border-2 border-dashed border-border p-4 text-sm text-muted-foreground">Aún no hay reflexiones aquí.</li>
         )}
         {lista.map((r) => {
           const op = OPCIONES.find((o) => o.id === (r.compartir ?? "solo_yo")) ?? { id: "solo_yo", label: "Solo yo", icon: Lock };
           return (
-            <li key={r.id} className="rounded-[20px] border-l-4 border-lavanda bg-card p-4 shadow-card">
+            <li key={r.id} className="rounded-lg border-l-4 border-amatista bg-card p-4 shadow-card">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-muted-foreground">
                 <span>{nombre(r.leccion)}</span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5"><op.icon className="size-3" />{tipo === "momentos" ? "Solo yo" : op.label}</span>
               </div>
-              {r.pregunta && <p className="mt-2 text-xs font-bold text-lavanda">{r.pregunta}</p>}
+              {r.pregunta && <p className="mt-2 text-xs font-bold text-amatista">{r.pregunta}</p>}
               <p className="mt-1 whitespace-pre-wrap">{r.texto}</p>
               <div className="mt-2 flex items-center justify-between">
                 <p className="text-xs text-muted-foreground">{mostrarFecha(r.fecha)}{r.editada ? ` · editada ${mostrarFecha(r.editada)}` : ""}</p>
@@ -112,7 +112,7 @@ function Reflexiones() {
 
 function Chip({ activo, onClick, children }: { activo: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <Button size="sm" variant={activo ? "tinta" : "soft"} onClick={onClick} className="shrink-0 text-xs">{children}</Button>
+    <Button size="sm" variant={activo ? "mina" : "soft"} onClick={onClick} className="shrink-0 text-xs">{children}</Button>
   );
 }
 
@@ -129,24 +129,24 @@ function Editor({ inicial, leccionInicial, tipoReflexion, onGuardar, onCancelar 
   const [compartir, setCompartir] = useState<Compartir>(inicial?.compartir ?? "solo_yo");
   const ok = texto.trim().length > 0 && Boolean(leccion);
   return (
-    <div className="mt-4 rounded-[20px] bg-lavanda-soft p-4">
-      <p className="text-xs font-bold uppercase tracking-wider text-lavanda">{inicial ? "Editar reflexión" : "Nueva reflexión"}</p>
+    <div className="mt-4 rounded-lg bg-amatista-suave p-4">
+      <p className="text-xs font-bold uppercase tracking-wider text-amatista">{inicial ? "Editar reflexión" : "Nueva reflexión"}</p>
       <SelectorLeccion etiqueta="Virtud de la reflexión" valor={leccion} onCambiar={setLeccion} />
-      {inicial?.pregunta && <p className="mt-3 text-xs font-bold text-lavanda">{inicial.pregunta}</p>}
+      {inicial?.pregunta && <p className="mt-3 text-xs font-bold text-amatista">{inicial.pregunta}</p>}
       <label className="mt-3 block text-sm font-bold" htmlFor="texto">Tu reflexión</label>
-      <textarea id="texto" value={texto} onChange={(ev) => setTexto(ev.target.value)} rows={4} placeholder={tipoReflexion === "momentos" ? "¿Cómo vivieron los peques esta virtud?" : tipo === "mentor" ? "¿Qué aprendes al acompañar?" : "¿Qué te ha enseñado esta lección?"} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-lavanda" />
+      <textarea id="texto" value={texto} onChange={(ev) => setTexto(ev.target.value)} rows={4} placeholder={tipoReflexion === "momentos" ? "¿Cómo vivieron los peques esta virtud?" : tipo === "mentor" ? "¿Qué aprendes al acompañar?" : "¿Qué te ha enseñado esta lección?"} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-amatista" />
       <p className="mt-1 text-xs text-muted-foreground">Sin nombres de peques, por favor.</p>
       {tipoReflexion === "reflexiones" && <><p className="mt-3 text-sm font-bold">¿Quién puede leerla?</p>
       <div className="mt-1 grid grid-cols-3 gap-2" role="radiogroup">
         {OPCIONES.map((o) => (
-          <Button variant="soft" key={o.id} role="radio" aria-checked={compartir === o.id} onClick={() => setCompartir(o.id)} className={`h-auto whitespace-normal flex-col rounded-xl p-2 text-[11px] ${compartir === o.id ? "border-tinta" : ""}`}>
+          <Button variant="soft" key={o.id} role="radio" aria-checked={compartir === o.id} onClick={() => setCompartir(o.id)} className={`h-auto whitespace-normal flex-col rounded-xl p-2 text-[11px] ${compartir === o.id ? "border-mina" : ""}`}>
             <o.icon className="size-4" />{o.label}
           </Button>
         ))}
       </div></>}
       <p className="mt-2 text-xs text-muted-foreground">Se guarda en tu cuenta. Solo la ven las personas con las que decidas compartirla.</p>
       <div className="mt-3 flex gap-2">
-        <Button variant="tinta" size="sm" disabled={!ok} onClick={() => onGuardar({ id: inicial?.id ?? nuevoId(), fecha: inicial?.fecha ?? new Date().toISOString(), pregunta: inicial?.pregunta, texto: texto.trim(), leccion, compartir: tipoReflexion === "momentos" ? "solo_yo" : compartir })}>Guardar</Button>
+        <Button variant="mina" size="sm" disabled={!ok} onClick={() => onGuardar({ id: inicial?.id ?? nuevoId(), fecha: inicial?.fecha ?? new Date().toISOString(), pregunta: inicial?.pregunta, texto: texto.trim(), leccion, compartir: tipoReflexion === "momentos" ? "solo_yo" : compartir })}>Guardar</Button>
         <Button variant="soft" size="sm" onClick={onCancelar}>Cancelar</Button>
       </div>
     </div>

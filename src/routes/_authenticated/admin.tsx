@@ -66,12 +66,12 @@ function Admin() {
             <div className="mb-3 grid grid-cols-3 gap-2">
               {PROPOSITOS.map((p) => {
                 const total = donaciones.data.filter((d) => d.proposito === p.id).reduce((a, d) => a + d.importe_centimos, 0) / 100;
-                return <div key={p.id} className="rounded-2xl bg-menta-soft p-3 text-center"><span className="block font-display text-lg font-bold">{total.toLocaleString("es-ES")} €</span><span className="text-[11px] leading-tight">{p.titulo}</span></div>;
+                return <div key={p.id} className="rounded-2xl bg-esmeralda-suave p-3 text-center"><span className="block font-display text-lg font-bold">{total.toLocaleString("es-ES")} €</span><span className="text-[11px] leading-tight">{p.titulo}</span></div>;
               })}
             </div>
             <ul className="space-y-2">
               {donaciones.data.map((d) => (
-                <li key={d.id} className="flex items-center justify-between rounded-[20px] bg-card p-3 text-sm shadow-card">
+                <li key={d.id} className="flex items-center justify-between rounded-lg bg-card p-3 text-sm shadow-card">
                   <span><span className="block font-bold">{PROPOSITOS.find((p) => p.id === d.proposito)?.titulo ?? d.proposito}</span><span className="text-xs text-muted-foreground">{new Date(d.created_at).toLocaleDateString("es-ES")}{d.mensual ? " · mensual" : " · única"}</span></span>
                   <span className="font-display text-lg font-bold">{(d.importe_centimos / 100).toLocaleString("es-ES")} €</span>
                 </li>
@@ -84,7 +84,7 @@ function Admin() {
         {codigos.data?.length ? (
           <ul className="space-y-2">
             {codigos.data.map((c) => (
-              <li key={c.codigo} className="flex items-center justify-between gap-3 rounded-[20px] bg-card p-3 shadow-card">
+              <li key={c.codigo} className="flex items-center justify-between gap-3 rounded-lg bg-card p-3 shadow-card">
                 <span>
                   <span className="block font-display text-lg font-bold tracking-widest">{c.codigo}</span>
                   <span className="block text-xs">{c.correo ?? "Sin persona asignada (no se puede usar)"}</span>
