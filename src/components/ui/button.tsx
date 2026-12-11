@@ -15,11 +15,11 @@ const buttonVariants = cva(
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-foreground underline underline-offset-4 decoration-rubi decoration-2",
+        link: "text-foreground underline underline-offset-4 decoration-esmeralda decoration-2",
         esmeralda: "bg-esmeralda text-blanco shadow hover:bg-esmeralda/90",
         ambar: "bg-ambar text-mina shadow hover:bg-ambar/90",
         mina: "bg-mina text-perla shadow hover:bg-mina/90",
-        soft: "bg-card text-foreground border-2 border-border hover:border-rubi",
+        soft: "bg-card text-foreground border-2 border-border hover:border-esmeralda",
       },
       size: {
         default: "h-11 px-5 py-2",

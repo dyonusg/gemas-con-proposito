@@ -52,11 +52,11 @@ function Admin() {
   };
 
   if (esAdmin.isLoading) return <Shell><p className="mt-6 text-sm text-muted-foreground">Cargando…</p></Shell>;
-  if (!esAdmin.data) return <Shell><h1 className="mt-5 text-3xl font-bold">Administración</h1><p className="mt-2 text-sm text-muted-foreground">Esta sección es solo para la administración de Gemas.</p></Shell>;
+  if (!esAdmin.data) return <Shell><h1 className="mt-5 text-3xl font-semibold">Administración</h1><p className="mt-2 text-sm text-muted-foreground">Esta sección es solo para la administración de Gemas.</p></Shell>;
 
   return (
     <Shell>
-      <h1 className="mt-5 text-3xl font-bold">Administración</h1>
+      <h1 className="mt-5 text-3xl font-semibold">Administración</h1>
       <p className="text-sm text-muted-foreground">Genera un código y dáselo a la persona que se registrará como facilitador mentor. Cada código queda reservado para un correo y sirve una sola vez.</p>
       <label className="mt-4 block text-sm font-bold">Correo de la persona que será mentor<input type="email" value={correo} onChange={(ev) => setCorreo(ev.target.value)} placeholder="nombre@correo.com" className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 font-normal" /><span className="mt-1 block text-xs font-normal text-muted-foreground">Solo quien entre en Gemas con este correo podrá usar el código.</span></label>
       <Button className="mt-3 w-full" onClick={generar} disabled={ocupado || !correoOk}><KeyRound /> {ocupado ? "Generando…" : "Generar código de mentor"}</Button>

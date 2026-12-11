@@ -21,7 +21,7 @@ function Lecciones() {
 
   return (
     <Shell>
-      <h1 className="mt-2 text-[32px] font-bold leading-[38px]">Lecciones</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Lecciones</h1>
       <p className="text-sm text-muted-foreground">
         Tú ya recorriste el camino. Aquí consultas los pasos de cada lección para preparar el grupo o ensayar con quien acompañas.
       </p>

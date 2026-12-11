@@ -30,7 +30,7 @@ function Mentor() {
 
   return (
     <Shell>
-      <h1 className="mt-2 text-[32px] font-bold leading-[38px]">Acompañar</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Acompañar</h1>
       <p className="text-sm text-muted-foreground">Confirma los pasos de tus facilitadores en formación y reconoce su esfuerzo.</p>
       {uid === undefined ? null : uid ? <Acompanados uid={uid} /> : (
         <div className="mt-5 rounded-lg bg-amatista-suave p-5">

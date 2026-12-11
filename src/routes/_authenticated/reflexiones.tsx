@@ -53,7 +53,7 @@ function Reflexiones() {
       <Link to={e.tipo === "mentor" ? "/mentor" : "/gemas"} className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-muted-foreground">
         <ArrowLeft className="size-4" /> {e.tipo === "mentor" ? "Acompañar" : "Mis gemas"}
       </Link>
-      <h1 className="mt-2 text-[32px] font-bold leading-[38px]">Mis reflexiones</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Mis reflexiones</h1>
       <div className="mt-4 grid grid-cols-2 gap-2" role="tablist" aria-label="Tipo de reflexión">
         {([ ["reflexiones", "Personales"], ["momentos", "Sobre los peques"] ] as const).map(([valor, titulo]) => (
           <Button key={valor} role="tab" aria-selected={tipo === valor} variant={tipo === valor ? "mina" : "soft"} onClick={() => { setTipo(valor); setEditando(null); setNueva(false); setFiltro("todas"); }}>{titulo}</Button>

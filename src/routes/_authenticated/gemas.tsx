@@ -31,7 +31,7 @@ function MisGemas() {
 
   return (
     <Shell>
-      <h1 className="mt-2 text-[32px] font-bold leading-[38px]">Mis gemas</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Mis gemas</h1>
       <p className="text-sm text-muted-foreground">Vuelve aquí cuando quieras recordar por qué haces esto.</p>
       <SelectorLeccion />
 

@@ -86,7 +86,7 @@ export function Seccion({ titulo, children, extra }: { titulo: string; children:
   return (
     <section className="mt-7">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-xl font-bold">{titulo}</h2>
+        <h2 className="text-xl font-semibold">{titulo}</h2>
         {extra}
       </div>
       {children}

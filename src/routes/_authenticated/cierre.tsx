@@ -35,7 +35,7 @@ function Cierre() {
 
   return (
     <Shell>
-      <h1 className="mt-2 text-[32px] font-bold leading-[38px]">Al terminar el campus</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Al terminar el campus</h1>
       <p className="text-sm text-muted-foreground">Tu servicio no tiene por qué acabar aquí.</p>
 
       {e.encuesta ? (
@@ -44,20 +44,20 @@ function Cierre() {
             <Destello className="size-8" />
             {quiereSeguir ? (
               <>
-                <h2 className="mt-2 text-2xl font-bold">Te va a escribir tu coordinador</h2>
+                <h2 className="mt-2 text-2xl font-semibold">Te va a escribir tu coordinador</h2>
                 <p className="mt-1 text-sm text-perla/80">
                   El responsable del campus avisará al coordinador de tu zona. Te invitará en persona a servir en un grupo cerca de casa{e.encuesta.seguir.includes("compañero") ? `, junto a ${e.pareja} si es posible` : ""}.
                 </p>
               </>
             ) : (
               <>
-                <h2 className="mt-2 text-2xl font-bold">Gracias por servir</h2>
+                <h2 className="mt-2 text-2xl font-semibold">Gracias por servir</h2>
                 <p className="mt-1 text-sm text-perla/80">Cuando quieras volver, la puerta está abierta.</p>
               </>
             )}
           </div>
           {omitida && (
-            <button onClick={() => actualizar((s) => ({ ...s, encuesta: null }))} className="mt-4 w-full text-center text-sm font-bold text-rubi underline">
+            <button onClick={() => actualizar((s) => ({ ...s, encuesta: null }))} className="mt-4 w-full text-center text-sm font-bold text-esmeralda underline">
               ¿Al final te animas? Responder la encuesta
             </button>
           )}
@@ -73,14 +73,14 @@ function Cierre() {
                 <legend className="mb-2 font-bold">{p.texto}</legend>
                 <div className="flex flex-wrap gap-2">
                   {p.opciones.map((o) => (
-                    <button key={o} type="button" onClick={() => setR({ ...r, [p.key]: o })} className={`rounded-full border-2 px-4 py-2 text-sm font-bold ${r[p.key] === o ? "border-rubi bg-rubi-suave" : "border-border"}`}>
+                    <button key={o} type="button" onClick={() => setR({ ...r, [p.key]: o })} className={`rounded-full border-2 px-4 py-2 text-sm font-bold ${r[p.key] === o ? "border-esmeralda bg-esmeralda-suave" : "border-border"}`}>
                       {o}
                     </button>
                   ))}
                 </div>
               </fieldset>
             ))}
-            <textarea value={r.comentario} onChange={(ev) => setR({ ...r, comentario: ev.target.value })} rows={2} placeholder="¿Algo más? (opcional)" className="w-full rounded-xl border-2 border-input bg-background p-3 text-sm outline-none focus:border-rubi" />
+            <textarea value={r.comentario} onChange={(ev) => setR({ ...r, comentario: ev.target.value })} rows={2} placeholder="¿Algo más? (opcional)" className="w-full rounded-xl border-2 border-input bg-background p-3 text-sm outline-none focus:border-amatista" />
             <Button size="lg" className="w-full" disabled={!completa} onClick={() => actualizar((s) => ({ ...s, encuesta: r }))}>Enviar</Button>
             {pidiendo ? (
               <div className="rounded-lg bg-amatista-suave p-4 text-center">

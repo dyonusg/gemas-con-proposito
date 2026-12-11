@@ -38,7 +38,7 @@ function Perfil() {
     } catch { setAviso("No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."); }
     finally { setOcupado(false); }
   };
-  return <Shell nav={Boolean(e.alias && e.fechaNacimiento)}><h1 className="mt-5 text-3xl font-bold">Tu perfil</h1>
+  return <Shell nav={Boolean(e.alias && e.fechaNacimiento)}><h1 className="mt-5 text-3xl font-semibold">Tu perfil</h1>
     <form className="mt-5 space-y-4" onSubmit={guardar}>
       <ElegirRol valor={tipo} onChange={setTipo} />
       <label className="block text-sm font-bold">Elige un alias<input required minLength={2} maxLength={20} value={alias} onChange={(ev) => setAlias(ev.target.value)} placeholder="Por ejemplo: Rayo" className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 font-normal" /></label>
@@ -46,7 +46,7 @@ function Perfil() {
       <label className="block text-sm font-bold" htmlFor="nacimiento">Tu fecha de nacimiento</label>
       <Button id="nacimiento" type="button" variant="outline" className="h-12 w-full justify-start" aria-expanded={calendario} onClick={() => setCalendario(!calendario)}><CalendarIcon />{nacimiento ? `${dia} de ${(MESES[(mes ?? 1) - 1] ?? "").toLowerCase()} de ${ano}` : "Toca para elegir"}</Button>
       {calendario && <div className="rounded-2xl border-2 border-input bg-card p-3"><FechaNacimiento value={nacimiento} onChange={(v) => { setNacimiento(v); setCalendario(false); }} /></div>}
-      {menor && <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consiente} onChange={(ev) => setConsiente(ev.target.checked)} className="mt-1 size-5 accent-rubi" /><span>Mi familia ha firmado el consentimiento en papel al inscribirme en el campus.</span></label>}
+      {menor && <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consiente} onChange={(ev) => setConsiente(ev.target.checked)} className="mt-1 size-5 accent-esmeralda" /><span>Mi familia ha firmado el consentimiento en papel al inscribirme en el campus.</span></label>}
       {pideCodigo && <label className="block text-sm font-bold">Código de registro de mentor<input required value={codigo} onChange={(ev) => setCodigo(ev.target.value.toUpperCase())} placeholder="Por ejemplo: K7PX2QAB" className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 font-normal tracking-widest" /><span className="mt-1 block text-xs font-normal text-muted-foreground">Para ser mentor necesitas un código que te da la administración de Gemas. El código está reservado para el correo con el que entras y sirve una sola vez.</span></label>}
       {tipo !== "mentor" && <label className="block text-sm font-bold">Código de tu mentor (opcional)<input value={mentor} onChange={(ev) => setMentor(ev.target.value)} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-xs font-normal" /><span className="mt-1 block text-xs font-normal text-muted-foreground">Al vincularte, puede consultar tus avances y solo las reflexiones que compartas.</span></label>}
       {aviso && <p role="alert" className="rounded-xl bg-ambar-suave p-3 text-sm">{aviso}</p>}

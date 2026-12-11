@@ -58,7 +58,7 @@ function TarjetaPage() {
 
   return (
     <Shell>
-      <h1 className="mt-2 text-[32px] font-bold leading-[38px]">Tarjeta para las familias</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Tarjeta para las familias</h1>
       <p className="text-sm text-muted-foreground">Compártela con quien quieras desde tu móvil: WhatsApp, correo o la app que prefieras. Gemas nunca ve tus contactos.</p>
       <SelectorLeccion etiqueta="Gema de la tarjeta" />
 
@@ -69,7 +69,7 @@ function TarjetaPage() {
             <img src={isotipo.url} alt="" className="size-8" />
             <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Esta semana en el grupo</p>
           </div>
-          <h2 className="mt-2 text-2xl font-bold">{L.virtud}</h2>
+          <h2 className="mt-2 text-2xl font-semibold">{L.virtud}</h2>
           <p className="mt-2 text-sm italic">{L.cita}</p>
           <p className="mt-2 text-sm"><strong>Canción:</strong> {L.cancion}</p>
           <p className="mt-2 text-sm"><strong>Idea para casa:</strong> {L.idea}</p>

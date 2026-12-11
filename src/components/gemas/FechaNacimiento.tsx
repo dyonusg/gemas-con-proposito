@@ -23,7 +23,7 @@ export function FechaNacimiento({ value, onChange }: { value: string; onChange: 
 
   const elegirDia = (d: number) => onChange(`${vista.ano}-${pad(vista.mes + 1)}-${pad(d)}`);
 
-  const selectClase = "h-9 rounded-lg border-2 border-input bg-background px-2 text-sm font-bold outline-none focus:border-rubi";
+  const selectClase = "h-9 rounded-lg border-2 border-input bg-background px-2 text-sm font-bold outline-none focus:border-amatista";
 
   return (
     <div>

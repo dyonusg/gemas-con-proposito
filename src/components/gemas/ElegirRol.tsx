@@ -53,7 +53,7 @@ export function ElegirRol({ valor, onChange }: { valor: TipoUsuario; onChange: (
               onClick={() => onChange(id)}
               className={cn(
                 "flex w-full items-start gap-3 rounded-2xl border-2 p-3 text-left transition-colors",
-                activo ? "border-esmeralda bg-esmeralda-suave" : "border-border bg-card hover:border-rubi",
+                activo ? "border-esmeralda bg-esmeralda-suave" : "border-border bg-card hover:border-esmeralda",
               )}
             >
               <span

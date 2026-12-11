@@ -49,7 +49,7 @@ function Autenticacion() {
   return <div className="mx-auto min-h-screen max-w-md px-6 py-8">
     <Link to="/" aria-label="Gemas, volver al inicio"><img src={logo.url} alt="Gemas" className="h-10 w-auto" /></Link>
     <img src={isotipo.url} alt="" className="mx-auto mt-8 size-24" />
-    <h1 className="mt-5 text-3xl font-bold">{correoEnviado ? "Revisa tu correo" : "Bienvenido a Gemas"}</h1>
+    <h1 className="mt-5 text-3xl font-semibold">{correoEnviado ? "Revisa tu correo" : "Bienvenido a Gemas"}</h1>
     <p className="mt-2 text-sm text-muted-foreground">{correoEnviado ? `Hemos enviado un código de un solo uso a ${correoEnviado}.` : "Entra o crea tu cuenta con tu correo, sin contraseña."}</p>
     {!correoEnviado && <>
       <Button variant="outline" className="google-sign-in mt-6 w-full" disabled={cargando} onClick={async () => {
@@ -73,6 +73,6 @@ function Autenticacion() {
       <Button variant="link" disabled={cargando} onClick={() => void pedirCodigo()}>Enviar un código nuevo</Button>
       <Button variant="link" disabled={cargando} onClick={() => { setCorreoEnviado(""); setCodigo(""); setAviso(""); }}>Cambiar correo</Button>
     </div> : <p className="mt-4 text-xs text-muted-foreground">Si es tu primera vez, al entrar elegirás si recorres el camino o acompañas a otras personas.</p>}
-    <Link to="/donar" className="mt-6 block rounded-lg bg-rubi-suave p-4 text-center text-sm font-bold">💛 ¿Quieres apoyar Gemas? Haz una donación, sin necesidad de cuenta</Link>
+    <Link to="/donar" className="mt-6 block rounded-lg bg-ambar-suave p-4 text-center text-sm font-bold">💛 ¿Quieres apoyar Gemas? Haz una donación, sin necesidad de cuenta</Link>
   </div>;
 }

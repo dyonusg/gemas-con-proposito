@@ -44,7 +44,7 @@ function Donar() {
       <PaymentTestModeBanner />
       <Shell nav={false}>
         <Button asChild variant="soft" size="sm" className="mt-4"><Link to="/"><ArrowLeft /> Volver al inicio</Link></Button>
-        <h1 className="mt-3 text-3xl font-bold">Dona a Gemas</h1>
+        <h1 className="mt-3 text-3xl font-semibold">Dona a Gemas</h1>
         <p className="text-sm text-muted-foreground">Gemas es un proyecto sin fines de lucro. No necesitas cuenta para donar.</p>
         {!pagando ? (
           <>
@@ -52,7 +52,7 @@ function Donar() {
               <div className="space-y-2" role="radiogroup">
                 {PROPOSITOS.map((p) => (
                   <button key={p.id} type="button" role="radio" aria-checked={proposito === p.id} onClick={() => setProposito(p.id)}
-                    className={`w-full rounded-lg border-2 p-4 text-left ${proposito === p.id ? "border-rubi bg-rubi-suave" : "border-border bg-card"}`}>
+                    className={`w-full rounded-lg border-2 p-4 text-left ${proposito === p.id ? "border-esmeralda bg-esmeralda-suave" : "border-border bg-card"}`}>
                     <span className="block font-bold">{p.titulo}</span>
                     <span className="text-xs text-muted-foreground">{p.descripcion}</span>
                   </button>

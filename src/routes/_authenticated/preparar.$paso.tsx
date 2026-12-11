@@ -64,7 +64,7 @@ function Preparar() {
         <ArrowLeft className="size-4" /> {esMentor ? "Lecciones" : "Mi camino"}
       </Link>
       <Timeline actual={paso.id} pasos={e.pasos} />
-      <h1 className="mt-2 text-[32px] font-bold leading-[38px]">{paso.titulo}</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">{paso.titulo}</h1>
       <p className="text-sm text-muted-foreground">{paso.descripcion}</p>
       <SelectorLeccion etiqueta="Virtud de esta lección" />
       {leccion ? <Ensayo key={`${paso.id}-${leccion.numero}`} id={paso.id} l={leccion} /> : <p className="mt-6 text-sm text-muted-foreground">Cargando la lección…</p>}
@@ -152,7 +152,7 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
     return (
       <>
         <Seccion titulo="La historia" extra={<Escuchar texto={l.historia_resumen} />}>
-          <p className="rounded-lg bg-rubi-suave p-5">{l.historia_resumen}</p>
+          <p className="rounded-lg bg-esmeralda-suave p-5">{l.historia_resumen}</p>
           {l.historia_autor && <p className="mt-3 text-sm"><span className="font-bold">Autor y obra:</span> {l.historia_autor}</p>}
           {l.historia_url && (
             <a href={l.historia_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold underline">
@@ -290,7 +290,7 @@ function Timeline({ actual, pasos }: { actual: PasoId; pasos: Record<string, { d
             <li key={p.id} className="relative flex flex-1 flex-col items-center">
               {i > 0 && <span className={`absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2 ${hecho ? "bg-esmeralda" : "bg-border"}`} />}
               <Link to="/preparar/$paso" params={{ paso: p.id }} aria-current={activo ? "step" : undefined} className="relative z-10 flex flex-col items-center gap-1">
-                <span className={`flex size-8 items-center justify-center rounded-full border-2 text-xs font-bold ${activo ? "border-rubi bg-rubi text-primary-foreground" : hecho ? "border-esmeralda bg-esmeralda text-primary-foreground" : "border-border bg-card text-muted-foreground"}`}>
+                <span className={`flex size-8 items-center justify-center rounded-full border-2 text-xs font-bold ${activo ? "border-esmeralda bg-esmeralda text-primary-foreground" : hecho ? "border-esmeralda bg-esmeralda text-primary-foreground" : "border-border bg-card text-muted-foreground"}`}>
                   {hecho && !activo ? <Check className="size-4" /> : i + 1}
                 </span>
                 <span className={`text-center text-[10px] leading-tight ${activo ? "font-bold text-foreground" : "text-muted-foreground"}`}>{p.corto}</span>

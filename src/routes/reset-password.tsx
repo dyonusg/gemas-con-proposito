@@ -16,7 +16,7 @@ export const Route = createFileRoute("/reset-password")({
 });
 function RecuperarAcceso() {
   return <Shell nav={false}>
-    <h1 className="mt-4 text-[32px] font-bold leading-[38px]">Ya no necesitas contraseña</h1>
+    <h1 className="mt-4 text-[32px] font-semibold leading-[38px]">Ya no necesitas contraseña</h1>
     <p className="mt-3 text-sm text-muted-foreground">Tu cuenta sigue siendo la misma. Puedes entrar con un código de un solo uso enviado a tu correo.</p>
     <Button asChild className="mt-6 w-full"><Link to="/auth">Volver a entrar</Link></Button>
   </Shell>;

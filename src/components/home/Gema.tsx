@@ -7,12 +7,12 @@ const CUERPO: Record<ColorGema, string> = {
   coral: "M32 6l6 8c10 2 18 10 18 22 0 13-10 22-24 22S8 49 8 36c0-12 8-20 18-22z",
   amatista: "M10 30C10 16 20 8 32 8s22 8 22 22v20c0 4-3 6-6 4l-4-3-4 4c-2 2-4 2-6 0l-4-4-4 4c-2 2-4 2-6 0l-4-4-4 3c-3 2-6 0-6-4z",
 };
-export function Gema({ color = "amatista", className = "", apagada = false }: { color?: ColorGema; className?: string; apagada?: boolean }) {
+export function Gema({ color = "amatista", className = "", apagada = false, oscuro = false }: { color?: ColorGema; className?: string; apagada?: boolean; oscuro?: boolean }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <path d={CUERPO[color]} className={apagada ? "fill-muted-foreground/20" : FILL[color]} />
+      <path d={CUERPO[color]} className={apagada ? (oscuro ? "fill-perla/15" : "fill-muted-foreground/20") : FILL[color]} />
       {apagada ? (
-        <text x="32" y="42" textAnchor="middle" className="fill-muted-foreground/60 font-display" fontSize="22" fontWeight="700">?</text>
+        <text x="32" y="42" textAnchor="middle" className={`${oscuro ? "fill-perla/70" : "fill-muted-foreground/60"} font-display`} fontSize="22" fontWeight="700">?</text>
       ) : (
         <g>
           <ellipse cx="24" cy="34" rx="3.2" ry="4" className="fill-mina" />

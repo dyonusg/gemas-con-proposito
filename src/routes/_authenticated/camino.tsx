@@ -30,13 +30,13 @@ function Camino() {
   return (
     <Shell>
       <p className="mt-2 text-sm font-bold text-muted-foreground">¡Hola, {e.alias ?? "colaborador"}!</p>
-      <h1 className="text-[32px] font-bold leading-[38px]">Tu camino</h1>
+      <h1 className="text-[32px] font-semibold leading-[38px]">Tu camino</h1>
       <SelectorLeccion />
 
       {pasoSig ? (
         <div className="mt-5 overflow-hidden rounded-lg bg-mina p-5 text-perla shadow-card">
           <p className="text-xs font-bold uppercase tracking-wider text-ambar">Tu siguiente paso</p>
-          <h2 className="mt-1 text-2xl font-bold">{pasoSig.titulo}</h2>
+          <h2 className="mt-1 text-2xl font-semibold">{pasoSig.titulo}</h2>
           <p className="mt-1 text-sm text-perla/80">{pasoSig.descripcion} Prepara solo esto.</p>
           <Button asChild className="mt-4">
             <Link to="/preparar/$paso" params={{ paso: pasoSig.id }}>Preparar y ensayar</Link>
@@ -45,7 +45,7 @@ function Camino() {
       ) : (
         <div className="mt-5 rounded-lg bg-ambar p-5 shadow-card">
           <Destello className="size-8" />
-          <h2 className="mt-2 text-2xl font-bold">¡Has facilitado un grupo entero!</h2>
+          <h2 className="mt-2 text-2xl font-semibold">¡Has facilitado un grupo entero!</h2>
           <p className="text-sm">Ya eres facilitador. Mira tu siguiente paso al terminar el campus.</p>
           <Button asChild variant="mina" className="mt-4"><Link to="/cierre">Seguir sirviendo</Link></Button>
         </div>
@@ -61,7 +61,7 @@ function Camino() {
                 <Link
                   to="/preparar/$paso"
                   params={{ paso: p.id }}
-                  className={`flex items-center gap-4 rounded-lg p-3 pr-4 ${esSig ? "bg-card shadow-card ring-2 ring-rubi" : "bg-card/60"}`}
+                  className={`flex items-center gap-4 rounded-lg p-3 pr-4 ${esSig ? "bg-card shadow-card ring-2 ring-esmeralda" : "bg-card/60"}`}
                 >
                   <span className={`relative z-[1] grid size-11 shrink-0 place-items-center rounded-full font-display text-lg font-bold ${r?.dirigido ? p.color : "bg-muted text-muted-foreground"}`}>
                     {r?.dirigido ? <Check className="size-5" strokeWidth={3} /> : esSig ? i + 1 : <Lock className="size-4" />}
@@ -83,7 +83,7 @@ function Camino() {
 
       <Link to="/guardar" className="mt-5 flex items-center justify-between rounded-lg border-2 border-dashed border-border bg-card p-4 text-sm">
         <span><strong>Mi cuenta</strong> · Perfil y vínculo con tu mentor.</span>
-        <span className="font-bold text-rubi">Ver</span>
+        <span className="font-bold text-esmeralda">Ver</span>
       </Link>
 
       <Seccion titulo={`Camináis juntos: tú y ${e.pareja}`}>
