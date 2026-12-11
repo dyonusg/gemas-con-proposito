@@ -55,7 +55,7 @@ export function Rutas({ destino }: { destino: string }) {
             <span className="text-3xl" aria-hidden>{r.icono}</span>
             <h3 className="mt-3">{r.titulo}</h3>
             <p className="mt-2 flex-1 text-sm">{r.texto}</p>
-            <Button asChild variant={r.familias ? "rubi" : "esmeralda"} className="mt-5 h-auto min-h-11 self-start whitespace-normal py-2 text-left">
+            <Button asChild variant={r.familias ? "rubi" : "esmeralda"} className="mt-5 h-auto min-h-11 w-full justify-center whitespace-normal py-2 text-center">
               {r.familias ? <Link to="/familias">{r.boton}<ArrowRight /></Link> : <Link to={destino}>{r.boton}<ArrowRight /></Link>}
             </Button>
           </li>
@@ -173,15 +173,15 @@ export function GemQuiz({ destino }: { destino: string }) {
 function Nivel({ n, i }: { n: (typeof NIVELES)[number]; i: number }) {
   const [ref, visible] = useVisible<HTMLLIElement>(0.6);
   return (
-    <li ref={ref} className="relative flex gap-4 md:flex-col md:items-center md:text-center">
+    <li ref={ref} className="relative flex gap-4 md:h-full md:flex-col md:items-center md:text-center">
       <span className={`relative z-10 flex size-16 shrink-0 items-center justify-center rounded-2xl bg-card shadow-card transition duration-700 ${visible ? "" : "grayscale opacity-50"}`}>
         <Gema color={n.color} className={`size-10 ${visible ? "brillo" : ""}`} />
       </span>
-      <div>
+      <div className="flex min-w-0 flex-1 flex-col md:w-full">
         <p className="text-xs font-bold uppercase text-muted-foreground">Nivel {i + 1}</p>
         <h3 className="text-xl font-semibold">{n.nombre}</h3>
-        <p className="mt-1 text-sm leading-relaxed">{n.texto}</p>
-        <span className="mt-2 inline-block rounded-full bg-esmeralda-suave px-2.5 py-1 text-xs font-bold">🔓 {n.ganas}</span>
+        <p className="mt-1 mb-3 text-sm leading-relaxed">{n.texto}</p>
+        <span className="mt-3 flex min-h-12 items-center justify-center self-start rounded-full bg-esmeralda-suave px-3 py-1.5 text-center text-xs font-bold md:mt-auto md:w-full md:self-stretch">🔓 {n.ganas}</span>
       </div>
     </li>
   );
