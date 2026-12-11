@@ -10,7 +10,6 @@ export const Route = createFileRoute("/cookies")({
 const USOS = [
   ["Sesión de tu cuenta", "Almacenamiento local del navegador", "Mantiene tu sesión abierta después de entrar. Se borra al cerrar sesión.", "Técnica"],
   ["Versión de la web", "Cookie del proveedor de alojamiento", "Asegura que todas las páginas que cargas vienen de la misma versión de la web. No contiene información sobre ti y caduca en un máximo de 7 días.", "Técnica"],
-  ["Pago de donaciones", "Cookies de Stripe, solo en la página de donar", "Las usa Stripe para procesar el pago de forma segura y prevenir el fraude.", "Técnica"],
 ];
 
 function Cookies() {

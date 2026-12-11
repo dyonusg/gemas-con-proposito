@@ -15,7 +15,6 @@ const DATOS = [
   ["Reflexiones personales", "Guardar lo que escribes para que puedas volver a leerlo. Solo las ve tu mentor si decides compartirlas.", "Consentimiento (art. 6.1.a RGPD), que puedes retirar borrándolas."],
   ["Vínculo con un mentor o compañero de camino", "Permitir que la persona que te acompaña vea tus avances.", "Consentimiento (art. 6.1.a RGPD), al introducir su código."],
   ["Progreso en el camino", "Recordar qué sesiones y pasos has completado.", "Ejecución del servicio (art. 6.1.b RGPD)."],
-  ["Donaciones", "Registrar el importe y la fecha de cada donación. Los pagos los gestiona Stripe, que no comparte con nosotros los datos de tu tarjeta. Las donaciones son anónimas y no requieren cuenta.", "Cumplimiento de obligaciones legales y contables (art. 6.1.c RGPD)."],
 ];
 
 function Privacidad() {
@@ -42,7 +41,7 @@ function Privacidad() {
         <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <Pendiente>email</Pendiente>. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (<a className="underline" href="https://www.aepd.es" target="_blank" rel="noreferrer">www.aepd.es</a>).</p>
       </Apartado>
       <Apartado titulo="Encargados del tratamiento">
-        <p>Para prestar el servicio trabajamos con: el proveedor de alojamiento y base de datos de la app; Google, si eliges entrar con tu cuenta de Google; Stripe, si haces una donación; y Google Fonts, que sirve las tipografías de la web y recibe la dirección IP del navegador al cargarlas. <Pendiente>confirmar lista</Pendiente></p>
+        <p>Para prestar el servicio trabajamos con: el proveedor de alojamiento y base de datos de la app; Google, si eliges entrar con tu cuenta de Google; y Google Fonts, que sirve las tipografías de la web y recibe la dirección IP del navegador al cargarlas. <Pendiente>confirmar lista</Pendiente></p>
       </Apartado>
       <Apartado titulo="Estadísticas de visitas">
         <p>Contamos estadísticas básicas de visitas para todas las personas que visitan la web: páginas visitadas, de dónde llegan, país, navegador, sistema operativo y tipo de dispositivo, tiempo en cada página, velocidad de carga, errores y los botones y enlaces en los que se pulsa. Este recuento no usa cookies, no guarda nada en tu dispositivo, no conserva direcciones IP y no te identifica. Los datos detallados se guardan 90 días y los resúmenes diarios, un año. Lovable recoge estos datos por nosotros; la <a className="underline" href="https://lovable.dev/privacy" target="_blank" rel="noreferrer">política de privacidad de Lovable</a> explica cómo los trata.</p>
