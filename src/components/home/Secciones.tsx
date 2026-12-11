@@ -14,7 +14,7 @@ export function Hero({ destino }: { destino: string }) {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-card">✨ Gratis · Sin ánimo de lucro · Para todas las familias</span>
           <h1 className="text-display mt-5">Ayuda a los peques a descubrir lo mejor que llevan dentro.</h1>
-          <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan virtudes como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo y nunca solo.</p>
+          <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan cualidades como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo y nunca solo.</p>
           <p className="mt-4 font-display text-lg italic text-amatista">Lo mejor de ti puede hacer brillar lo mejor de otros.</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button asChild size="lg" className="h-14 px-7 shadow-soft"><Link to={destino}>Empieza tu camino<ArrowRight /></Link></Button>
@@ -68,8 +68,8 @@ export function Rutas({ destino }: { destino: string }) {
 
 const PASOS_SESION = [
   { titulo: "Cita de inspiración", texto: "Una frase de uno de los grandes educadores espirituales de la humanidad, para pensar juntos." },
-  { titulo: "Canción", texto: "Cantar juntos para recordar la virtud con alegría." },
-  { titulo: "Historia", texto: "Un relato que da vida a la virtud." },
+  { titulo: "Canción", texto: "Cantar juntos para recordar la cualidad con alegría." },
+  { titulo: "Historia", texto: "Un relato que da vida a la cualidad." },
   { titulo: "Juego cooperativo", texto: "Jugar colaborando, sin ganadores ni perdedores." },
   { titulo: "Manualidad", texto: "Crear con las manos y llevarse un recuerdo." },
 ];
@@ -79,7 +79,7 @@ export function AsiEsUnaSesion() {
     <section id="sesion" className="scroll-mt-20 bg-card py-14">
       <div className="mx-auto max-w-6xl px-6 md:px-8">
         <h2 className="text-center">Así es una sesión</h2>
-        <p className="text-entradilla mx-auto mt-3 max-w-xl text-center text-pizarra">Cada sesión gira en torno a una sola virtud y dura alrededor de una hora.</p>
+        <p className="text-entradilla mx-auto mt-3 max-w-xl text-center text-pizarra">Cada sesión gira en torno a una sola cualidad y dura alrededor de una hora.</p>
         <ol className="mt-10 grid gap-4 md:grid-cols-5">
           {PASOS_SESION.map((p, i) => (
             <li key={p.titulo} className="rounded-lg border border-border bg-background p-5">

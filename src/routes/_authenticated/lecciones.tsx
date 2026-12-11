@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/lecciones")({
   head: () => ({
     meta: [
       { title: "Sesiones · Gemas" },
-      { name: "description", content: "Consulta los pasos de cada sesión: materiales, cita, virtud, canción, historia, dinámica y manualidad." },
+      { name: "description", content: "Consulta los pasos de cada sesión: materiales, cita, cualidad, canción, historia, dinámica y manualidad." },
       { property: "og:title", content: "Sesiones · Gemas" },
       { property: "og:description", content: "Consulta el contenido de cada paso de la sesión." },
       { property: "og:type", content: "website" },
@@ -26,7 +26,7 @@ function Sesiones() {
         Tú ya recorriste el camino. Aquí consultas los pasos de cada sesión para preparar el grupo o ensayar con quien acompañas.
       </p>
 
-      <SelectorLeccion etiqueta="Virtud a consultar" />
+      <SelectorLeccion etiqueta="Cualidad a consultar" />
 
       <Seccion titulo="Los pasos de esta sesión">
         <ul className="space-y-2">

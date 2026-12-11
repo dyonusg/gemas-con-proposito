@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/gemas")({
   head: () => ({
     meta: [
       { title: "Mis gemas · Gemas" },
-      { name: "description", content: "Tus reflexiones y los momentos en que los peques vivieron la virtud." },
+      { name: "description", content: "Tus reflexiones y los momentos en que los peques vivieron la cualidad." },
       { property: "og:title", content: "Mis gemas · Gemas" },
       { property: "og:description", content: "Recuerda por qué sirves: tus reflexiones y el efecto en los peques." },
       { property: "og:type", content: "website" },
@@ -37,7 +37,7 @@ function MisGemas() {
 
       <div className="mt-5 rounded-lg bg-esmeralda-suave p-5">
         <p className="text-xs font-bold uppercase tracking-wider text-mina/70">Después del grupo · Efecto en los peques</p>
-        <p className="mt-1 font-display text-lg font-semibold">¿En qué momento un peque vivió la virtud hoy?</p>
+        <p className="mt-1 font-display text-lg font-semibold">¿En qué momento un peque vivió la cualidad hoy?</p>
         <textarea value={momento} onChange={(ev) => setMomento(ev.target.value)} rows={3} placeholder="Ej.: una peque compartió sus colores sin que nadie se lo pidiera." className="mt-3 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-esmeralda" />
         <p className="mt-1 text-xs text-muted-foreground">Sin nombres de peques, por favor.</p>
         <Button variant="mina" size="sm" className="mt-3" onClick={guardar} disabled={!momento.trim()}>Guardar momento</Button>
@@ -61,7 +61,7 @@ function Lista({ items, vacio, tono }: { items: Nota[]; vacio: string; tono: str
     <ul className="space-y-2">
       {items.map((n) => (
         <li key={n.id} className={`rounded-lg border-l-4 bg-card p-4 shadow-card ${tono}`}>
-          <p className="text-xs font-bold text-muted-foreground">{sesiones.find(l => l.numero === n.leccion)?.cualidad ?? "Virtud sin indicar"}</p>
+          <p className="text-xs font-bold text-muted-foreground">{sesiones.find(l => l.numero === n.leccion)?.cualidad ?? "Cualidad sin indicar"}</p>
           {n.pregunta && <p className="text-xs font-bold text-muted-foreground">{n.pregunta}</p>}
           <p className="mt-0.5">{n.texto}</p>
           <p className="mt-1 text-xs text-muted-foreground">{mostrarFecha(n.fecha)}</p>

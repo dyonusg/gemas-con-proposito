@@ -9,9 +9,9 @@ const EJEMPLO = { sesion: 5, cualidad: "Generosidad", gema: "Aguamarina", signif
 export const Route = createFileRoute("/familias")({
   head: () => ({ meta: [
     { title: "La gema de esta semana · Gemas" },
-    { name: "description", content: "Para familias: la virtud de la semana y una idea sencilla para seguirla en casa. Sin cuenta y sin datos." },
+    { name: "description", content: "Para familias: la cualidad de la semana y una idea sencilla para seguirla en casa. Sin cuenta y sin datos." },
     { property: "og:title", content: "La gema de esta semana · Gemas" },
-    { property: "og:description", content: "La virtud de la semana y una idea sencilla para seguirla en casa." },
+    { property: "og:description", content: "La cualidad de la semana y una idea sencilla para seguirla en casa." },
   ] }),
   component: Familias,
 });

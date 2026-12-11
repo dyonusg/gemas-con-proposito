@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/camino")({
   head: () => ({
     meta: [
       { title: "Mi camino · Gemas" },
-      { name: "description", content: "Descubre el propósito de cada paso: materiales, cita, virtud, canción, historia, dinámica y manualidad." },
+      { name: "description", content: "Descubre el propósito de cada paso: materiales, cita, cualidad, canción, historia, dinámica y manualidad." },
       { property: "og:title", content: "Mi camino · Gemas" },
       { property: "og:description", content: "Mira dónde estás y cuál es tu siguiente paso." },
       { property: "og:type", content: "website" },

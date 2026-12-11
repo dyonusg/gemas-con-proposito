@@ -1,4 +1,4 @@
-/** Texto editorial breve para acompañar las virtudes de las 24 sesiones. */
+/** Texto editorial breve para acompañar las cualidades de las 24 sesiones. */
 const PROPOSITOS: Record<number, string> = {
   1: "Ayuda a los peques a actuar con buenas intenciones y cuidar lo que llevan en el corazón.",
   2: "Ayuda a los peques a tratar a todos con equidad y reconocer lo que es justo.",
@@ -27,5 +27,5 @@ const PROPOSITOS: Record<number, string> = {
 };
 
 export function propositoVirtud(numero: number) {
-  return PROPOSITOS[numero] ?? "Ayuda a los peques a cultivar esta virtud en su vida cotidiana.";
+  return PROPOSITOS[numero] ?? "Ayuda a los peques a cultivar esta cualidad en su vida cotidiana.";
 }

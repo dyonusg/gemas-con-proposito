@@ -17,7 +17,7 @@ function AvisoLegal() {
         <p><Pendiente>email de contacto</Pendiente></p>
       </Apartado>
       <Apartado titulo="Finalidad">
-        <p>Gemas es un proyecto educativo, independiente y sin ánimo de lucro que acompaña a personas que quieren crear espacios donde niñas y niños de 5 a 11 años descubren y cultivan sus virtudes. El uso de la web es gratuito.</p>
+        <p>Gemas es un proyecto educativo, independiente y sin ánimo de lucro que acompaña a personas que quieren crear espacios donde niñas y niños de 5 a 11 años descubren y cultivan sus cualidades. El uso de la web es gratuito.</p>
       </Apartado>
       <Apartado titulo="Propiedad intelectual">
         <p>Los textos, el diseño y el logotipo de Gemas pertenecen a su titular. Los materiales de terceros pertenecen a sus autores y se enlazan con fines exclusivamente educativos y no comerciales. Puedes consultar el detalle en <Link to="/fuentes" className="underline">Fuentes y créditos</Link>.</p>

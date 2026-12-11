@@ -11,9 +11,9 @@ export const Route = createFileRoute("/_authenticated/tarjeta")({
   head: () => ({
     meta: [
       { title: "Tarjeta para las familias · Gemas" },
-      { name: "description", content: "Crea la tarjeta del grupo con la virtud, la cita, la canción y una idea para casa." },
+      { name: "description", content: "Crea la tarjeta del grupo con la cualidad, la cita, la canción y una idea para casa." },
       { property: "og:title", content: "Tarjeta para las familias · Gemas" },
-      { property: "og:description", content: "Que los peques sigan viviendo la virtud en casa durante la semana." },
+      { property: "og:description", content: "Que los peques sigan viviendo la cualidad en casa durante la semana." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -37,7 +37,7 @@ function Reflexiones() {
 
   const nombre = (n?: number) => {
     const l = sesiones.find((x) => x.numero === n);
-    return l ? l.cualidad : n ? `Virtud de la sesión ${n}` : "Virtud sin indicar";
+    return l ? l.cualidad : n ? `Cualidad de la sesión ${n}` : "Cualidad sin indicar";
   };
   const lista = e[tipo].filter((r) => filtro === "todas" || r.leccion === filtro);
 
@@ -131,10 +131,10 @@ function Editor({ inicial, leccionInicial, tipoReflexion, onGuardar, onCancelar 
   return (
     <div className="mt-4 rounded-lg bg-amatista-suave p-4">
       <p className="text-xs font-bold uppercase tracking-wider text-amatista">{inicial ? "Editar reflexión" : "Nueva reflexión"}</p>
-      <SelectorLeccion etiqueta="Virtud de la reflexión" valor={leccion} onCambiar={setLeccion} />
+      <SelectorLeccion etiqueta="Cualidad de la reflexión" valor={leccion} onCambiar={setLeccion} />
       {inicial?.pregunta && <p className="mt-3 text-xs font-bold text-amatista">{inicial.pregunta}</p>}
       <label className="mt-3 block text-sm font-bold" htmlFor="texto">Tu reflexión</label>
-      <textarea id="texto" value={texto} onChange={(ev) => setTexto(ev.target.value)} rows={4} placeholder={tipoReflexion === "momentos" ? "¿Cómo vivieron los peques esta virtud?" : tipo === "mentor" ? "¿Qué aprendes al acompañar?" : "¿Qué te ha enseñado esta sesión?"} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-amatista" />
+      <textarea id="texto" value={texto} onChange={(ev) => setTexto(ev.target.value)} rows={4} placeholder={tipoReflexion === "momentos" ? "¿Cómo vivieron los peques esta cualidad?" : tipo === "mentor" ? "¿Qué aprendes al acompañar?" : "¿Qué te ha enseñado esta sesión?"} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-amatista" />
       <p className="mt-1 text-xs text-muted-foreground">Sin nombres de peques, por favor.</p>
       {tipoReflexion === "reflexiones" && <><p className="mt-3 text-sm font-bold">¿Quién puede leerla?</p>
       <div className="mt-1 grid grid-cols-3 gap-2" role="radiogroup">

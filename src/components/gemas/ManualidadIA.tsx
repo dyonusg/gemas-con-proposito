@@ -15,7 +15,7 @@ function Ficha({ idea, accion }: { idea: IdeaManualidad; accion: React.ReactNode
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <h3 className="min-w-0">{idea.titulo}</h3>{accion}
       </div>
-      <p className="mt-3 rounded-lg bg-amatista-suave p-4 text-sm"><span className="font-semibold">Cómo refuerza la virtud: </span>{idea.como_refuerza}</p>
+      <p className="mt-3 rounded-lg bg-amatista-suave p-4 text-sm"><span className="font-semibold">Cómo refuerza la cualidad: </span>{idea.como_refuerza}</p>
       <p className="mt-4 text-sm font-semibold">Materiales</p>
       <ul className="mt-1 list-disc pl-5 text-sm">{idea.materiales.map((m) => <li key={m}>{m}</li>)}</ul>
       <p className="mt-4 text-sm font-semibold">Paso a paso</p>

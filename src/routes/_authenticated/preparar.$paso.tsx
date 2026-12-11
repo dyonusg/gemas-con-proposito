@@ -67,7 +67,7 @@ function Preparar() {
       <Timeline actual={paso.id} pasos={e.pasos} />
       <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">{paso.titulo}</h1>
       <p className="text-sm text-muted-foreground">{paso.descripcion}</p>
-      <SelectorLeccion etiqueta="Virtud de esta sesión" />
+      <SelectorLeccion etiqueta="Cualidad de esta sesión" />
       {leccion ? <Ensayo key={`${paso.id}-${leccion.numero}`} id={paso.id} l={leccion} /> : <p className="mt-6 text-sm text-muted-foreground">Cargando la sesión…</p>}
 
       <div className="mt-5 rounded-lg bg-amatista-suave p-4">
@@ -118,7 +118,7 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
   if (id === "materiales")
     return (
       <>
-        <Seccion titulo={`La virtud: ${l.cualidad}`} extra={<Escuchar texto={l.explicacion_virtud} />}>
+        <Seccion titulo={`La cualidad: ${l.cualidad}`} extra={<Escuchar texto={l.explicacion_virtud} />}>
           <p className="rounded-lg bg-amatista-suave p-5">{l.explicacion_virtud}</p>
         </Seccion>
         <Seccion titulo="Para el juego cooperativo">
