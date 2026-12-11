@@ -35,7 +35,7 @@ function Privacidad() {
         <p><Pendiente>plazos de conservación de cada dato</Pendiente></p>
       </Apartado>
       <Apartado titulo="Menores de edad">
-        <p>La edad mínima para crear una cuenta es de {MIN_AGE} años. En España, a partir de los 14 años una persona puede consentir por sí misma el tratamiento de sus datos (art. 7 LOPDGDD). Para menores de 18 años se pide además el consentimiento en papel de su familia.</p>
+        <p>La edad mínima para crear una cuenta es de {MIN_AGE} años. Si tienes 13 años, tu madre, tu padre o la persona que te tutela debe consentir el tratamiento de tus datos antes de empezar. En España, a partir de los 14 años una persona puede consentir por sí misma el tratamiento de sus datos (art. 7 LOPDGDD). Para menores de 18 años se pide además el consentimiento en papel de su familia. Si tienes menos de 16 años, también necesitas su permiso para acompañar a niñas y niños.</p>
       </Apartado>
       <Apartado titulo="Tus derechos">
         <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <Pendiente>email</Pendiente>. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (<a className="underline" href="https://www.aepd.es" target="_blank" rel="noreferrer">www.aepd.es</a>).</p>

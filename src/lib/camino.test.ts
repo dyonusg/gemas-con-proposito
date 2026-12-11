@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { siguientePaso, contarDirigidos, esMenor, cumpleEdadMinima, MIN_AGE } from "./camino";
+import { siguientePaso, contarDirigidos, esMenor, cumpleEdadMinima, MIN_AGE, puedeAccederPorEdad } from "./camino";
 
 describe("camino de colaborador a facilitador", () => {
   it("empieza por preparar los materiales", () => {
@@ -62,6 +62,11 @@ describe("dinámica y manualidad por pasos", () => {
 
 describe("edad mínima para crear cuenta", () => {
   const hoy = new Date("2026-12-11T12:00:00");
+  it("permite crear cuenta desde los 13 años cumplidos", () => {
+    expect(MIN_AGE).toBe(13);
+    expect(cumpleEdadMinima("2013-12-11", hoy)).toBe(true);
+    expect(cumpleEdadMinima("2013-12-12", hoy)).toBe(false);
+  });
   it("quien cumple la edad mínima hoy puede crear cuenta", () => {
     expect(cumpleEdadMinima(`${2026 - MIN_AGE}-12-11`, hoy)).toBe(true);
   });
@@ -70,5 +75,27 @@ describe("edad mínima para crear cuenta", () => {
   });
   it("no hay límite superior de edad", () => {
     expect(cumpleEdadMinima("1950-01-01", hoy)).toBe(true);
+  });
+});
+
+describe("consentimiento para el acceso", () => {
+  const hoy = new Date("2026-12-11T12:00:00");
+  it("a los 13 solo permite acceso con consentimiento", () => {
+    expect(puedeAccederPorEdad("2013-12-11", false, hoy)).toBe(false);
+    expect(puedeAccederPorEdad("2013-12-11", true, hoy)).toBe(true);
+  });
+  it("no permite acceso antes de los 13 ni con consentimiento", () => {
+    expect(puedeAccederPorEdad("2013-12-12", true, hoy)).toBe(false);
+  });
+  it("mantiene el consentimiento para todas las personas menores de 18", () => {
+    expect(puedeAccederPorEdad("2009-12-11", false, hoy)).toBe(false);
+    expect(puedeAccederPorEdad("2009-12-11", true, hoy)).toBe(true);
+  });
+  it("desde los 18 no exige consentimiento familiar", () => {
+    expect(puedeAccederPorEdad("2008-12-11", false, hoy)).toBe(true);
+  });
+  it("no permite acceso con una fecha vacía o inválida", () => {
+    expect(puedeAccederPorEdad("", true, hoy)).toBe(false);
+    expect(puedeAccederPorEdad("inválida", true, hoy)).toBe(false);
   });
 });

@@ -11,7 +11,7 @@ export function contarDirigidos(pasos: Partial<Record<PasoId, RegistroPaso>>) {
 }
 
 /** Edad mínima para crear una cuenta. Cámbiala solo aquí. */
-export const MIN_AGE = 14;
+export const MIN_AGE = 13;
 export const textoEdadMinima = () => `Para crear una cuenta necesitas tener al menos ${MIN_AGE} años. Las familias pueden usar /familias sin cuenta.`;
 
 /** Edad en años cumplidos en la fecha de referencia. */
@@ -31,6 +31,11 @@ export function esMenor(fechaNacimiento: string, hoy: Date = new Date()): boolea
   const cumple18 = new Date(nacimiento);
   cumple18.setFullYear(cumple18.getFullYear() + 18);
   return hoy < cumple18;
+}
+
+/** El acceso requiere edad suficiente y consentimiento en papel si es menor. */
+export function puedeAccederPorEdad(fechaNacimiento: string, consentimiento: boolean, hoy: Date = new Date()): boolean {
+  return cumpleEdadMinima(fechaNacimiento, hoy) && (!esMenor(fechaNacimiento, hoy) || consentimiento);
 }
 
 import type { Compartir } from "./store";

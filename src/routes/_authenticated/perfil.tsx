@@ -8,7 +8,7 @@ import { FechaNacimiento, MESES } from "@/components/gemas/FechaNacimiento";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { actualizar, useGemas } from "@/lib/store";
-import { esMenor, esCodigoMentor, cumpleEdadMinima, textoEdadMinima } from "@/lib/camino";
+import { edad, esMenor, esCodigoMentor, cumpleEdadMinima, puedeAccederPorEdad, textoEdadMinima } from "@/lib/camino";
 import { aliasValido } from "@/lib/cuenta";
 import { esperarGuardado } from "@/lib/nube";
 export const Route = createFileRoute("/_authenticated/perfil")({
@@ -24,7 +24,7 @@ function Perfil() {
   const menor = nacimiento ? esMenor(nacimiento) : false;
   const [ano, mes, dia] = nacimiento.split("-").map(Number);
   const edadOk = nacimiento ? cumpleEdadMinima(nacimiento) : true;
-  const listo = aliasValido(alias) && nacimiento && edadOk && (!menor || consiente) && (!pideCodigo || codigo.trim().length >= 6) && (tipo === "mentor" || !mentor || esCodigoMentor(mentor));
+  const listo = aliasValido(alias) && nacimiento && puedeAccederPorEdad(nacimiento, consiente) && (!pideCodigo || codigo.trim().length >= 6) && (tipo === "mentor" || !mentor || esCodigoMentor(mentor));
   const guardar = async (ev: React.FormEvent) => {
     ev.preventDefault(); if (!listo) return; setOcupado(true); setAviso("");
     try {
@@ -49,7 +49,7 @@ function Perfil() {
       <Button id="nacimiento" type="button" variant="outline" className="h-12 w-full justify-start" aria-expanded={calendario} onClick={() => setCalendario(!calendario)}><CalendarIcon />{nacimiento ? `${dia} de ${(MESES[(mes ?? 1) - 1] ?? "").toLowerCase()} de ${ano}` : "Toca para elegir"}</Button>
       {calendario && <div className="rounded-2xl border-2 border-input bg-card p-3"><FechaNacimiento value={nacimiento} onChange={(v) => { setNacimiento(v); setCalendario(false); }} /></div>}
       {!edadOk && <p role="alert" className="rounded-[8px] bg-ambar-suave p-3 text-sm">{textoEdadMinima()}</p>}
-      {menor && <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consiente} onChange={(ev) => setConsiente(ev.target.checked)} className="mt-1 size-5 accent-esmeralda" /><span>Mi familia ha firmado el consentimiento en papel al inscribirme en el campus.<span className="mt-1 block"><Pendiente>quién guarda ese consentimiento y cómo se solicita</Pendiente></span></span></label>}
+      {menor && <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consiente} onChange={(ev) => setConsiente(ev.target.checked)} className="mt-1 size-5 accent-esmeralda" /><span>Mi madre, mi padre o la persona que me tutela ha firmado el consentimiento en papel para participar en Gemas.{edad(nacimiento) < 14 && <span className="mt-1 block">Incluye su consentimiento para el tratamiento de mis datos y para crear mi cuenta.</span>}{edad(nacimiento) < 16 && <span className="mt-1 block">También tengo su permiso para acompañar a niñas y niños.</span>}<span className="mt-1 block"><Pendiente>quién guarda ese consentimiento y cómo se solicita</Pendiente></span></span></label>}
       {pideCodigo && <label className="block text-sm font-bold">Código de registro de mentor<input required value={codigo} onChange={(ev) => setCodigo(ev.target.value.toUpperCase())} placeholder="Por ejemplo: K7PX2QAB" className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 font-normal tracking-widest" /><span className="mt-1 block text-xs font-normal text-muted-foreground">Para ser mentor necesitas un código que te da la administración de Gemas. El código está reservado para el correo con el que entras y sirve una sola vez.</span></label>}
       {tipo !== "mentor" && <label className="block text-sm font-bold">Código de tu mentor (opcional)<input value={mentor} onChange={(ev) => setMentor(ev.target.value)} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-xs font-normal" /><span className="mt-1 block text-xs font-normal text-muted-foreground">Al vincularte, puede consultar tus avances y solo las reflexiones que compartas.</span></label>}
       {aviso && <p role="alert" className="rounded-xl bg-ambar-suave p-3 text-sm">{aviso}</p>}

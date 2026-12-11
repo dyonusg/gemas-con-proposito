@@ -36,6 +36,7 @@ use the editor.
 - Session content (24 sessions) lives in the `lecciones` table (prayers in `oraciones`/`lecciones.oracion*` are deprecated and never shown), loaded from the owner's spreadsheet; full Ruhí stories stay linked (`historia_url`), not reproduced, because rights are not cleared.
 - `src/lib/nube.ts` hydrates only the authenticated owner's Cloud state and serializes saves; linked mentors/companions read only authorized progress and shared notes, never the private snapshot.
 - Path logic (next step, counts) lives in `src/lib/camino.ts` with tests beside it.
+- Profile submission and private-screen gating reuse `puedeAccederPorEdad` from `src/lib/camino.ts` so age and paper-consent requirements cannot diverge.
 - Both roles reuse the lesson-linked reflections editor and store; mentor reflections never update path progress.
 - Personal reflections and child observations share CRUD helpers in `src/lib/reflexiones.ts`; new entries require a virtue and ISO creation date, edits preserve creation dates, and child observations stay owner-private in the Cloud snapshot.
 - `Acceso` owns the global auth subscription and logout teardown; the `_authenticated` layout validates the user and profile before rendering private screens.

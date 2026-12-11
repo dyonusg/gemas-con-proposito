@@ -1,6 +1,6 @@
 # Tasks
 - [x] Apply the requested copy consistency changes and verify FAQ, quiz, legal pages and home metadata.
-- [ ] Confirm whether to lower actual account access to 13; awaiting the owner's answer before changing access and consent.
+- [x] Allow account access from age 13, retain family consent for minors and check profile gating and privacy copy.
 - [x] Refresh «Quiénes somos» and verify collaboration links and the /donar redirect.
 - [x] Give personal and child-observation reflections virtue links, saved dates and full CRUD; verify saved changes.
 - [x] Create a welcoming public home explaining Gemas' purpose with clear access and donation links.
