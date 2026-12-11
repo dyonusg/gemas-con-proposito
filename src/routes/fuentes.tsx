@@ -25,6 +25,7 @@ function Fuentes() {
       <Link to="/" aria-label="Gemas, inicio"><img src={logo.url} alt="Gemas" className="h-9 w-auto" /></Link>
       <Link to="/" className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-pizarra"><ArrowLeft className="size-4" /> Volver al inicio</Link>
       <h1 className="mt-4">Fuentes y créditos</h1>
+      <p className="text-entradilla mt-3 text-pizarra">Gemas es independiente y horizontal: no está vinculada a ninguna institución ni comunidad.</p>
       <p className="text-entradilla mt-3 text-pizarra">Las sesiones de Gemas se inspiran en estos programas y recursos.</p>
       <p className="mt-3 text-sm text-pizarra">Estos materiales pertenecen a sus autores. Gemas los enlaza solo desde su parte gratuita y no los usa con fines comerciales.</p>
       <ul className="mt-8 space-y-3">

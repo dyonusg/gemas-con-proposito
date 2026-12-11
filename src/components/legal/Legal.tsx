@@ -36,7 +36,7 @@ const ENLACES = [
 export function PiePagina() {
   return (
     <footer id="pie" className="border-t border-border px-6 pt-6 pb-28 text-center text-xs leading-relaxed text-muted-foreground">
-      <p className="mx-auto max-w-2xl">Gemas es un proyecto educativo e independiente. Lo esencial es gratis para siempre para familias y para quien empieza, sin publicidad y sin vender datos. Gemas acompaña, no sustituye la formación. Las sesiones se inspiran en programas educativos con años de experiencia en todo el mundo, como el del Instituto Ruhí. Citamos y enlazamos siempre las fuentes originales.</p>
+      <p className="mx-auto max-w-2xl">Gemas es un proyecto educativo, independiente y horizontal. Lo esencial es gratis para siempre para familias y para quien empieza, sin publicidad y sin vender datos. Gemas acompaña, no sustituye la formación. Nos inspiramos en los grandes educadores espirituales de la humanidad y citamos siempre nuestras fuentes.</p>
       <nav aria-label="Información legal" className="mx-auto mt-3 flex max-w-2xl flex-wrap justify-center gap-x-4 gap-y-2 font-semibold">
         {ENLACES.map((e) => <Link key={e.to} to={e.to} className="underline-offset-4 hover:underline">{e.label}</Link>)}
       </nav>

@@ -1,4 +1,5 @@
 # Tasks
+- [x] Unify the independent/horizontal editorial copy without design changes, audit remaining religious references and verify public pages and session-source links.
 - [ ] Enable the age-13 family email consent flow, signed acceptance, guardian email/date retention, resend and deletion after 15 days; waiting for the owner’s email sending domain.
 - [x] Update privacy with the minimum age, planned guardian email/date retention and withdrawal contact, explicitly marking email consent as not yet enabled.
 - [x] Add under-13 pre-sign-in protection and the one-time family-permission notice; verify the preparatory age-13 block.

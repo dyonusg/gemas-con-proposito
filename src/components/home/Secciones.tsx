@@ -100,7 +100,7 @@ export function Rutas({ destino }: { destino: string }) {
 }
 
 const PASOS_SESION = [
-  { titulo: "Cita de inspiración", texto: "Una frase de uno de los grandes educadores espirituales de la humanidad, para pensar juntos." },
+  { titulo: "Cita de inspiración", texto: "Una frase de uno de los grandes educadores espirituales de la humanidad, cada semana de uno distinto, para pensar juntos." },
   { titulo: "Canción", texto: "Cantar juntos para recordar la cualidad con alegría." },
   { titulo: "Historia", texto: "Un relato que da vida a la cualidad." },
   { titulo: "Juego cooperativo", texto: "Jugar colaborando, sin ganadores ni perdedores." },

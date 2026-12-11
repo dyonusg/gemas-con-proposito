@@ -61,7 +61,7 @@ function Cierre() {
               ¿Al final te animas? Responder la encuesta
             </button>
           )}
-          <a href="https://www.bahai.es/contacto/" target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-between rounded-lg border-2 border-border bg-card p-4 text-sm font-bold">
+          <a href="mailto:hola@gemasconproposito.com" className="mt-4 flex items-center justify-between rounded-lg border-2 border-border bg-card p-4 text-sm font-bold">
             ¿Prefieres escribirnos tú? Contacta aquí <ExternalLink className="size-4" />
           </a>
         </>
