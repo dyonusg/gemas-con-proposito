@@ -40,23 +40,6 @@ export const NIVELES: { nombre: string; texto: string; ganas: string; color: Col
   { nombre: "Mentor/a", texto: "Acompañas a quien empieza, como hicieron contigo.", ganas: "La alegría de acompañar", color: "ambar" },
 ];
 
-/** CIFRAS DE EJEMPLO: sustitúyelas por datos reales antes de presentarlas como tales. */
-export const CIFRAS_SON_EJEMPLO = true;
-export const CIFRAS: { valor: number; etiqueta: string }[] = [
-  { valor: 120, etiqueta: "personas en camino" },
-  { valor: 480, etiqueta: "peques acompañados" },
-  { valor: 950, etiqueta: "grupos realizados" },
-  { valor: 12, etiqueta: "comunidades" },
-];
-
-/** HISTORIAS DE EJEMPLO (placeholder): sustitúyelas por testimonios reales con permiso. */
-export const HISTORIAS: { nombre: string; edad: number; ciudad: string; gema: string; frase: string }[] = [
-  { nombre: "Lucía", edad: 17, ciudad: "Madrid", gema: "alegria", frase: "Pensaba que no sabría hablar con peques. Ahora espero los sábados toda la semana." },
-  { nombre: "Samuel", edad: 21, ciudad: "Valencia", gema: "paciencia", frase: "Aprendí que escuchar también es enseñar." },
-  { nombre: "Aisha", edad: 19, ciudad: "Barcelona", gema: "valentia", frase: "Mi primera historia me temblaba la voz. Los peques aplaudieron igual." },
-  { nombre: "Diego", edad: 24, ciudad: "Sevilla", gema: "generosidad", frase: "Doy una hora a la semana y recibo muchísimo más." },
-];
-
 export const COMPANIA: { titulo: string; emoji: string; detras: string }[] = [
   { titulo: "Compañero de camino", emoji: "🤝", detras: "Preparáis y vivís los grupos juntos. Siempre hay alguien a tu lado." },
   { titulo: "Mentor", emoji: "🌱", detras: "Un facilitador con experiencia que te acompaña y te anima." },

@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Heart, Share2, RotateCcw, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gema } from "./Gema";
 import { Reveal, useVisible } from "./Reveal";
-import { GEMAS, QUIZ, NIVELES, CIFRAS, CIFRAS_SON_EJEMPLO, HISTORIAS, COMPANIA, gemaPorId, nombreGema } from "@/lib/home-contenido";
+import { GEMAS, QUIZ, NIVELES, COMPANIA, gemaPorId, nombreGema } from "@/lib/home-contenido";
 import { toast } from "sonner";
 
 export function Hero({ destino }: { destino: string }) {
   return (
     <section id="hero" className="relative bg-background">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 pt-8 pb-12 md:grid-cols-2 md:px-8 md:py-20">
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-8 px-6 pt-8 pb-12 md:grid-cols-2 md:px-8 md:py-20">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-card">✨ Gratis · Sin ánimo de lucro · Para todas las familias</span>
           <h1 className="text-display mt-5">Ayuda a los peques a descubrir lo mejor que llevan dentro.</h1>
@@ -204,19 +204,6 @@ export function PathMap() {
   );
 }
 
-function Contador({ valor }: { valor: number }) {
-  const [ref, visible] = useVisible<HTMLSpanElement>(0.5);
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!visible) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(valor); return; }
-    let f = 0; const t0 = performance.now();
-    const paso = (t: number) => { const k = Math.min(1, (t - t0) / 1400); setV(Math.round(valor * (1 - (1 - k) ** 3))); if (k < 1) f = requestAnimationFrame(paso); };
-    f = requestAnimationFrame(paso); return () => cancelAnimationFrame(f);
-  }, [visible, valor]);
-  return <span ref={ref}>{v}</span>;
-}
-
 export function ImpactChain() {
   const cadena = [["🙋", "Tú"], ["🧒", "Un peque"], ["🏡", "Su familia"], ["🌍", "Tu comunidad"]];
   return (
@@ -232,35 +219,18 @@ export function ImpactChain() {
           </div>
         ))}
       </Reveal>
-      <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-        {CIFRAS.map((c) => (
-          <div key={c.etiqueta} className="rounded-3xl border border-border bg-card p-5 text-center">
-            <p className="font-display text-4xl font-bold"><Contador valor={c.valor} />+</p>
-            <p className="mt-1 text-sm font-bold">{c.etiqueta}</p>
-          </div>
-        ))}
-      </div>
-      {CIFRAS_SON_EJEMPLO && <p className="mt-3 text-center text-xs text-muted-foreground">Cifras de ejemplo, pronto mostraremos datos reales.</p>}
     </section>
   );
 }
 
-export function Stories() {
+export function Empezando({ destino }: { destino: string }) {
   return (
-    <section id="historias" className="scroll-mt-20 bg-background py-14">
-      <Reveal className="px-6 text-center"><h2 className="text-3xl font-semibold md:text-4xl">Personas que ya están en marcha</h2><p className="mt-2 text-xs text-muted-foreground">Historias de ejemplo</p></Reveal>
-      <ul className="mx-auto mt-8 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 md:px-8">
-        {HISTORIAS.map((h) => { const g = gemaPorId(h.gema); return (
-          <li key={h.nombre} className="flex aspect-[9/14] w-60 shrink-0 snap-center flex-col justify-between rounded-[2rem] bg-card p-5 shadow-card">
-            <div className="flex items-center gap-3">
-              <span className="flex size-12 items-center justify-center rounded-full bg-amatista font-display text-xl font-bold text-blanco">{h.nombre[0]}</span>
-              <div><p className="font-bold">{h.nombre}, {h.edad}</p><p className="text-xs text-muted-foreground">{h.ciudad}</p></div>
-            </div>
-            <p className="font-display text-xl font-bold leading-snug">“{h.frase}”</p>
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-muted px-3 py-1 text-xs font-bold"><Gema color={g.color} className="size-4" />Descubrió: {g.nombre}</span>
-          </li>
-        ); })}
-      </ul>
+    <section className="mx-auto max-w-3xl px-6 py-14 text-center md:px-8">
+      <Reveal className="rounded-lg bg-esmeralda-suave p-8">
+        <h2>Estamos empezando</h2>
+        <p className="text-entradilla mx-auto mt-3 max-w-xl">Gemas está en su primer piloto. Sé de las primeras personas en recorrer el camino y ayúdanos a mejorarlo.</p>
+        <Button asChild size="lg" variant="esmeralda" className="mt-6 h-12 px-6"><Link to={destino}>Empezar el nivel 1<ArrowRight /></Link></Button>
+      </Reveal>
     </section>
   );
 }
@@ -285,21 +255,20 @@ export function NeverAlone() {
 }
 
 export function GemCollection() {
-  const [abierta, setAbierta] = useState<string | null>(null);
-  const actual = GEMAS.find((g) => g.id === abierta);
   return (
     <section className="bg-mina py-14 text-perla">
       <div className="mx-auto max-w-5xl px-6 md:px-8">
-        <Reveal className="text-center"><h2 className="text-3xl font-semibold md:text-4xl">Las gemas que irás descubriendo</h2></Reveal>
-        <div className="mt-8 grid grid-cols-5 gap-3 md:gap-5">
+        <Reveal className="text-center"><h2 className="text-3xl font-semibold text-perla md:text-4xl">Las gemas que irás descubriendo</h2></Reveal>
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4">
           {GEMAS.map((g) => (
-            <button key={g.id} type="button" onClick={() => setAbierta(g.id)} onMouseEnter={() => setAbierta(g.id)} aria-label={`${g.nombre}: ${g.desbloqueo}`} className={`group flex aspect-square flex-col items-center justify-center rounded-2xl bg-perla/5 transition hover:bg-perla/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar ${abierta === g.id ? "bg-perla/15" : ""}`}>
-              <Gema color={g.color} apagada={abierta !== g.id} oscuro className="size-8 transition group-hover:scale-110 md:size-12" />
-              {abierta !== g.id && <Lock className="mt-1 size-3 opacity-70" aria-hidden />}
-            </button>
+            <li key={g.id} className="relative flex flex-col items-center rounded-2xl bg-perla/5 p-4 text-center">
+              <Lock className="absolute top-2.5 right-2.5 size-3 opacity-50" aria-label="Por descubrir" />
+              <Gema color={g.color} className="size-12" />
+              <p className="mt-2 font-display text-lg font-semibold text-perla">{g.nombre}</p>
+              <p className="mt-1 text-xs leading-snug text-perla/75">{g.desbloqueo}</p>
+            </li>
           ))}
-        </div>
-        <p className="mt-6 min-h-12 text-center" aria-live="polite">{actual ? <><b className="text-ambar">{actual.nombre}</b> · {actual.desbloqueo}</> : "Toca una gema y te contamos cómo descubrirla."}</p>
+        </ul>
       </div>
     </section>
   );
@@ -307,7 +276,7 @@ export function GemCollection() {
 
 export function FinalCTA({ destino }: { destino: string }) {
   return (
-    <section className="relative overflow-hidden bg-ambar-suave px-6 py-16 text-center">
+    <section id="cta-final" className="relative overflow-hidden bg-ambar-suave px-6 py-16 text-center">
       <div className="particulas" aria-hidden>{Array.from({ length: 10 }).map((_, i) => <i key={i} style={{ left: `${i * 10 + 4}%`, animationDelay: `${i * 0.7}s` }} />)}</div>
       <div className="relative mx-auto max-w-xl">
         <h2 className="text-3xl font-semibold md:text-4xl">Tus ganas de aportar ya son un comienzo.</h2>
@@ -329,15 +298,20 @@ export function SupportBlock() {
 
 export function CtaFlotante({ destino }: { destino: string }) {
   const [ver, setVer] = useState(false);
-  const r = useRef<IntersectionObserver | null>(null);
   useEffect(() => {
-    const hero = document.getElementById("hero"); if (!hero) return;
-    r.current = new IntersectionObserver(([e]) => setVer(!e?.isIntersecting), { threshold: 0 });
-    r.current.observe(hero); return () => r.current?.disconnect();
+    const ids = ["hero", "cta-final", "pie"];
+    const estado = new Map<string, boolean>();
+    const obs = new IntersectionObserver((es) => {
+      es.forEach((e) => estado.set(e.target.id, e.isIntersecting));
+      const heroPasado = !estado.get("hero") && (document.getElementById("hero")?.getBoundingClientRect().bottom ?? 1) < 0;
+      setVer(heroPasado && !estado.get("cta-final") && !estado.get("pie"));
+    }, { threshold: 0 });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+    return () => obs.disconnect();
   }, []);
   return (
-    <div className={`fixed inset-x-4 bottom-4 z-30 transition md:hidden ${ver ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`}>
-      <Button asChild size="lg" className="h-14 w-full text-base shadow-soft"><Link to={destino}>¡Empieza tu camino!<ArrowRight /></Link></Button>
+    <div className={`fixed inset-x-4 bottom-4 z-30 transition md:hidden ${ver ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`} aria-hidden={!ver}>
+      <Button asChild size="lg" className="h-14 w-full text-base shadow-soft"><Link to={destino} tabIndex={ver ? 0 : -1}>Empieza tu camino<ArrowRight /></Link></Button>
     </div>
   );
 }
