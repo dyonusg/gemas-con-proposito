@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { createMemoryHistory, createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
@@ -13,5 +13,19 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/");
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+
+  it("redirects /donar to the collaboration section without a checkout", async () => {
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ["/donar"] }),
+      context: { queryClient: new QueryClient() },
+      isServer: false,
+    });
+
+    await router.load();
+
+    expect(router.state.location.pathname).toBe("/quienes-somos");
+    expect(router.state.location.hash).toBe("colabora");
   });
 });

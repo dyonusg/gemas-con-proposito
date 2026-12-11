@@ -42,7 +42,8 @@ use the editor.
 - Email access uses the Cloud Auth OTP helpers in `src/lib/acceso-otp.ts` for both new and existing accounts; only verified sessions unlock access, avoiding custom credentials or OTP storage.
 - Unique normalized aliases are enforced by a database index and trigger; duplicate legacy aliases must be reclaimed through the profile form.
 - Mentor role requires a one-use code from codigos_mentor reserved for one email and redeemed via canjear_codigo_mentor (matches the JWT email); elegir_tipo refuses mentor otherwise; the responsable role is the admin who generates codes.
-- Donations are paused: /donar only shows a thank-you note and nothing links to it; the Stripe checkout code (src/utils/payments.functions.ts, webhook, src/lib/donacion.ts with tests, admin list) stays dormant for a future relaunch.
+- Donations are paused: /donar permanently redirects to /quienes-somos#colabora; the Stripe checkout code (src/utils/payments.functions.ts, webhook, src/lib/donacion.ts with tests, admin list) stays dormant for a future relaunch.
+- The about-page team uses an empty typed roster until real profiles are supplied; render its introductory message rather than invented people.
 
 - Step ids `dinamica`/`manualidad` stay as-is (shown as Juego cooperativo/Manualidad) so saved progress and `progreso_pasos` rows keep working.
 - Legal/info pages share `src/components/legal/Legal.tsx` (`PaginaLegal`, `Pendiente` for missing data, never invented) and the global `PiePagina` rendered in `__root.tsx`, so every screen gets the same footer links.
