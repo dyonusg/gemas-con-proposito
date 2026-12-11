@@ -1,3 +1,4 @@
+import { Pendiente } from "@/components/legal/Legal";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from "@stripe/react-stripe-js";
@@ -64,7 +65,7 @@ function Donar() {
                 <Button type="button" variant={!mensual ? "esmeralda" : "soft"} aria-pressed={!mensual} onClick={() => setMensual(false)}>Una vez</Button>
                 <Button type="button" variant={mensual ? "esmeralda" : "soft"} aria-pressed={mensual} onClick={() => setMensual(true)}>Cada mes</Button>
               </div>
-              {mensual && <p className="mt-2 text-xs text-muted-foreground">Se cobrará cada mes. Puedes pedir que la cancelemos en cualquier momento respondiendo al correo del recibo.</p>}
+              {mensual && <p className="mt-2 text-xs text-muted-foreground">Se cobrará cada mes. Puedes pedir que la cancelemos en cualquier momento escribiéndonos a <Pendiente>email de contacto</Pendiente>.</p>}
             </Seccion>
             <Seccion titulo="¿Cuánto quieres donar?">
               <div className="grid grid-cols-4 gap-2">
@@ -78,6 +79,7 @@ function Donar() {
               )}
             </Seccion>
             <Button className="mt-6 w-full" disabled={!valido} onClick={() => { setError(""); setPagando(true); }}><Heart /> Donar {valido ? `${eur} €${mensual ? " al mes" : ""}` : ""}</Button>
+            <p className="mt-4 rounded-lg bg-muted p-3 text-center text-xs text-muted-foreground">Gemas es un proyecto sin ánimo de lucro. Por ahora no podemos emitir certificados de donación con efectos fiscales.</p>
             <p className="mt-4 text-center text-sm"><Link to="/" className="font-bold text-muted-foreground hover:text-foreground">Volver al inicio de Gemas</Link></p>
           </>
         ) : (
