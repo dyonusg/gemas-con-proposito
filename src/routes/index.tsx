@@ -7,9 +7,9 @@ import logo from "@/assets/gemas-logo.svg.asset.json";
 import { Hero, PorQueExiste, Rutas, AsiEsUnaSesion, GemQuiz, PathMap, ImpactChain, Empezando, NeverAlone, GemCollection, FinalCTA, SupportBlock, CtaFlotante } from "@/components/home/Secciones";
 
 const TITULO = "Gemas · Espacios donde los peques descubren sus cualidades";
-const DESC = "Acompaña a niñas y niños de 5 a 11 años a descubrir y cultivar sus cualidades. Paso a paso, gratis y nunca solo.";
+const DESC = "Cada peque es una mina llena de gemas. Gemas acompaña a quien quiere ayudar a niñas y niños de 5 a 11 años a descubrir sus cualidades. Gratis para las familias y nunca solo.";
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [ { title: TITULO }, { name: "description", content: DESC }, { property: "og:title", content: TITULO }, { property: "og:description", content: DESC }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://gemas-con-proposito.lovable.app/og-gemas.png" }, { name: "twitter:image", content: "https://gemas-con-proposito.lovable.app/og-gemas.png" } ] }),
+  head: () => ({ meta: [ { title: TITULO }, { name: "description", content: DESC }, { property: "og:title", content: TITULO }, { property: "og:description", content: DESC }, { property: "og:type", content: "website" }, { property: "og:url", content: "https://gemas-con-proposito.lovable.app/" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://gemas-con-proposito.lovable.app/og-gemas.png" }, { name: "twitter:image", content: "https://gemas-con-proposito.lovable.app/og-gemas.png" } ], links: [{ rel: "canonical", href: "https://gemas-con-proposito.lovable.app/" }] }),
   component: Inicio,
 });
 

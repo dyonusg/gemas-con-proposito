@@ -144,7 +144,7 @@ function tarjetaStories(nombre: string, frase: string): Promise<Blob | null> {
   const palabras = frase.split(" "); let linea = ""; let y = 1010;
   for (const p of palabras) { if (x.measureText(linea + p).width > 760) { x.fillText(linea, 540, y); linea = ""; y += 66; } linea += p + " "; }
   x.fillText(linea, 540, y);
-  x.font = "600 50px 'Fraunces', Georgia, serif"; x.fillText("¡Descubre el tuyo en Gemas! ✨", 540, 1700);
+  x.font = "600 50px 'Fraunces', Georgia, serif"; x.fillText("¡Descubre tu gema en Gemas! ✨", 540, 1700);
   return new Promise((r) => c.toBlob(r, "image/png"));
 }
 
@@ -155,8 +155,8 @@ export function GemQuiz({ destino }: { destino: string }) {
   const ganadora = gemaPorId(Object.entries(conteo).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "amor");
   const actual = QUIZ[respuestas.length];
   const compartir = async () => {
-    const texto = `Mi personaje en Gemas es ${nombreGema(ganadora.nombre)}: ${ganadora.frase} ¡Descubre el tuyo! ✨`;
-    const blob = await tarjetaStories(nombreGema(ganadora.nombre), ganadora.frase);
+    const texto = `Mi gema es ${ganadora.nombre}: ${ganadora.frase} ¡Descubre tu gema! ✨`;
+    const blob = await tarjetaStories(ganadora.nombre, ganadora.frase);
     const file = blob ? new File([blob], "mi-gema.png", { type: "image/png" }) : null;
     try {
       if (file && navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: texto });

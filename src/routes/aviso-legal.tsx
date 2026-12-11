@@ -3,7 +3,10 @@ import { PaginaLegal, Apartado, Pendiente } from "@/components/legal/Legal";
 import { cabecera } from "@/components/legal/head";
 
 export const Route = createFileRoute("/aviso-legal")({
-  head: () => cabecera("/aviso-legal", "Aviso legal", "Titular, finalidad y condiciones de uso de Gemas."),
+  head: () => {
+    const datos = cabecera("/aviso-legal", "Aviso legal", "Titular, finalidad y condiciones de uso de Gemas.");
+    return { ...datos, meta: [...datos.meta, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] };
+  },
   component: AvisoLegal,
 });
 
@@ -20,7 +23,7 @@ function AvisoLegal() {
         <p>Gemas es un proyecto con finalidad educativa que acompaña a personas que quieren crear espacios donde niñas y niños de 5 a 11 años descubren y cultivan sus cualidades. El uso de la web es gratuito.</p>
       </Apartado>
       <Apartado titulo="Propiedad intelectual">
-        <p>Los textos, el diseño y el logotipo de Gemas pertenecen a su titular. Los materiales de terceros pertenecen a sus autores y se enlazan con fines exclusivamente educativos y no comerciales. Puedes consultar el detalle en <Link to="/fuentes" className="underline">Fuentes y créditos</Link>.</p>
+        <p>Los textos, el diseño y el logotipo de Gemas pertenecen a su titular. Los materiales de terceros pertenecen a sus autores y se enlazan solo desde la parte gratuita de Gemas, con fines educativos y no comerciales. Puedes consultar el detalle en <Link to="/fuentes" className="underline">Fuentes y créditos</Link>.</p>
       </Apartado>
       <Apartado titulo="Responsabilidad">
         <p>Gemas ofrece materiales de apoyo y no sustituye la formación ni el acompañamiento de un mentor. Cada persona es responsable de cómo organiza y desarrolla sus sesiones. Gemas no se hace responsable del contenido de las webs externas a las que enlaza ni de las interrupciones técnicas del servicio, aunque procurará resolverlas con la mayor rapidez posible.</p>

@@ -47,5 +47,5 @@ export const COMPANIA: { titulo: string; emoji: string; detras: string }[] = [
 ];
 
 export const gemaPorId = (id: string) => GEMAS.find((g) => g.id === id) ?? GEMAS[0]!;
-/** "Gema del Amor", "Gema de la Paciencia". */
-export const nombreGema = (nombre: string) => `Guardián ${["Amor"].includes(nombre) ? "del" : "de la"} ${nombre}`;
+/** Resultados sin género ni títulos personales. */
+export const nombreGema = (nombre: string) => `Tu gema es ${nombre === "Amor" ? "el" : "la"} ${nombre}`;

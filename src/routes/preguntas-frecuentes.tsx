@@ -3,10 +3,12 @@ import type { ReactNode } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PaginaLegal } from "@/components/legal/Legal";
 import { cabecera } from "@/components/legal/head";
-import { MIN_AGE } from "@/lib/camino";
 
 export const Route = createFileRoute("/preguntas-frecuentes")({
-  head: () => cabecera("/preguntas-frecuentes", "Preguntas frecuentes", "Respuestas sobre los espacios de cualidades, la experiencia necesaria, la edad, el contenido y los datos."),
+  head: () => {
+    const datos = cabecera("/preguntas-frecuentes", "Preguntas frecuentes", "Respuestas sobre los espacios de cualidades, la experiencia necesaria, la edad, el contenido y los datos.");
+    return { ...datos, meta: [...datos.meta, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] };
+  },
   component: Preguntas,
 });
 
@@ -15,12 +17,14 @@ const PREGUNTAS: [string, ReactNode][] = [
   ["¿Necesito experiencia?", "No. Empiezas por el nivel 1, con un compañero de camino y un mentor."],
   ["¿Cuánto tiempo pide?", "Alrededor de una hora a la semana, más la preparación."],
   ["¿Tengo que ir a un campus?", "No. Es una forma de empezar; también puedes empezar en tu barrio con un mentor."],
-  ["¿Qué edad tengo que tener?", `Al menos ${MIN_AGE} años para crear cuenta. Las familias no necesitan cuenta.`],
+  ["¿Qué edad tengo que tener?", "Puedes crear tu cuenta desde los 13 años. Si tienes 13, tu madre, tu padre o la persona que te tutela tiene que dar su consentimiento antes de empezar. Si tienes menos de 16, también necesitas su permiso para acompañar a los peques. Las familias no necesitan cuenta."],
   ["¿Es para familias de cualquier creencia?", "Sí. Los espacios están abiertos a todas las familias."],
   ["¿De dónde viene el contenido?", <>Se inspira en programas educativos con años de experiencia, como el del Instituto Ruhí. Puedes ver el detalle en <Link to="/fuentes" className="underline">Fuentes y créditos</Link>.</>],
   ["¿Hay oraciones o contenido religioso?", "No hay oraciones. Cada sesión incluye una cita de inspiración de uno de los grandes educadores espirituales de la humanidad, como Buda, Jesús o Bahá'u'lláh, para reflexionar sobre la cualidad de la semana. Está abierto a familias de cualquier creencia."],
   ["¿Qué pasa con mis datos y los de los niños?", <>Solo guardamos lo necesario para tu cuenta: correo, alias, fecha de nacimiento, tu progreso y las reflexiones que escribas, que son privadas salvo que las compartas con tu mentor. No recogemos nombres, fotos ni datos de niñas y niños. Más información en la <Link to="/privacidad" className="underline">política de privacidad</Link>.</>],
+  ["¿Para qué existe Gemas?", "Para que más niñas y niños descubran y cultiven lo mejor que llevan dentro, gracias a personas que se animan a acompañarlos y no lo hacen solas."],
   ["¿Cuánto cuesta?", "Nada para las familias ni para quien empieza: las sesiones, el camino y la tarjeta para familias son gratis y lo seguirán siendo. Más adelante habrá opciones de pago para colegios y entidades, y herramientas extra para facilitadores."],
+  ["¿Cómo se sostiene Gemas?", "Todo lo que llega a un niño o a una familia es gratis, siempre. Se sostiene con lo que aportan los centros y entidades que la usan con sus equipos, con herramientas extra para facilitadores, con formación y con materiales físicos opcionales."],
 ];
 
 function Preguntas() {
