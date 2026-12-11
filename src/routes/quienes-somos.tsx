@@ -4,8 +4,14 @@ import { PaginaLegal, Apartado } from "@/components/legal/Legal";
 import { Button } from "@/components/ui/button";
 import { cabecera } from "@/components/legal/head";
 
-type PersonaEquipo = { nombre: string; papel: string; motivo: string; foto?: string };
-const EQUIPO: PersonaEquipo[] = [];
+import fotoDaniela from "@/assets/daniela_yonusg.jpg.asset.json";
+import fotoJuan from "@/assets/juan_escalante.jpg.asset.json";
+
+type PersonaEquipo = { nombre: string; papel: string; motivo: string; foto?: string; linkedin?: string };
+const EQUIPO: PersonaEquipo[] = [
+  { nombre: "Daniela Yonusg", papel: "Madre y cofundadora", motivo: "Buscaba un espacio sencillo para cultivar cualidades con nuestros peques en casa y en el barrio.", foto: fotoDaniela.url, linkedin: "https://www.linkedin.com/in/dyonusg/" },
+  { nombre: "Juan Escalante", papel: "Padre y cofundador", motivo: "Quería que otras familias tuvieran a mano lo que a nosotros nos costó encontrar.", foto: fotoJuan.url, linkedin: "https://www.linkedin.com/in/juanescalante22/" },
+];
 
 export const Route = createFileRoute("/quienes-somos")({
   head: () => {
@@ -50,12 +56,14 @@ function QuienesSomos() {
         </ul>
       </Apartado>
       <Apartado titulo="Equipo">
+        <p>Somos una familia. Gemas nació de una necesidad real: queríamos acompañar a nuestros pequeños a descubrir sus cualidades y no encontrábamos algo sencillo, cercano y gratuito. Lo fuimos creando con ellos, y ahora lo compartimos contigo.</p>
         {EQUIPO.length > 0 ? <ul className="grid gap-4 sm:grid-cols-2">
           {EQUIPO.map((persona) => <li key={persona.nombre} className="rounded-lg bg-card p-6 shadow-card">
             {persona.foto ? <img src={persona.foto} alt={persona.nombre} loading="lazy" width={64} height={64} className="size-16 rounded-full object-cover" /> : <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-esmeralda-suave text-xl font-semibold text-esmeralda">{persona.nombre.charAt(0)}</span>}
             <h3 className="mt-4 text-lg font-semibold">{persona.nombre}</h3>
             <p className="font-semibold text-pizarra">{persona.papel}</p>
             <p className="mt-2">{persona.motivo}</p>
+            {persona.linkedin ? <a className="mt-3 inline-block font-semibold text-esmeralda underline" href={persona.linkedin} target="_blank" rel="noopener noreferrer">Ver perfil en LinkedIn</a> : null}
           </li>)}
         </ul> : <div className="flex items-start gap-4 rounded-lg bg-card p-6 shadow-card">
           <UserRound aria-hidden="true" className="size-7 shrink-0 text-esmeralda" />
