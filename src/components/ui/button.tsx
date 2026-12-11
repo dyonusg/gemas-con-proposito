@@ -17,6 +17,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-foreground underline underline-offset-4 decoration-esmeralda decoration-2",
         esmeralda: "bg-esmeralda text-blanco shadow hover:bg-esmeralda/90",
+        rubi: "bg-rubi text-blanco shadow hover:bg-rubi/90",
         ambar: "bg-ambar text-mina shadow hover:bg-ambar/90",
         mina: "bg-mina text-perla shadow hover:bg-mina/90",
         soft: "bg-card text-foreground border-2 border-border hover:border-esmeralda",

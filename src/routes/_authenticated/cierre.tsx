@@ -8,10 +8,10 @@ import { actualizar, useGemas, type Encuesta } from "@/lib/store";
 export const Route = createFileRoute("/_authenticated/cierre")({
   head: () => ({
     meta: [
-      { title: "Al terminar el campus · Gemas" },
+      { title: "Tu siguiente paso · Gemas" },
       { name: "description", content: "Cuéntanos cómo te has sentido y recibe tu invitación para seguir sirviendo." },
-      { property: "og:title", content: "Al terminar el campus · Gemas" },
-      { property: "og:description", content: "Tu siguiente paso después del campus de invierno." },
+      { property: "og:title", content: "Tu siguiente paso · Gemas" },
+      { property: "og:description", content: "Tu siguiente paso después de tu primer camino." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -35,7 +35,7 @@ function Cierre() {
 
   return (
     <Shell>
-      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Al terminar el campus</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Tu siguiente paso</h1>
       <p className="text-sm text-muted-foreground">Tu servicio no tiene por qué acabar aquí.</p>
 
       {e.encuesta ? (
@@ -46,7 +46,7 @@ function Cierre() {
               <>
                 <h2 className="mt-2 text-2xl font-semibold">Te va a escribir tu coordinador</h2>
                 <p className="mt-1 text-sm text-perla/80">
-                  El responsable del campus avisará al coordinador de tu zona. Te invitará en persona a servir en un grupo cerca de casa{e.encuesta.seguir.includes("compañero") ? `, junto a ${e.pareja} si es posible` : ""}.
+                  Tu mentor o el equipo de Gemas avisará al coordinador de tu zona. Te invitará en persona a servir en un grupo cerca de casa{e.encuesta.seguir.includes("compañero") ? `, junto a ${e.pareja} si es posible` : ""}.
                 </p>
               </>
             ) : (

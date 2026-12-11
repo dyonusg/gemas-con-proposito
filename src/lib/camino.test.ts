@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { siguientePaso, contarDirigidos, esMenor } from "./camino";
+import { siguientePaso, contarDirigidos, esMenor, cumpleEdadMinima, MIN_AGE } from "./camino";
 
 describe("camino de colaborador a facilitador", () => {
   it("empieza por preparar los materiales", () => {
@@ -57,5 +57,18 @@ describe("dinámica y manualidad por pasos", () => {
     const r = enPasos("«El espejo limpio»: cada peque recibe un espejito. El maestro nombra situaciones. Al final, todos miran su reflejo.");
     expect(r.titulo).toBe("El espejo limpio");
     expect(r.pasos).toEqual(["Cada peque recibe un espejito.", "El facilitador nombra situaciones.", "Al final, todos miran su reflejo."]);
+  });
+});
+
+describe("edad mínima para crear cuenta", () => {
+  const hoy = new Date("2026-12-11T12:00:00");
+  it("quien cumple la edad mínima hoy puede crear cuenta", () => {
+    expect(cumpleEdadMinima(`${2026 - MIN_AGE}-12-11`, hoy)).toBe(true);
+  });
+  it("quien la cumple mañana aún no puede", () => {
+    expect(cumpleEdadMinima(`${2026 - MIN_AGE}-12-12`, hoy)).toBe(false);
+  });
+  it("no hay límite superior de edad", () => {
+    expect(cumpleEdadMinima("1950-01-01", hoy)).toBe(true);
   });
 });

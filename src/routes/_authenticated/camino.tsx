@@ -46,7 +46,7 @@ function Camino() {
         <div className="mt-5 rounded-lg bg-ambar p-5 shadow-card">
           <Destello className="size-8" />
           <h2 className="mt-2 text-2xl font-semibold">¡Has facilitado un grupo entero!</h2>
-          <p className="text-sm">Ya eres facilitador. Mira tu siguiente paso al terminar el campus.</p>
+          <p className="text-sm">Ya eres facilitador. Mira cuál puede ser tu siguiente paso.</p>
           <Button asChild variant="mina" className="mt-4"><Link to="/cierre">Seguir sirviendo</Link></Button>
         </div>
       )}
@@ -90,7 +90,7 @@ function Camino() {
         <div className="rounded-lg bg-card p-4 shadow-card">
           <FilaPareja nombre={e.alias ?? "Tú"} pasos={e.pasos} />
           <FilaPareja nombre={e.pareja} pasos={e.pasosPareja} />
-          <p className="mt-3 text-xs text-muted-foreground">Preparad juntos el siguiente paso. Sin chat: os veis en el campus.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Preparad juntos el siguiente paso. Sin chat: os veis en persona, en el campus o en vuestro barrio.</p>
         </div>
       </Seccion>
 

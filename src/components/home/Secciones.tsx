@@ -12,14 +12,14 @@ export function Hero({ destino }: { destino: string }) {
     <section id="hero" className="relative bg-background">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 pt-8 pb-12 md:grid-cols-2 md:px-8 md:py-20">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-bold shadow-card">🌱 Espacios de virtudes para peques de 5 a 11 años</span>
-          <h1 className="mt-5 text-[40px] font-semibold leading-[1.05] md:text-6xl">Lo mejor de ti puede hacer brillar lo mejor de otros.</h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed md:text-lg">Cada peque lleva dentro virtudes esperando brillar, y tú puedes ayudarle a descubrirlas. Gemas acompaña espacios abiertos a todas las familias, tengan las creencias que tengan. Subes nivel a nivel, misión a misión, aprendiendo a acompañar grupos de peques. Por el camino descubrirás lo mejor de ti, y entre todos armamos un mundo más bonito y más bondadoso.</p>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <Button asChild size="lg" className="h-14 px-7 text-base shadow-soft"><Link to={destino}>¡Empieza tu camino!<ArrowRight /></Link></Button>
-            <a href="#camino" className="text-sm font-bold underline underline-offset-4">¿Cómo funciona?</a>
+          <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-card">✨ Gratis · Sin ánimo de lucro · Para todas las familias</span>
+          <h1 className="text-display mt-5">Ayuda a los peques a descubrir lo mejor que llevan dentro.</h1>
+          <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan virtudes como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo y nunca solo.</p>
+          <p className="mt-4 font-display text-lg italic text-amatista">Lo mejor de ti puede hacer brillar lo mejor de otros.</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" className="h-14 px-7 shadow-soft"><Link to={destino}>Empieza tu camino<ArrowRight /></Link></Button>
+            <Button asChild size="lg" variant="outline" className="h-14 px-6"><a href="#sesion">¿Cómo es una sesión?</a></Button>
           </div>
-          <p className="mt-3 text-sm font-bold text-muted-foreground">Gratis · A tu ritmo · Siempre acompañado</p>
         </div>
         <div className="mx-auto w-full max-w-[340px] rounded-[2rem] border border-border bg-card p-6 shadow-card md:max-w-[400px]">
           <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Así es el camino</p>
@@ -33,6 +33,63 @@ export function Hero({ destino }: { destino: string }) {
             ))}
           </ol>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const RUTAS = [
+  { icono: "🌱", titulo: "Quiero empezar a servir", texto: "No necesitas experiencia. Te enseñamos cómo es una sesión y empiezas por el nivel 1, con un compañero de camino y un mentor.", boton: "Empezar el nivel 1", familias: false },
+  { icono: "🎵", titulo: "Ya acompaño un grupo", texto: "Prepara la sesión de esta semana: cita, canción, historia, juego y dibujo en un solo lugar.", boton: "Preparar mi sesión", familias: false },
+  { icono: "🏡", titulo: "Soy madre o padre", texto: "Descubre la gema de la semana y una idea sencilla para seguirla en casa.", boton: "Ver la gema de la semana", familias: true },
+  { icono: "🤝", titulo: "Acompaño a otras personas", texto: "Si eres mentor o coordinas varios grupos, vincula a quien acompañas y sigue sus avances.", boton: "Acompañar", familias: false },
+];
+
+export function Rutas({ destino }: { destino: string }) {
+  return (
+    <section id="rutas" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12 md:px-8">
+      <h2 className="text-center">¿Cuál es tu caso?</h2>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {RUTAS.map((r) => (
+          <li key={r.titulo} className={`flex flex-col rounded-lg p-6 ${r.familias ? "bg-rubi-suave" : "bg-esmeralda-suave"}`}>
+            <span className="text-3xl" aria-hidden>{r.icono}</span>
+            <h3 className="mt-3">{r.titulo}</h3>
+            <p className="mt-2 flex-1 text-sm">{r.texto}</p>
+            <Button asChild variant={r.familias ? "rubi" : "esmeralda"} className="mt-5 h-auto min-h-11 self-start whitespace-normal py-2 text-left">
+              {r.familias ? <Link to="/familias">{r.boton}<ArrowRight /></Link> : <Link to={destino}>{r.boton}<ArrowRight /></Link>}
+            </Button>
+          </li>
+        ))}
+      </ul>
+      <p className="text-nota mt-6 text-center text-pizarra">Puedes empezar en un campus de verano o de invierno, o en tu barrio con el apoyo de un mentor.</p>
+    </section>
+  );
+}
+
+const PASOS_SESION = [
+  { titulo: "Cita de inspiración", texto: "Una frase de uno de los grandes educadores espirituales de la humanidad, para pensar juntos." },
+  { titulo: "Canción", texto: "Cantar juntos para recordar la virtud con alegría." },
+  { titulo: "Historia", texto: "Un relato que da vida a la virtud." },
+  { titulo: "Juego cooperativo", texto: "Jugar colaborando, sin ganadores ni perdedores." },
+  { titulo: "Dibujo", texto: "Expresar lo vivido y llevarse un recuerdo." },
+];
+
+export function AsiEsUnaSesion() {
+  return (
+    <section id="sesion" className="scroll-mt-20 bg-card py-14">
+      <div className="mx-auto max-w-6xl px-6 md:px-8">
+        <h2 className="text-center">Así es una sesión</h2>
+        <p className="text-entradilla mx-auto mt-3 max-w-xl text-center text-pizarra">Cada sesión gira en torno a una sola virtud y dura alrededor de una hora.</p>
+        <ol className="mt-10 grid gap-4 md:grid-cols-5">
+          {PASOS_SESION.map((p, i) => (
+            <li key={p.titulo} className="rounded-lg border border-border bg-background p-5">
+              <span className="grid size-8 place-items-center rounded-full bg-esmeralda text-sm font-semibold text-blanco">{i + 1}</span>
+              <h3 className="mt-3">{p.titulo}</h3>
+              <p className="mt-1 text-sm text-pizarra">{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mx-auto mt-8 max-w-xl text-center">Al terminar, las familias reciben una tarjeta con la gema de la semana y una idea para casa.</p>
       </div>
     </section>
   );
@@ -263,8 +320,8 @@ export function FinalCTA({ destino }: { destino: string }) {
 
 export function SupportBlock() {
   return (
-    <section className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 py-10 md:flex-row md:items-center md:px-8">
-      <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Gemas es un proyecto educativo sin ánimo de lucro. Tu apoyo hace posibles los campus, los libros y materiales para los peques y la mejora de la app.</p>
+    <section id="quienes-somos" className="mx-auto flex max-w-5xl scroll-mt-20 flex-col items-start justify-between gap-4 px-6 py-10 md:flex-row md:items-center md:px-8">
+      <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">Gemas es un proyecto educativo sin ánimo de lucro. Tu apoyo hace posibles los campus de verano e invierno, los grupos en los barrios, los libros y materiales para los peques y la mejora de la app.</p>
       <Button asChild variant="outline" className="shrink-0"><Link to="/donar"><Heart />Apoyar Gemas</Link></Button>
     </section>
   );
