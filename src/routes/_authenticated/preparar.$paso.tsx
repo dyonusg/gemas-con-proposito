@@ -182,6 +182,11 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
       <Seccion titulo="La manualidad paso a paso">
         <Pautas items={m.pasos} />
       </Seccion>
+      {l.manualidad_refuerzo && (
+        <Seccion titulo="Cómo refuerza la cualidad">
+          <p className="rounded-lg bg-amatista-suave p-4 text-sm">{suavizar(l.manualidad_refuerzo)}</p>
+        </Seccion>
+      )}
       <Seccion titulo="¿Quieres otra idea?">
         <ManualidadIA virtud={l.cualidad} explicacion={l.explicacion_virtud} leccion={l.numero} />
       </Seccion>

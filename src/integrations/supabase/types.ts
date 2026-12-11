@@ -158,6 +158,7 @@ export type Database = {
           juego: string | null
           manualidad_materiales: string | null
           manualidad_pasos: string | null
+          manualidad_refuerzo: string | null
           numero: number
           oracion: string | null
           oracion_estado: string | null
@@ -188,6 +189,7 @@ export type Database = {
           juego?: string | null
           manualidad_materiales?: string | null
           manualidad_pasos?: string | null
+          manualidad_refuerzo?: string | null
           numero: number
           oracion?: string | null
           oracion_estado?: string | null
@@ -217,6 +219,7 @@ export type Database = {
           juego?: string | null
           manualidad_materiales?: string | null
           manualidad_pasos?: string | null
+          manualidad_refuerzo?: string | null
           numero?: number
           oracion?: string | null
           oracion_estado?: string | null
