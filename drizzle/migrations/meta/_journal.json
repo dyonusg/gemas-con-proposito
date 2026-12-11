@@ -92,6 +92,13 @@
       "when": 1797006150795,
       "tag": "0012_cita_revisada_pregunta",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797007494544,
+      "tag": "0013_actualizar_lecciones_24_cualidades",
+      "breakpoints": true
     }
   ]
 }
