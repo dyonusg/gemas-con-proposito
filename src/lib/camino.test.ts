@@ -6,12 +6,12 @@ describe("camino de colaborador a facilitador", () => {
     expect(siguientePaso({})).toBe("materiales");
   });
   it("el siguiente es el primer paso sin dirigir", () => {
-    expect(siguientePaso({ materiales: { dirigido: true }, cita: { dirigido: true }, virtud: { dirigido: true } })).toBe("cancion");
+    expect(siguientePaso({ materiales: { dirigido: true }, cita: { dirigido: true } })).toBe("cancion");
   });
   it("al dirigir el grupo entero ya no hay siguiente paso", () => {
-    const todos = Object.fromEntries(["materiales", "cita", "virtud", "cancion", "historia", "dinamica", "manualidad"].map((k) => [k, { dirigido: true }]));
+    const todos = Object.fromEntries(["materiales", "cita", "cancion", "historia", "dinamica", "manualidad"].map((k) => [k, { dirigido: true }]));
     expect(siguientePaso(todos)).toBeNull();
-    expect(contarDirigidos(todos)).toBe(7);
+    expect(contarDirigidos(todos)).toBe(6);
   });
 });
 

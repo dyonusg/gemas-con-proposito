@@ -5,8 +5,8 @@ import { ArrowRight } from "lucide-react";
 import logo from "@/assets/gemas-logo.svg.asset.json";
 import { Hero, GemQuiz, PathMap, ImpactChain, Stories, NeverAlone, GemCollection, FinalCTA, SupportBlock, CtaFlotante } from "@/components/home/Secciones";
 
-const TITULO = "Gemas · Descubre tus personajes mientras acompañas a los peques";
-const DESC = "Para jóvenes de 15 a 25: un camino por niveles, gratis y a tu ritmo, para aprender a acompañar grupos de peques. Nunca vas solo: tienes compañero de camino, mentor y una comunidad.";
+const TITULO = "Gemas · Espacios donde los peques descubren sus virtudes";
+const DESC = "Acompaña a niñas y niños de 5 a 11 años a descubrir y cultivar sus virtudes. Paso a paso, gratis y nunca solo.";
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [ { title: TITULO }, { name: "description", content: DESC }, { property: "og:title", content: TITULO }, { property: "og:description", content: DESC }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://gemas-con-proposito.lovable.app/og-gemas.png" }, { name: "twitter:image", content: "https://gemas-con-proposito.lovable.app/og-gemas.png" } ] }),
   component: Inicio,
@@ -34,7 +34,7 @@ function Inicio() {
       <FinalCTA destino={destino} />
       <SupportBlock />
     </main>
-    <footer className="border-t border-border px-6 pt-6 pb-24 text-center text-xs leading-relaxed text-muted-foreground md:pb-6">Gemas es un apoyo independiente: acompaña, no sustituye la formación.<br /><a href="https://www.ruhi.org/es/" target="_blank" rel="noreferrer" className="mt-2 inline-block font-bold underline underline-offset-4">Conoce los materiales del Instituto Ruhí <span aria-hidden="true">↗</span></a></footer>
+    <footer className="border-t border-border px-6 pt-6 pb-24 text-center text-xs leading-relaxed text-muted-foreground md:pb-6"><p className="mx-auto max-w-2xl">Gemas es un apoyo independiente y sin ánimo de lucro: acompaña, no sustituye la formación. Las sesiones se inspiran en programas educativos con años de experiencia en todo el mundo, como el del Instituto Ruhí. Citamos y enlazamos siempre las fuentes originales.</p><Link to="/fuentes" className="mt-2 inline-block font-bold underline underline-offset-4">Fuentes y créditos</Link></footer>
     <CtaFlotante destino={destino} />
   </div>;
 }

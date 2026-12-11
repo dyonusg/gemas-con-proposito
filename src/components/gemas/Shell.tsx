@@ -18,7 +18,7 @@ const ITEMS = {
   "/tarjeta": { label: "Tarjeta", icon: Mail },
   "/cierre": { label: "Cierre", icon: Flag },
   "/mentor": { label: "Acompañar", icon: HeartHandshake },
-  "/lecciones": { label: "Lecciones", icon: BookOpen },
+  "/lecciones": { label: "Sesiones", icon: BookOpen },
   "/reflexiones": { label: "Reflexiones", icon: NotebookPen },
 } as const;
 

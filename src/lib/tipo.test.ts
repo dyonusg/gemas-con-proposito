@@ -5,7 +5,7 @@ describe("tipos de usuario", () => {
   it("sin elegir, ve la vista de facilitador en formación", () => {
     expect(navPara(null)).toEqual(["/", "/camino", "/gemas", "/tarjeta", "/cierre"]);
   });
-  it("el facilitador mentor empieza por acompañar y consulta lecciones, sin camino", () => {
+  it("el facilitador mentor empieza por acompañar y consulta sesiones, sin camino", () => {
     expect(navPara("mentor")).toEqual(["/", "/mentor", "/lecciones", "/reflexiones", "/tarjeta"]);
     expect(navPara("mentor")).not.toContain("/camino");
     expect(navPara("mentor")).not.toContain("/gemas");

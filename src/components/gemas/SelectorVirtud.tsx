@@ -10,20 +10,20 @@ import { propositoVirtud } from "@/lib/virtudes";
 export function SelectorLeccion({ etiqueta = "Virtud de esta semana", valor, onCambiar }: { etiqueta?: string; valor?: number; onCambiar?: (numero: number) => void }) {
   const { leccionActual } = useGemas();
   const seleccion = valor ?? leccionActual;
-  const lecciones = useLecciones();
-  const elegida = lecciones.find((l) => l.numero === seleccion);
+  const sesiones = useLecciones();
+  const elegida = sesiones.find((l) => l.numero === seleccion);
   const [abierto, setAbierto] = useState(false);
   const [busqueda, setBusqueda] = useState("");
   const etiquetaId = useId();
   const normalizar = (texto: string) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const visibles = lecciones.filter((l) => normalizar(l.cualidad).includes(normalizar(busqueda.trim())));
+  const visibles = sesiones.filter((l) => normalizar(l.cualidad).includes(normalizar(busqueda.trim())));
 
   return (
     <div className="mt-3">
       <p id={etiquetaId} className="mb-1.5 text-sm font-bold text-muted-foreground">{etiqueta}</p>
       <Popover open={abierto} onOpenChange={(valor) => { setAbierto(valor); setBusqueda(""); }}>
         <PopoverTrigger asChild>
-          <Button variant="soft" aria-labelledby={etiquetaId} disabled={!lecciones.length} className="h-auto min-h-28 w-full justify-start gap-3 whitespace-normal rounded-lg p-4 text-left">
+          <Button variant="soft" aria-labelledby={etiquetaId} disabled={!sesiones.length} className="h-auto min-h-28 w-full justify-start gap-3 whitespace-normal rounded-lg p-4 text-left">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-esmeralda-suave text-esmeralda"><Gem aria-hidden="true" /></span>
             <span className="min-w-0 flex-1">
               <span className="block font-display text-xl leading-tight">{elegida?.cualidad ?? "Cargando virtudes…"}</span>

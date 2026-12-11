@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Volume2, ExternalLink, Eye, EyeOff, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Volume2, ExternalLink, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Shell";
 import { PASOS, RUHI, PREGUNTAS_REFLEXION, type PasoId } from "@/lib/contenido";
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/preparar/$paso")({
       { title: loaderData ? `${loaderData.paso.titulo} · Gemas` : "Preparar · Gemas" },
       { name: "description", content: "Prepara y ensaya el paso que te toca dirigir." },
       { property: "og:title", content: loaderData ? `${loaderData.paso.titulo} · Gemas` : "Preparar · Gemas" },
-      { property: "og:description", content: "Ensaya la canción, la cita o la historia antes del grupo." },
+      { property: "og:description", content: "Prepara la cita, la canción o la historia antes de la sesión." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -61,16 +61,16 @@ function Preparar() {
   return (
     <Shell>
       <Link to={volverA} className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-muted-foreground">
-        <ArrowLeft className="size-4" /> {esMentor ? "Lecciones" : "Mi camino"}
+        <ArrowLeft className="size-4" /> {esMentor ? "Sesiones" : "Mi camino"}
       </Link>
       <Timeline actual={paso.id} pasos={e.pasos} />
       <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">{paso.titulo}</h1>
       <p className="text-sm text-muted-foreground">{paso.descripcion}</p>
-      <SelectorLeccion etiqueta="Virtud de esta lección" />
-      {leccion ? <Ensayo key={`${paso.id}-${leccion.numero}`} id={paso.id} l={leccion} /> : <p className="mt-6 text-sm text-muted-foreground">Cargando la lección…</p>}
+      <SelectorLeccion etiqueta="Virtud de esta sesión" />
+      {leccion ? <Ensayo key={`${paso.id}-${leccion.numero}`} id={paso.id} l={leccion} /> : <p className="mt-6 text-sm text-muted-foreground">Cargando la sesión…</p>}
 
       <div className="mt-5 rounded-lg bg-amatista-suave p-4">
-        <p className="text-xs font-bold uppercase tracking-wider text-amatista">{esMentor ? "Mis observaciones e ideas" : "Antes del grupo · Mis gemas"}</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-amatista">{esMentor ? "Mis observaciones e ideas" : "Antes de la sesión · Mis gemas"}</p>
         <p className="mt-1 font-display text-lg font-semibold">{esMentor ? "¿Qué observas en los peques? ¿Qué ideas te surgen para el grupo?" : pregunta}</p>
         {guardada ? (
           <p className="mt-2 flex items-center gap-2 text-sm font-bold"><Check className="size-4 text-esmeralda" /> Guardada en <Link to="/reflexiones" className="underline">Mis reflexiones</Link></p>
@@ -84,7 +84,7 @@ function Preparar() {
       </div>
 
       <a href={leccion?.historia_url ?? RUHI} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-between rounded-lg border-2 border-border bg-card p-4 text-sm font-bold">
-        Material oficial de la lección en ruhi.org <ExternalLink className="size-4" />
+        Material original de la sesión <ExternalLink className="size-4" />
       </a>
       <p className="mt-2 text-xs text-muted-foreground">La historia completa está en el material oficial; aquí solo tienes el resumen.</p>
 
@@ -102,7 +102,7 @@ function Preparar() {
           </>
         ) : (
           <>
-            <p className="font-display text-xl font-bold">{paso.id === "materiales" ? "¿Ya tienes los materiales?" : "¿Ya lo has dirigido en el grupo?"}</p>
+            <p className="font-display text-xl font-bold">{paso.id === "materiales" ? "¿Ya tienes los materiales?" : "¿Ya lo has dirigido en la sesión?"}</p>
             <Button size="lg" className="mt-3 w-full" onClick={marcar}>{paso.id === "materiales" ? "Sí, los tengo listos" : "Sí, lo he dirigido"}</Button>
           </>
         )}
@@ -117,24 +117,21 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
   if (id === "materiales")
     return (
       <>
-        <Seccion titulo="Para la dinámica">
-          <Checklist texto={l.dinamica_materiales} vacio="Esta dinámica no necesita materiales." />
+        <Seccion titulo={`La virtud: ${l.cualidad}`} extra={<Escuchar texto={l.explicacion_virtud} />}>
+          <p className="rounded-lg bg-amatista-suave p-5">{l.explicacion_virtud}</p>
         </Seccion>
-        <Seccion titulo="Para la manualidad">
-          <Checklist texto={l.manualidad_materiales} vacio="Esta manualidad no necesita materiales." />
+        <Seccion titulo="Para el juego cooperativo">
+          <Checklist texto={l.dinamica_materiales} vacio="Este juego no necesita materiales." />
         </Seccion>
-        <Seccion titulo="Antes del grupo">
-          <Pautas items={["Reúne los materiales unos días antes y guárdalos en una bolsa.", "Prepara un ejemplo terminado de la manualidad para enseñarlo.", "Cuenta los peques que vendrán y prepara material de sobra."]} />
+        <Seccion titulo="Para el dibujo">
+          <Checklist texto={l.manualidad_materiales} vacio="Este dibujo no necesita materiales." />
+        </Seccion>
+        <Seccion titulo="Antes de la sesión">
+          <Pautas items={["Reúne los materiales unos días antes y guárdalos en una bolsa.", "Prepara un ejemplo terminado para enseñarlo.", "Cuenta los peques que vendrán y prepara material de sobra."]} />
         </Seccion>
       </>
     );
-  if (id === "cita") return <PracticaCita cita={l.cita ?? ""} autor={l.cita_autor} fuente={l.cita_fuente} url={l.cita_url} />;
-  if (id === "virtud")
-    return (
-      <Seccion titulo={`La virtud: ${l.cualidad}`} extra={<Escuchar texto={l.explicacion_virtud} />}>
-        <p className="rounded-lg bg-amatista-suave p-5">{l.explicacion_virtud}</p>
-      </Seccion>
-    );
+  if (id === "cita") return <CitaInspiracion cita={l.cita ?? ""} autor={l.cita_autor} fuente={l.cita_fuente} url={l.cita_url} pregunta={l.cita_pregunta} />;
   if (id === "cancion")
     return (
       <Seccion titulo="Ensaya la canción">
@@ -151,7 +148,7 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
   if (id === "historia")
     return (
       <>
-        <Seccion titulo="La historia" extra={<Escuchar texto={l.historia_resumen} />}>
+        <Seccion titulo="Historia" extra={<Escuchar texto={l.historia_resumen} />}>
           <p className="rounded-lg bg-esmeralda-suave p-5">{l.historia_resumen}</p>
           {l.historia_autor && <p className="mt-3 text-sm"><span className="font-bold">Autor y obra:</span> {l.historia_autor}</p>}
           {l.historia_url && (
@@ -168,7 +165,7 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
   if (id === "dinamica") {
     const d = enPasos(l.dinamica);
     return (
-      <Seccion titulo={d.titulo ? `Dinámica: ${d.titulo}` : "La dinámica"}>
+      <Seccion titulo={d.titulo ? `Juego cooperativo: ${d.titulo}` : "Juego cooperativo"}>
         <Pautas items={d.pasos} />
       </Seccion>
     );
@@ -181,7 +178,7 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
           <p className="rounded-lg bg-esmeralda-suave p-4 text-sm">{suavizar(l.manualidad_materiales)}</p>
         </Seccion>
       )}
-      <Seccion titulo="La manualidad paso a paso">
+      <Seccion titulo="El dibujo paso a paso">
         <Pautas items={m.pasos} />
       </Seccion>
     </>
@@ -242,38 +239,22 @@ function Pautas({ items }: { items: string[] }) {
   );
 }
 
-function PracticaCita({ cita, autor, fuente, url }: { cita: string; autor: string | null; fuente: string | null; url: string | null }) {
-  const palabras = cita.split(" ");
-  const [ocultas, setOcultas] = useState<Set<number>>(new Set());
-  const toggle = (i: number) =>
-    setOcultas((s) => {
-      const n = new Set(s);
-      if (n.has(i)) n.delete(i);
-      else n.add(i);
-      return n;
-    });
-  const ocultarTodo = () => setOcultas(ocultas.size ? new Set() : new Set(palabras.map((_, i) => i)));
+function CitaInspiracion({ cita, autor, fuente, url, pregunta }: { cita: string; autor: string | null; fuente: string | null; url: string | null; pregunta: string | null }) {
   return (
-    <Seccion titulo="Memoriza la cita de inspiración" extra={<Button variant="soft" size="sm" onClick={() => escuchar(cita)}><Volume2 /> Escuchar</Button>}>
-      <div className="rounded-lg bg-amatista-suave p-5">
-        <p className="cita-inspiracion flex flex-wrap gap-x-1.5 gap-y-2">
-          {palabras.map((w, i) => (
-            <button key={i} onClick={() => toggle(i)} className={`rounded-lg px-1 ${ocultas.has(i) ? "bg-mina/15 text-transparent" : ""}`}>
-              {w}
-            </button>
-          ))}
-        </p>
-        {autor && <p className="cita-autor mt-3">— {autor}</p>}
-        {fuente && <p className="mt-1 text-xs text-muted-foreground">{fuente}</p>}
+    <Seccion titulo="Cita de inspiración" extra={cita ? <Escuchar texto={cita} /> : undefined}>
+      <figure className="rounded-lg bg-amatista-suave px-6 py-8">
+        <blockquote className="cita-inspiracion">{cita}</blockquote>
+        {autor && <figcaption className="cita-autor mt-4">— {autor}</figcaption>}
+        {fuente && <p className="text-nota mt-1 text-pizarra">{fuente}</p>}
         {url && (
-          <a href={url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold underline">
-            Ver la cita en su fuente original <ExternalLink className="size-4" />
+          <a href={url} target="_blank" rel="noreferrer" className="text-nota mt-3 inline-flex items-center gap-1 text-amatista underline">
+            Ver la cita en su fuente original <ExternalLink className="size-3.5" />
           </a>
         )}
-        <p className="mt-3 text-xs text-muted-foreground">Toca palabras para esconderlas y dila de memoria.</p>
-        <Button variant="mina" size="sm" className="mt-3" onClick={ocultarTodo}>
-          {ocultas.size ? <><Eye /> Mostrar todo</> : <><EyeOff /> Esconder todo</>}
-        </Button>
+      </figure>
+      <div className="mt-4 rounded-lg border border-border bg-card p-5">
+        <p className="text-sm font-semibold text-pizarra">Para reflexionar con los peques</p>
+        {pregunta ? <p className="mt-1 text-base">{pregunta}</p> : <p className="mt-1 text-sm italic text-pizarra">Pregunta pendiente</p>}
       </div>
     </Seccion>
   );
@@ -315,7 +296,7 @@ function SiguienteAnterior({ actual, volverA, esMentor }: { actual: PasoId; volv
       {sig ? (
         <Button asChild variant="esmeralda" className="flex-1"><Link to="/preparar/$paso" params={{ paso: sig.id }}>{sig.corto} <ArrowRight className="size-4" /></Link></Button>
       ) : (
-        <Button asChild variant="esmeralda" className="flex-1"><Link to={volverA}>{esMentor ? "Volver a Lecciones" : "Volver a Mi camino"}</Link></Button>
+        <Button asChild variant="esmeralda" className="flex-1"><Link to={volverA}>{esMentor ? "Volver a Sesiones" : "Volver a Mi camino"}</Link></Button>
       )}
     </div>
   );

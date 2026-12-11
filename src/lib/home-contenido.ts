@@ -5,13 +5,13 @@ export const GEMAS: { id: string; nombre: string; color: ColorGema; frase: strin
   { id: "amor", nombre: "Amor", color: "coral", frase: "Haces que cada peque se sienta visto y querido.", desbloqueo: "Recibe a los peques por su nombre en tu primer grupo" },
   { id: "paciencia", nombre: "Paciencia", color: "turquesa", frase: "Tu calma les da el tiempo que necesitan para crecer.", desbloqueo: "Acompaña a un peque que necesita más tiempo" },
   { id: "alegria", nombre: "Alegría", color: "ambar", frase: "Tu energía se contagia y los grupos saben a fiesta.", desbloqueo: "Comparte tu primera canción con los peques" },
-  { id: "generosidad", nombre: "Generosidad", color: "amatista", frase: "Das lo mejor de ti y no esperas nada a cambio.", desbloqueo: "Prepara los materiales para todo el grupo" },
-  { id: "veracidad", nombre: "Veracidad", color: "turquesa", frase: "Tus palabras siembran confianza donde llegan.", desbloqueo: "Cuenta tu primera historia a los peques" },
-  { id: "valentia", nombre: "Valentía", color: "coral", frase: "Te lanzas aunque los nervios estén ahí.", desbloqueo: "Guía tu primera dinámica" },
+  { id: "generosidad", nombre: "Generosidad", color: "amatista", frase: "Das lo mejor de ti y no esperas nada a cambio.", desbloqueo: "Ofrece tu ayuda a tu compañero de camino para preparar la sesión" },
+  { id: "veracidad", nombre: "Veracidad", color: "turquesa", frase: "Tus palabras siembran confianza donde llegan.", desbloqueo: "Escribe tu primera reflexión con sinceridad, tal como te sentiste" },
+  { id: "valentia", nombre: "Valentía", color: "coral", frase: "Te lanzas aunque los nervios estén ahí.", desbloqueo: "Dirige tu primera dinámica delante del grupo" },
   { id: "bondad", nombre: "Bondad", color: "ambar", frase: "Tus gestos pequeñitos hacen cosas enormes.", desbloqueo: "Envía tu primera tarjeta a una familia" },
-  { id: "gratitud", nombre: "Gratitud", color: "amatista", frase: "Encuentras lo bueno incluso en los días normales.", desbloqueo: "Escribe tu primera reflexión" },
-  { id: "empatia", nombre: "Empatía", color: "coral", frase: "Sabes leer lo que sienten los demás.", desbloqueo: "Escucha a tu compañero de camino" },
-  { id: "constancia", nombre: "Constancia", color: "turquesa", frase: "Vuelves cada semana, y eso lo cambia todo.", desbloqueo: "Completa el camino de una lección" },
+  { id: "gratitud", nombre: "Gratitud", color: "amatista", frase: "Encuentras lo bueno incluso en los días normales.", desbloqueo: "Da las gracias a tu mentor después de una sesión" },
+  { id: "empatia", nombre: "Empatía", color: "coral", frase: "Sabes leer lo que sienten los demás.", desbloqueo: "Escucha a tu compañero de camino cuando algo no salió bien" },
+  { id: "constancia", nombre: "Constancia", color: "turquesa", frase: "Vuelves cada semana, y eso lo cambia todo.", desbloqueo: "Completa el camino de una sesión de principio a fin" },
 ];
 
 export const QUIZ: { pregunta: string; opciones: { texto: string; gema: string }[] }[] = [
@@ -20,7 +20,7 @@ export const QUIZ: { pregunta: string; opciones: { texto: string; gema: string }
     { texto: "Le doy tiempo y espero a que quiera hablar", gema: "paciencia" },
     { texto: "Le invito a cantar algo divertido", gema: "alegria" },
   ] },
-  { pregunta: "Falta un material para la manualidad. ¿Qué haces?", opciones: [
+  { pregunta: "Falta un material para el dibujo. ¿Qué haces?", opciones: [
     { texto: "Comparto el mío sin pensarlo", gema: "generosidad" },
     { texto: "Lo digo tal cual y buscamos una solución juntos", gema: "veracidad" },
     { texto: "Respiro, y lo convierto en un juego nuevo", gema: "paciencia" },
@@ -34,8 +34,8 @@ export const QUIZ: { pregunta: string; opciones: { texto: string; gema: string }
 
 export const NIVELES: { nombre: string; texto: string; ganas: string; color: ColorGema }[] = [
   { nombre: "Chispa", texto: "Entras, dices hola y conoces a tu compañero de camino.", ganas: "Confianza para empezar", color: "ambar" },
-  { nombre: "Colaborador/a", texto: "Tus primeras misiones: preparar y practicar una lección.", ganas: "Tu primer personaje", color: "turquesa" },
-  { nombre: "Primer grupo", texto: "Vives un grupo completo de principio a fin.", ganas: "Insignia de primer grupo", color: "coral" },
+  { nombre: "Colaborador/a", texto: "Tus primeras misiones: preparar y practicar una sesión.", ganas: "Tu primera gema", color: "turquesa" },
+  { nombre: "Primer grupo", texto: "Vives un grupo completo de principio a fin.", ganas: "Tu primer grupo completo", color: "coral" },
   { nombre: "Facilitador/a", texto: "Diriges tu propio grupo y le pones tu sello.", ganas: "Seguridad y propósito", color: "amatista" },
   { nombre: "Mentor/a", texto: "Acompañas a quien empieza, como hicieron contigo.", ganas: "La alegría de acompañar", color: "ambar" },
 ];
@@ -43,7 +43,7 @@ export const NIVELES: { nombre: string; texto: string; ganas: string; color: Col
 /** CIFRAS DE EJEMPLO: sustitúyelas por datos reales antes de presentarlas como tales. */
 export const CIFRAS_SON_EJEMPLO = true;
 export const CIFRAS: { valor: number; etiqueta: string }[] = [
-  { valor: 120, etiqueta: "jóvenes en camino" },
+  { valor: 120, etiqueta: "personas en camino" },
   { valor: 480, etiqueta: "peques acompañados" },
   { valor: 950, etiqueta: "grupos realizados" },
   { valor: 12, etiqueta: "comunidades" },
@@ -60,7 +60,7 @@ export const HISTORIAS: { nombre: string; edad: number; ciudad: string; gema: st
 export const COMPANIA: { titulo: string; emoji: string; detras: string }[] = [
   { titulo: "Compañero de camino", emoji: "🤝", detras: "Preparáis y vivís los grupos juntos. Siempre hay alguien a tu lado." },
   { titulo: "Mentor", emoji: "🌱", detras: "Un facilitador con experiencia que te acompaña y te anima." },
-  { titulo: "Comunidad de jóvenes", emoji: "✨", detras: "Gente como tú, con ganas de aportar algo bueno." },
+  { titulo: "Comunidad", emoji: "✨", detras: "Personas como tú, con ganas de aportar algo bueno." },
 ];
 
 export const gemaPorId = (id: string) => GEMAS.find((g) => g.id === id) ?? GEMAS[0]!;

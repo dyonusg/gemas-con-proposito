@@ -47,21 +47,21 @@ function MisGemas() {
         <Lista items={e.momentos} vacio="Aún no has anotado ningún momento." tono="border-esmeralda" />
       </Seccion>
       <Seccion titulo="Mis reflexiones" extra={<Link to="/reflexiones" className="text-sm font-bold text-amatista">Ver y editar</Link>}>
-        <Lista items={e.reflexiones.slice(0, 3)} vacio="Escribe tu primera reflexión sobre una lección." tono="border-amatista" />
-        <Link to="/reflexiones" className="mt-3 block rounded-full bg-amatista-suave py-3 text-center text-sm font-bold">Mis reflexiones por lección ({e.reflexiones.length})</Link>
+        <Lista items={e.reflexiones.slice(0, 3)} vacio="Escribe tu primera reflexión sobre una sesión." tono="border-amatista" />
+        <Link to="/reflexiones" className="mt-3 block rounded-full bg-amatista-suave py-3 text-center text-sm font-bold">Mis reflexiones por sesión ({e.reflexiones.length})</Link>
       </Seccion>
     </Shell>
   );
 }
 
 function Lista({ items, vacio, tono }: { items: Nota[]; vacio: string; tono: string }) {
-  const lecciones = useLecciones();
+  const sesiones = useLecciones();
   if (!items.length) return <p className="rounded-lg border-2 border-dashed border-border p-4 text-sm text-muted-foreground">{vacio}</p>;
   return (
     <ul className="space-y-2">
       {items.map((n) => (
         <li key={n.id} className={`rounded-lg border-l-4 bg-card p-4 shadow-card ${tono}`}>
-          <p className="text-xs font-bold text-muted-foreground">{lecciones.find(l => l.numero === n.leccion)?.cualidad ?? "Virtud sin indicar"}</p>
+          <p className="text-xs font-bold text-muted-foreground">{sesiones.find(l => l.numero === n.leccion)?.cualidad ?? "Virtud sin indicar"}</p>
           {n.pregunta && <p className="text-xs font-bold text-muted-foreground">{n.pregunta}</p>}
           <p className="mt-0.5">{n.texto}</p>
           <p className="mt-1 text-xs text-muted-foreground">{mostrarFecha(n.fecha)}</p>

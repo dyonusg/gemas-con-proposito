@@ -12,9 +12,9 @@ export function Hero({ destino }: { destino: string }) {
     <section id="hero" className="relative bg-background">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 pt-8 pb-12 md:grid-cols-2 md:px-8 md:py-20">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-bold shadow-card">🌟 Un camino por niveles para un mundo mejor</span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-bold shadow-card">🌱 Espacios de virtudes para peques de 5 a 11 años</span>
           <h1 className="mt-5 text-[40px] font-semibold leading-[1.05] md:text-6xl">Lo mejor de ti puede hacer brillar lo mejor de otros.</h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed md:text-lg">Cada peque lleva dentro un montón de cualidades esperando brillar… y tú puedes ayudarle a descubrirlas. Subes nivel a nivel, misión a misión, aprendiendo a acompañar grupos de peques. Por el camino descubrirás lo mejor de ti, y entre todos armamos un mundo más bonito y más bondadoso.</p>
+          <p className="mt-5 max-w-lg text-base leading-relaxed md:text-lg">Cada peque lleva dentro virtudes esperando brillar, y tú puedes ayudarle a descubrirlas. Gemas acompaña espacios abiertos a todas las familias, tengan las creencias que tengan. Subes nivel a nivel, misión a misión, aprendiendo a acompañar grupos de peques. Por el camino descubrirás lo mejor de ti, y entre todos armamos un mundo más bonito y más bondadoso.</p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <Button asChild size="lg" className="h-14 px-7 text-base shadow-soft"><Link to={destino}>¡Empieza tu camino!<ArrowRight /></Link></Button>
             <a href="#camino" className="text-sm font-bold underline underline-offset-4">¿Cómo funciona?</a>
@@ -22,7 +22,7 @@ export function Hero({ destino }: { destino: string }) {
           <p className="mt-3 text-sm font-bold text-muted-foreground">Gratis · A tu ritmo · Siempre acompañado</p>
         </div>
         <div className="mx-auto w-full max-w-[340px] rounded-[2rem] border border-border bg-card p-6 shadow-card md:max-w-[400px]">
-          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Así se juega</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Así es el camino</p>
           <ol className="mt-4 space-y-3">
             {NIVELES.map((n, i) => (
               <li key={n.nombre} className={`flex items-center gap-3 rounded-2xl p-2.5 ${i === 0 ? "bg-esmeralda-suave" : "bg-background"}`}>
@@ -48,7 +48,7 @@ function tarjetaStories(nombre: string, frase: string): Promise<Blob | null> {
   x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
   x.fillStyle = v("--blanco"); x.beginPath(); x.roundRect(90, 520, 900, 880, 60); x.fill();
   x.fillStyle = v("--mina"); x.textAlign = "center";
-  x.font = "bold 56px 'Figtree', sans-serif"; x.fillText("Mi personaje es", 540, 700);
+  x.font = "bold 56px 'Figtree', sans-serif"; x.fillText("Mi gema es", 540, 700);
   x.font = "600 104px 'Fraunces', Georgia, serif"; x.fillText(nombre, 540, 860);
   x.font = "48px 'Figtree', sans-serif";
   const palabras = frase.split(" "); let linea = ""; let y = 1010;
@@ -77,8 +77,8 @@ export function GemQuiz({ destino }: { destino: string }) {
   return (
     <section id="descubre" className="mx-auto max-w-3xl px-6 py-14 md:px-8">
       <Reveal className="text-center">
-        <p className="text-xs font-bold uppercase tracking-wide text-esmeralda">Minijuego · 30 segundos</p>
-        <h2 className="mt-2 text-3xl font-semibold md:text-4xl">¡Descubre tu personaje!</h2>
+        <p className="text-xs font-bold uppercase tracking-wide text-esmeralda">Descubre tu gema · 30 segundos</p>
+        <h2 className="mt-2 text-3xl font-semibold md:text-4xl">¡Descubre tu gema!</h2>
         <p className="mt-2 text-muted-foreground">Tres preguntas, medio minuto y cero registro. A ver cuál te toca.</p>
       </Reveal>
       <div className="mt-8 rounded-[2rem] bg-card p-6 shadow-card md:p-8" aria-live="polite">
@@ -98,11 +98,11 @@ export function GemQuiz({ destino }: { destino: string }) {
           <div className="relative animate-pop text-center">
             <div className="confeti" aria-hidden>{Array.from({ length: 14 }).map((_, i) => <i key={i} style={{ left: `${(i * 7.3) % 100}%`, animationDelay: `${(i % 5) * 0.12}s` }} className={["bg-rubi", "bg-ambar", "bg-esmeralda", "bg-amatista"][i % 4]} />)}</div>
             <Gema color={ganadora.color} className="brillo mx-auto size-24" />
-            <p className="mt-4 text-sm font-bold text-muted-foreground">¡Redoble de tambores… tu personaje es!</p>
+            <p className="mt-4 text-sm font-bold text-muted-foreground">Tu gema es…</p>
             <h3 className="text-3xl font-semibold">{nombreGema(ganadora.nombre)}</h3>
             <p className="mx-auto mt-2 max-w-sm leading-relaxed">{ganadora.frase}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Button asChild size="lg"><Link to={destino}>¡Empieza con tu personaje!<ArrowRight /></Link></Button>
+              <Button asChild size="lg"><Link to={destino}>¡Empieza con tu gema!<ArrowRight /></Link></Button>
               <Button variant="outline" size="lg" onClick={compartir}><Share2 />Compartir</Button>
             </div>
             <button type="button" onClick={() => setRespuestas([])} className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-muted-foreground underline underline-offset-4"><RotateCcw className="size-3.5" />Jugar otra vez</button>
@@ -136,7 +136,7 @@ export function PathMap() {
       <div className="mx-auto max-w-6xl px-6 py-14 md:px-8">
         <Reveal className="text-center">
           <h2 className="text-3xl font-semibold md:text-4xl">Tu camino, nivel a nivel</h2>
-          <p className="mt-2 font-bold">Cada misión que completas es un regalo para un peque. Y mientras tanto creces tú: subes de nivel y se desbloquea un personaje nuevo. A ver cuál toca después.</p>
+          <p className="mt-2 font-bold">Cada misión que completas es un regalo para un peque. Y mientras tanto creces tú: subes de nivel y descubres una gema nueva, a tu ritmo.</p>
         </Reveal>
         <ol className="relative mt-10 grid gap-8 md:grid-cols-5 md:gap-4">
           <span aria-hidden className="absolute top-2 bottom-2 left-8 w-1 rounded-full bg-gema md:top-8 md:right-[10%] md:bottom-auto md:left-[10%] md:h-1 md:w-auto" />
@@ -191,7 +191,7 @@ export function ImpactChain() {
 export function Stories() {
   return (
     <section id="historias" className="scroll-mt-20 bg-background py-14">
-      <Reveal className="px-6 text-center"><h2 className="text-3xl font-semibold md:text-4xl">Gente joven que ya está en marcha</h2><p className="mt-2 text-xs text-muted-foreground">Historias de ejemplo</p></Reveal>
+      <Reveal className="px-6 text-center"><h2 className="text-3xl font-semibold md:text-4xl">Personas que ya están en marcha</h2><p className="mt-2 text-xs text-muted-foreground">Historias de ejemplo</p></Reveal>
       <ul className="mx-auto mt-8 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 md:px-8">
         {HISTORIAS.map((h) => { const g = gemaPorId(h.gema); return (
           <li key={h.nombre} className="flex aspect-[9/14] w-60 shrink-0 snap-center flex-col justify-between rounded-[2rem] bg-card p-5 shadow-card">
@@ -233,7 +233,7 @@ export function GemCollection() {
   return (
     <section className="bg-mina py-14 text-perla">
       <div className="mx-auto max-w-5xl px-6 md:px-8">
-        <Reveal className="text-center"><h2 className="text-3xl font-semibold md:text-4xl">¡Aquí se desbloquean los personajes!</h2></Reveal>
+        <Reveal className="text-center"><h2 className="text-3xl font-semibold md:text-4xl">Las gemas que irás descubriendo</h2></Reveal>
         <div className="mt-8 grid grid-cols-5 gap-3 md:gap-5">
           {GEMAS.map((g) => (
             <button key={g.id} type="button" onClick={() => setAbierta(g.id)} onMouseEnter={() => setAbierta(g.id)} aria-label={`${g.nombre}: ${g.desbloqueo}`} className={`group flex aspect-square flex-col items-center justify-center rounded-2xl bg-perla/5 transition hover:bg-perla/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ambar ${abierta === g.id ? "bg-perla/15" : ""}`}>
@@ -242,7 +242,7 @@ export function GemCollection() {
             </button>
           ))}
         </div>
-        <p className="mt-6 min-h-12 text-center" aria-live="polite">{actual ? <><b className="text-ambar">{actual.nombre}</b> · {actual.desbloqueo}</> : "Toca un personaje y te contamos cómo se desbloquea."}</p>
+        <p className="mt-6 min-h-12 text-center" aria-live="polite">{actual ? <><b className="text-ambar">{actual.nombre}</b> · {actual.desbloqueo}</> : "Toca una gema y te contamos cómo descubrirla."}</p>
       </div>
     </section>
   );
@@ -254,7 +254,7 @@ export function FinalCTA({ destino }: { destino: string }) {
       <div className="particulas" aria-hidden>{Array.from({ length: 10 }).map((_, i) => <i key={i} style={{ left: `${i * 10 + 4}%`, animationDelay: `${i * 0.7}s` }} />)}</div>
       <div className="relative mx-auto max-w-xl">
         <h2 className="text-3xl font-semibold md:text-4xl">Tus ganas de aportar ya son un comienzo.</h2>
-        <p className="mt-3 text-lg font-bold">Vengas de donde vengas, aquí hay un sitio para ti. Ven como eres.</p>
+        <p className="mt-3 text-lg font-bold">No hace falta experiencia. Ven como eres.</p>
         <Button asChild size="lg" variant="outline" className="mt-7 h-14 border-mina bg-mina px-8 text-base text-perla hover:bg-mina/90 hover:text-perla"><Link to={destino}>¡Empezar el nivel 1!<ArrowRight /></Link></Button>
       </div>
     </section>

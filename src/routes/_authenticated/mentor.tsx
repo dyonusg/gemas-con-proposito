@@ -43,7 +43,7 @@ function Mentor() {
         </div>
       )}
       <Seccion titulo="Prepara tú también">
-        <p className="text-sm text-muted-foreground">En <Link to="/lecciones" className="font-bold underline">Lecciones</Link> tienes las 24 lecciones para preparar el grupo o ensayar con ellos.</p>
+        <p className="text-sm text-muted-foreground">En <Link to="/lecciones" className="font-bold underline">Sesiones</Link> tienes las 24 sesiones para preparar el grupo o ensayar con ellos.</p>
       </Seccion>
       <Seccion titulo="Mis observaciones e ideas">
         <Button asChild variant="soft"><Link to="/reflexiones">Mis reflexiones</Link></Button>
@@ -111,7 +111,7 @@ function Acompanados({ uid }: { uid: string }) {
                 {c.notas.map((n) => (
                   <li key={n.id} className="flex gap-2 rounded-2xl bg-muted p-3 text-sm">
                     <MessageCircle className="size-4 shrink-0 text-amatista" />
-                    <span>{n.leccion_numero ? <strong>Lección {n.leccion_numero}: </strong> : null}{n.texto}</span>
+                    <span>{n.leccion_numero ? <strong>Sesión {n.leccion_numero}: </strong> : null}{n.texto}</span>
                   </li>
                 ))}
               </ul>

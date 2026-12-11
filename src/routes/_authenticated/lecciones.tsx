@@ -6,29 +6,29 @@ import { PASOS } from "@/lib/contenido";
 export const Route = createFileRoute("/_authenticated/lecciones")({
   head: () => ({
     meta: [
-      { title: "Lecciones · Gemas" },
-      { name: "description", content: "Consulta los pasos de cada lección: materiales, cita, virtud, canción, historia, dinámica y manualidad." },
-      { property: "og:title", content: "Lecciones · Gemas" },
-      { property: "og:description", content: "Consulta el contenido de cada paso de la lección." },
+      { title: "Sesiones · Gemas" },
+      { name: "description", content: "Consulta los pasos de cada sesión: materiales, cita, virtud, canción, historia, dinámica y manualidad." },
+      { property: "og:title", content: "Sesiones · Gemas" },
+      { property: "og:description", content: "Consulta el contenido de cada paso de la sesión." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: Lecciones,
+  component: Sesiones,
 });
 
-function Lecciones() {
+function Sesiones() {
 
   return (
     <Shell>
-      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Lecciones</h1>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">Sesiones</h1>
       <p className="text-sm text-muted-foreground">
-        Tú ya recorriste el camino. Aquí consultas los pasos de cada lección para preparar el grupo o ensayar con quien acompañas.
+        Tú ya recorriste el camino. Aquí consultas los pasos de cada sesión para preparar el grupo o ensayar con quien acompañas.
       </p>
 
       <SelectorLeccion etiqueta="Virtud a consultar" />
 
-      <Seccion titulo="Los pasos de esta lección">
+      <Seccion titulo="Los pasos de esta sesión">
         <ul className="space-y-2">
           {PASOS.map((p, i) => (
             <li key={p.id}>

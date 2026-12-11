@@ -142,6 +142,8 @@ export type Database = {
           cita: string | null
           cita_autor: string | null
           cita_fuente: string | null
+          cita_pregunta: string | null
+          cita_revisada: boolean
           cita_url: string | null
           color_gema: string
           cualidad: string
@@ -170,6 +172,8 @@ export type Database = {
           cita?: string | null
           cita_autor?: string | null
           cita_fuente?: string | null
+          cita_pregunta?: string | null
+          cita_revisada?: boolean
           cita_url?: string | null
           color_gema: string
           cualidad: string
@@ -197,6 +201,8 @@ export type Database = {
           cita?: string | null
           cita_autor?: string | null
           cita_fuente?: string | null
+          cita_pregunta?: string | null
+          cita_revisada?: boolean
           cita_url?: string | null
           color_gema?: string
           cualidad?: string

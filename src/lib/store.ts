@@ -34,7 +34,7 @@ export const ESTADO_INICIAL: Estado = {
   pareja: "Estrella",
   leccionActual: 1,
   pasos: {},
-  pasosPareja: { cita: { dirigido: true, confirmado: true, reconocimiento: "¡Qué energía!" }, virtud: { dirigido: true } },
+  pasosPareja: { cita: { dirigido: true, confirmado: true, reconocimiento: "¡Qué energía!" }, cancion: { dirigido: true } },
   reflexiones: [],
   momentos: [],
   tarjetas: [],

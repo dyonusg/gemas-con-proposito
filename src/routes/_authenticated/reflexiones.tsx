@@ -11,9 +11,9 @@ export const Route = createFileRoute("/_authenticated/reflexiones")({
   head: () => ({
     meta: [
       { title: "Mis reflexiones · Gemas" },
-      { name: "description", content: "Escribe, edita y comparte tus reflexiones de cada lección." },
+      { name: "description", content: "Escribe, edita y comparte tus reflexiones de cada sesión." },
       { property: "og:title", content: "Mis reflexiones · Gemas" },
-      { property: "og:description", content: "Tus reflexiones por lección, solo para ti o compartidas con tu mentor y compañeros." },
+      { property: "og:description", content: "Tus reflexiones por sesión, solo para ti o compartidas con tu mentor y compañeros." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -29,15 +29,15 @@ const OPCIONES: { id: Compartir; label: string; icon: typeof Lock }[] = [
 
 function Reflexiones() {
   const e = useGemas();
-  const lecciones = useLecciones();
+  const sesiones = useLecciones();
   const [tipo, setTipo] = useState<TipoReflexion>("reflexiones");
   const [filtro, setFiltro] = useState<number | "todas">("todas");
   const [editando, setEditando] = useState<Nota | null>(null);
   const [nueva, setNueva] = useState(false);
 
   const nombre = (n?: number) => {
-    const l = lecciones.find((x) => x.numero === n);
-    return l ? l.cualidad : n ? `Virtud de la lección ${n}` : "Virtud sin indicar";
+    const l = sesiones.find((x) => x.numero === n);
+    return l ? l.cualidad : n ? `Virtud de la sesión ${n}` : "Virtud sin indicar";
   };
   const lista = e[tipo].filter((r) => filtro === "todas" || r.leccion === filtro);
 
@@ -76,7 +76,7 @@ function Reflexiones() {
 
       <div className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
         <Chip activo={filtro === "todas"} onClick={() => setFiltro("todas")}>Todas ({e[tipo].length})</Chip>
-        {lecciones.filter((l) => e[tipo].some((r) => r.leccion === l.numero)).map((l) => (
+        {sesiones.filter((l) => e[tipo].some((r) => r.leccion === l.numero)).map((l) => (
           <Chip key={l.numero} activo={filtro === l.numero} onClick={() => setFiltro(l.numero)}>{l.cualidad}</Chip>
         ))}
       </div>
@@ -134,7 +134,7 @@ function Editor({ inicial, leccionInicial, tipoReflexion, onGuardar, onCancelar 
       <SelectorLeccion etiqueta="Virtud de la reflexión" valor={leccion} onCambiar={setLeccion} />
       {inicial?.pregunta && <p className="mt-3 text-xs font-bold text-amatista">{inicial.pregunta}</p>}
       <label className="mt-3 block text-sm font-bold" htmlFor="texto">Tu reflexión</label>
-      <textarea id="texto" value={texto} onChange={(ev) => setTexto(ev.target.value)} rows={4} placeholder={tipoReflexion === "momentos" ? "¿Cómo vivieron los peques esta virtud?" : tipo === "mentor" ? "¿Qué aprendes al acompañar?" : "¿Qué te ha enseñado esta lección?"} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-amatista" />
+      <textarea id="texto" value={texto} onChange={(ev) => setTexto(ev.target.value)} rows={4} placeholder={tipoReflexion === "momentos" ? "¿Cómo vivieron los peques esta virtud?" : tipo === "mentor" ? "¿Qué aprendes al acompañar?" : "¿Qué te ha enseñado esta sesión?"} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-amatista" />
       <p className="mt-1 text-xs text-muted-foreground">Sin nombres de peques, por favor.</p>
       {tipoReflexion === "reflexiones" && <><p className="mt-3 text-sm font-bold">¿Quién puede leerla?</p>
       <div className="mt-1 grid grid-cols-3 gap-2" role="radiogroup">

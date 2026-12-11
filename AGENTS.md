@@ -33,7 +33,7 @@ use the editor.
 - All lesson virtue pickers reuse `SelectorVirtud` and its short editorial purposes, so selection stays consistent across the path, gems, cards and mentor lessons.
 - `/` is the public purpose-led home; account actions link to `/auth` or `/perfil` without automatic redirects, keeping the welcome accessible while private screens remain gated.
 - `src/lib/store.ts` is an in-memory session view; `estados_usuario` persists owner-scoped state and legacy unscoped device state is never imported into accounts.
-- Lesson content (24 lessons, 6 prayers) lives in the `lecciones`/`oraciones` tables, loaded from the owner's spreadsheet; full Ruhí stories stay linked (`historia_url`), not reproduced, because rights are not cleared.
+- Session content (24 sessions) lives in the `lecciones` table (prayers in `oraciones`/`lecciones.oracion*` are deprecated and never shown), loaded from the owner's spreadsheet; full Ruhí stories stay linked (`historia_url`), not reproduced, because rights are not cleared.
 - `src/lib/nube.ts` hydrates only the authenticated owner's Cloud state and serializes saves; linked mentors/companions read only authorized progress and shared notes, never the private snapshot.
 - Path logic (next step, counts) lives in `src/lib/camino.ts` with tests beside it.
 - Both roles reuse the lesson-linked reflections editor and store; mentor reflections never update path progress.
@@ -43,3 +43,5 @@ use the editor.
 - Unique normalized aliases are enforced by a database index and trigger; duplicate legacy aliases must be reclaimed through the profile form.
 - Mentor role requires a one-use code from codigos_mentor reserved for one email and redeemed via canjear_codigo_mentor (matches the JWT email); elegir_tipo refuses mentor otherwise; the responsable role is the admin who generates codes.
 - Donations are anonymous Stripe embedded checkouts (one-time or monthly) built with price_data in EUR from src/utils/payments.functions.ts; the signed webhook at /api/public/payments/webhook records paid one-time sessions and every paid monthly invoice in donaciones (admin-only read). Purpose and amount rules live in src/lib/donacion.ts with tests.
+
+- Step ids `dinamica`/`manualidad` stay as-is (shown as Juego cooperativo/Dibujo) so saved progress and `progreso_pasos` rows keep working.

@@ -1,4 +1,4 @@
-/** Texto editorial breve para acompañar las virtudes de las 24 lecciones. */
+/** Texto editorial breve para acompañar las virtudes de las 24 sesiones. */
 const PROPOSITOS: Record<number, string> = {
   1: "Ayuda a los peques a actuar con buenas intenciones y cuidar lo que llevan en el corazón.",
   2: "Ayuda a los peques a tratar a todos con equidad y reconocer lo que es justo.",
