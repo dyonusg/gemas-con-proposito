@@ -4,7 +4,7 @@ import { PaginaLegal, Apartado } from "@/components/legal/Legal";
 import { Button } from "@/components/ui/button";
 import { cabecera } from "@/components/legal/head";
 
-import fotoFamilia from "@/assets/familia_gemas.jpg.asset.json";
+import fotoFamilia from "@/assets/familia_gemas_2.jpg.asset.json";
 import fotoDaniela from "@/assets/daniela_yonusg_perfil.jpg.asset.json";
 import fotoJuan from "@/assets/juan_escalante_perfil.jpg.asset.json";
 
@@ -58,7 +58,7 @@ function QuienesSomos() {
       </Apartado>
       <Apartado titulo="Equipo">
         <p>Somos una familia. Gemas nació de una necesidad real: queríamos acompañar a nuestros pequeños a descubrir sus cualidades y no encontrábamos algo sencillo, cercano y gratuito. Lo fuimos creando con ellos, y ahora lo compartimos contigo.</p>
-        <img src={fotoFamilia.url} alt="Nuestra familia posando junta" loading="lazy" width={1920} height={1280} className="mt-4 w-full rounded-lg border border-border object-cover shadow-card" />
+        <img src={fotoFamilia.url} alt="Nuestra familia riendo juntos" loading="lazy" width={1920} height={1280} className="mt-4 w-full rounded-lg border border-border object-cover shadow-card" />
         {EQUIPO.length > 0 ? <ul className="grid gap-4 sm:grid-cols-2">
           {EQUIPO.map((persona) => <li key={persona.nombre} className="rounded-lg bg-card p-6 shadow-card">
             {persona.foto ? <img src={persona.foto} alt={persona.nombre} loading="lazy" width={64} height={64} className="size-16 rounded-full object-cover" /> : <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-esmeralda-suave text-xl font-semibold text-esmeralda">{persona.nombre.charAt(0)}</span>}
