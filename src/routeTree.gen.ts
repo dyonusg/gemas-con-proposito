@@ -12,8 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FamiliasRouteImport } from './routes/familias'
 import { Route as FuentesRouteImport } from './routes/fuentes'
+import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCaminoRouteImport } from './routes/_authenticated/camino'
@@ -45,6 +50,16 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AvisoLegalRoute = AvisoLegalRouteImport.update({
+  id: '/aviso-legal',
+  path: '/aviso-legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FamiliasRoute = FamiliasRouteImport.update({
   id: '/familias',
   path: '/familias',
@@ -53,6 +68,21 @@ const FamiliasRoute = FamiliasRouteImport.update({
 const FuentesRoute = FuentesRouteImport.update({
   id: '/fuentes',
   path: '/fuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
+  id: '/preguntas-frecuentes',
+  path: '/preguntas-frecuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuienesSomosRoute = QuienesSomosRouteImport.update({
+  id: '/quienes-somos',
+  path: '/quienes-somos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -142,8 +172,13 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/cookies': typeof CookiesRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/camino': typeof AuthenticatedCaminoRoute
@@ -164,8 +199,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/cookies': typeof CookiesRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/camino': typeof AuthenticatedCaminoRoute
@@ -188,8 +228,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/aviso-legal': typeof AvisoLegalRoute
+  '/cookies': typeof CookiesRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/quienes-somos': typeof QuienesSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/camino': typeof AuthenticatedCaminoRoute
@@ -212,8 +257,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/aviso-legal'
+    | '/cookies'
     | '/familias'
     | '/fuentes'
+    | '/preguntas-frecuentes'
+    | '/privacidad'
+    | '/quienes-somos'
     | '/reset-password'
     | '/admin'
     | '/camino'
@@ -234,8 +284,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/aviso-legal'
+    | '/cookies'
     | '/familias'
     | '/fuentes'
+    | '/preguntas-frecuentes'
+    | '/privacidad'
+    | '/quienes-somos'
     | '/reset-password'
     | '/admin'
     | '/camino'
@@ -257,8 +312,13 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/aviso-legal'
+    | '/cookies'
     | '/familias'
     | '/fuentes'
+    | '/preguntas-frecuentes'
+    | '/privacidad'
+    | '/quienes-somos'
     | '/reset-password'
     | '/_authenticated/admin'
     | '/_authenticated/camino'
@@ -281,8 +341,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  AvisoLegalRoute: typeof AvisoLegalRoute
+  CookiesRoute: typeof CookiesRoute
   FamiliasRoute: typeof FamiliasRoute
   FuentesRoute: typeof FuentesRoute
+  PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  QuienesSomosRoute: typeof QuienesSomosRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   DonarGraciasRoute: typeof DonarGraciasRoute
   DonarIndexRoute: typeof DonarIndexRoute
@@ -312,6 +377,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aviso-legal': {
+      id: '/aviso-legal'
+      path: '/aviso-legal'
+      fullPath: '/aviso-legal'
+      preLoaderRoute: typeof AvisoLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/familias': {
       id: '/familias'
       path: '/familias'
@@ -324,6 +403,27 @@ declare module '@tanstack/react-router' {
       path: '/fuentes'
       fullPath: '/fuentes'
       preLoaderRoute: typeof FuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preguntas-frecuentes': {
+      id: '/preguntas-frecuentes'
+      path: '/preguntas-frecuentes'
+      fullPath: '/preguntas-frecuentes'
+      preLoaderRoute: typeof PreguntasFrecuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quienes-somos': {
+      id: '/quienes-somos'
+      path: '/quienes-somos'
+      fullPath: '/quienes-somos'
+      preLoaderRoute: typeof QuienesSomosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -478,8 +578,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  AvisoLegalRoute: AvisoLegalRoute,
+  CookiesRoute: CookiesRoute,
   FamiliasRoute: FamiliasRoute,
   FuentesRoute: FuentesRoute,
+  PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  QuienesSomosRoute: QuienesSomosRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   DonarGraciasRoute: DonarGraciasRoute,
   DonarIndexRoute: DonarIndexRoute,

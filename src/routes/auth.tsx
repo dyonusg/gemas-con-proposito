@@ -23,6 +23,7 @@ function Autenticacion() {
   const [codigo, setCodigo] = useState("");
   const [aviso, setAviso] = useState("");
   const [cargando, setCargando] = useState(false);
+  const [acepta, setAcepta] = useState(false);
   useEffect(() => { if (uid) void navigate({ to: "/perfil", replace: true }); }, [uid, navigate]);
   const pedirCodigo = async () => {
     setAviso(""); setCargando(true);
@@ -52,7 +53,8 @@ function Autenticacion() {
     <h1 className="mt-5 text-3xl font-semibold">{correoEnviado ? "Revisa tu correo" : "Bienvenido a Gemas"}</h1>
     <p className="mt-2 text-sm text-muted-foreground">{correoEnviado ? `Hemos enviado un código de un solo uso a ${correoEnviado}.` : "Entra o crea tu cuenta con tu correo, sin contraseña."}</p>
     {!correoEnviado && <>
-      <Button variant="outline" className="google-sign-in mt-6 w-full" disabled={cargando} onClick={async () => {
+      <label className="mt-6 flex items-start gap-3 text-sm"><input type="checkbox" required checked={acepta} onChange={(ev) => setAcepta(ev.target.checked)} className="mt-0.5 size-5 shrink-0 accent-esmeralda" /><span>He leído la <Link to="/privacidad" className="font-semibold underline">política de privacidad</Link>.</span></label>
+      <Button variant="outline" className="google-sign-in mt-4 w-full" disabled={cargando || !acepta} onClick={async () => {
         setCargando(true); setAviso("");
         try { const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin }); if (result.error) setAviso("No se pudo entrar con Google. Inténtalo de nuevo."); }
         catch { setAviso("No se pudo entrar con Google. Inténtalo de nuevo."); }
@@ -66,7 +68,7 @@ function Autenticacion() {
     <form onSubmit={enviar} className="mt-4 grid gap-3">
       {!correoEnviado ? <label className="text-sm font-bold">Correo<input type="email" autoComplete="email" required disabled={cargando} value={correo} onChange={(e) => setCorreo(e.target.value)} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 font-normal" /></label> :
         <label className="text-sm font-bold">Código del correo<input type="text" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6,8}" minLength={6} maxLength={8} value={codigo} disabled={cargando} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))} className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 text-center text-2xl font-bold" /></label>}
-      <Button type="submit" disabled={cargando}>{cargando ? "Un momento…" : correoEnviado ? "Confirmar y entrar" : "Enviar código"}</Button>
+      <Button type="submit" disabled={cargando || (!correoEnviado && !acepta)}>{cargando ? "Un momento…" : correoEnviado ? "Confirmar y entrar" : "Enviar código"}</Button>
     </form>
     {aviso && <p role="status" className="mt-3 rounded-xl bg-ambar-suave p-3 text-sm">{aviso}</p>}
     {correoEnviado ? <div className="mt-2 grid gap-1">

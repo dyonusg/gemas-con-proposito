@@ -1,0 +1,39 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { PaginaLegal } from "@/components/legal/Legal";
+import { cabecera } from "@/components/legal/head";
+import { MIN_AGE } from "@/lib/camino";
+
+export const Route = createFileRoute("/preguntas-frecuentes")({
+  head: () => cabecera("/preguntas-frecuentes", "Preguntas frecuentes", "Respuestas sobre los espacios de virtudes, la experiencia necesaria, la edad, el contenido y los datos."),
+  component: Preguntas,
+});
+
+const PREGUNTAS: [string, ReactNode][] = [
+  ["¿Qué es un espacio de virtudes?", "Es un encuentro semanal con un pequeño grupo de niñas y niños de 5 a 11 años. En cada sesión se trabaja una virtud, como la bondad, la paciencia o la generosidad, con una cita de inspiración, una canción, una historia, un juego cooperativo y un dibujo."],
+  ["¿Necesito experiencia?", "No. Empiezas por el nivel 1, con un compañero de camino y un mentor."],
+  ["¿Cuánto tiempo pide?", "Alrededor de una hora a la semana, más la preparación."],
+  ["¿Tengo que ir a un campus?", "No. Es una forma de empezar; también puedes empezar en tu barrio con un mentor."],
+  ["¿Qué edad tengo que tener?", `Al menos ${MIN_AGE} años para crear cuenta. Las familias no necesitan cuenta.`],
+  ["¿Es para familias de cualquier creencia?", "Sí. Los espacios están abiertos a todas las familias."],
+  ["¿De dónde viene el contenido?", <>Se inspira en programas educativos con años de experiencia, como el del Instituto Ruhí. Puedes ver el detalle en <Link to="/fuentes" className="underline">Fuentes y créditos</Link>.</>],
+  ["¿Hay oraciones o contenido religioso?", "No hay oraciones. Cada sesión incluye una cita de inspiración de uno de los grandes educadores espirituales de la humanidad, como Buda, Jesús o Bahá'u'lláh, para reflexionar sobre la virtud de la semana. Está abierto a familias de cualquier creencia."],
+  ["¿Qué pasa con mis datos y los de los niños?", <>Solo guardamos lo necesario para tu cuenta: correo, alias, fecha de nacimiento, tu progreso y las reflexiones que escribas, que son privadas salvo que las compartas con tu mentor. No recogemos nombres, fotos ni datos de niñas y niños. Más información en la <Link to="/privacidad" className="underline">política de privacidad</Link>.</>],
+  ["¿Cuánto cuesta?", "Nada. Gemas es gratuita y sin ánimo de lucro."],
+];
+
+function Preguntas() {
+  return (
+    <PaginaLegal titulo="Preguntas frecuentes">
+      <Accordion type="single" collapsible className="rounded-lg border border-border bg-card px-5">
+        {PREGUNTAS.map(([p, r]) => (
+          <AccordionItem key={p} value={p}>
+            <AccordionTrigger className="text-left text-base font-semibold">{p}</AccordionTrigger>
+            <AccordionContent className="text-[15px] leading-relaxed">{r}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </PaginaLegal>
+  );
+}

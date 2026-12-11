@@ -22,7 +22,7 @@ function Inicio() {
     <header className="sticky top-0 z-20 border-b border-border/60 bg-background/75 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 md:px-8">
         <Link to="/" aria-label="Gemas, inicio"><img src={logo.url} alt="Gemas" className="h-9 w-auto md:h-10" /></Link>
-        <nav className="hidden gap-6 text-sm font-semibold md:flex"><a href="#sesion">Cómo es una sesión</a><Link to="/familias">Familias</Link><a href="#quienes-somos">Quiénes somos</a></nav>
+        <nav className="hidden gap-6 text-sm font-semibold md:flex"><a href="#sesion">Cómo es una sesión</a><Link to="/familias">Familias</Link><Link to="/quienes-somos">Quiénes somos</Link></nav>
         <div className="flex items-center gap-2">
           <Button asChild variant="outline" size="sm"><Link to={destino}>{uid ? "Mi espacio" : "Entrar"}<ArrowRight /></Link></Button>
           <button type="button" className="inline-flex size-9 items-center justify-center rounded-md border border-border md:hidden" aria-label={menu ? "Cerrar menú" : "Abrir menú"} aria-expanded={menu} aria-controls="menu-movil" onClick={() => setMenu(!menu)}>{menu ? <X className="size-5" /> : <Menu className="size-5" />}</button>
@@ -31,7 +31,7 @@ function Inicio() {
       {menu && <nav id="menu-movil" className="flex flex-col border-t border-border/60 px-5 py-2 text-base font-semibold md:hidden">
         <a href="#sesion" onClick={cerrar} className="py-3">Cómo es una sesión</a>
         <Link to="/familias" onClick={cerrar} className="py-3">Familias</Link>
-        <a href="#quienes-somos" onClick={cerrar} className="py-3">Quiénes somos</a>
+        <Link to="/quienes-somos" onClick={cerrar} className="py-3">Quiénes somos</Link>
       </nav>}
     </header>
     <main>
@@ -47,7 +47,6 @@ function Inicio() {
       <FinalCTA destino={destino} />
       <SupportBlock />
     </main>
-    <footer id="pie" className="border-t border-border px-6 pt-6 pb-6 text-center text-xs leading-relaxed text-muted-foreground"><p className="mx-auto max-w-2xl">Gemas es un apoyo independiente y sin ánimo de lucro: acompaña, no sustituye la formación. Las sesiones se inspiran en programas educativos con años de experiencia en todo el mundo, como el del Instituto Ruhí. Citamos y enlazamos siempre las fuentes originales.</p><Link to="/fuentes" className="mt-2 inline-block font-bold underline underline-offset-4">Fuentes y créditos</Link></footer>
     <CtaFlotante destino={destino} />
   </div>;
 }

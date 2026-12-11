@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Acceso } from "@/components/gemas/Acceso";
+import { PiePagina } from "@/components/legal/Legal";
 
 function NotFoundComponent() {
   return (
@@ -131,7 +132,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Acceso queryClient={queryClient}><Outlet /></Acceso>
+      <Acceso queryClient={queryClient}><Outlet /><PiePagina /></Acceso>
       <Toaster position="top-center" />
     </QueryClientProvider>
   );
