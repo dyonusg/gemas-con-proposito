@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, Share2, RotateCcw, Lock } from "lucide-react";
+import { ArrowRight, Share2, RotateCcw, Lock, Sprout, Music, Home, Handshake, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gema } from "./Gema";
 import { Reveal, useVisible } from "./Reveal";
@@ -38,11 +38,11 @@ export function Hero({ destino }: { destino: string }) {
   );
 }
 
-const RUTAS = [
-  { icono: "🌱", titulo: "Quiero empezar a servir", texto: "No necesitas experiencia. Te enseñamos cómo es una sesión y empiezas por el nivel 1, con un compañero de camino y un mentor.", boton: "Empezar el nivel 1", familias: false },
-  { icono: "🎵", titulo: "Ya acompaño un grupo", texto: "Prepara la sesión de esta semana: cita, canción, historia, juego y manualidad en un solo lugar.", boton: "Preparar mi sesión", familias: false },
-  { icono: "🏡", titulo: "Soy madre o padre", texto: "Descubre la gema de la semana y una idea sencilla para seguirla en casa.", boton: "Ver la gema de la semana", familias: true },
-  { icono: "🤝", titulo: "Acompaño a otras personas", texto: "Si eres mentor o coordinas varios grupos, vincula a quien acompañas y sigue sus avances.", boton: "Acompañar", familias: false },
+const RUTAS: { icono: LucideIcon; titulo: string; texto: string; boton: string; familias: boolean }[] = [
+  { icono: Sprout, titulo: "Quiero empezar a servir", texto: "No necesitas experiencia. Te enseñamos cómo es una sesión y empiezas por el nivel 1, con un compañero de camino y un mentor.", boton: "Empezar el nivel 1", familias: false },
+  { icono: Music, titulo: "Ya acompaño un grupo", texto: "Prepara la sesión de esta semana: cita, canción, historia, juego y manualidad en un solo lugar.", boton: "Preparar mi sesión", familias: false },
+  { icono: Home, titulo: "Soy madre o padre", texto: "Descubre la gema de la semana y una idea sencilla para seguirla en casa.", boton: "Ver la gema de la semana", familias: true },
+  { icono: Handshake, titulo: "Acompaño a otras personas", texto: "Si eres mentor o coordinas varios grupos, vincula a quien acompañas y sigue sus avances.", boton: "Acompañar", familias: false },
 ];
 
 export function Rutas({ destino }: { destino: string }) {
@@ -50,16 +50,19 @@ export function Rutas({ destino }: { destino: string }) {
     <section id="rutas" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12 md:px-8">
       <h2 className="text-center">¿Cuál es tu caso?</h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {RUTAS.map((r) => (
-          <li key={r.titulo} className={`flex flex-col rounded-lg p-6 ${r.familias ? "bg-rubi-suave" : "bg-esmeralda-suave"}`}>
-            <span className="text-3xl" aria-hidden>{r.icono}</span>
+        {RUTAS.map((r) => {
+          const Icono = r.icono;
+          return (
+          <li key={r.titulo} className="flex flex-col rounded-lg bg-esmeralda-suave p-6">
+            <span className="grid size-11 place-items-center rounded-full bg-background text-esmeralda"><Icono className="size-5" /></span>
             <h3 className="mt-3">{r.titulo}</h3>
             <p className="mt-2 flex-1 text-sm">{r.texto}</p>
-            <Button asChild variant={r.familias ? "rubi" : "esmeralda"} className="mt-5 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight">
+            <Button asChild variant="esmeralda" className="mt-5 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight">
               {r.familias ? <Link to="/familias">{r.boton}<ArrowRight /></Link> : <Link to={destino}>{r.boton}<ArrowRight /></Link>}
             </Button>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <p className="text-nota mt-6 text-center text-pizarra">Puedes empezar en un campus de verano o de invierno, o en tu barrio con el apoyo de un mentor.</p>
     </section>
