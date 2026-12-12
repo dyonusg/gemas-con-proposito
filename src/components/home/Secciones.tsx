@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, Share2, RotateCcw, Lock, Sprout, Music, Home, Handshake, type LucideIcon } from "lucide-react";
+import { ArrowRight, Share2, RotateCcw, Lock, Sprout, Music, Home, Handshake, Compass, Sparkles, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Gema } from "./Gema";
 import { Reveal, useVisible } from "./Reveal";
@@ -18,9 +18,9 @@ export function Hero({ destino }: { destino: string }) {
           <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan cualidades como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo, por tu cuenta o acompañado.</p>
           <p className="mt-4 font-display text-lg italic text-amatista">Lo mejor de ti puede hacer brillar lo mejor de otros.</p>
           <div className="mt-7 flex flex-col gap-3">
-            <Button asChild size="lg" className="h-14 w-full justify-center px-6 shadow-soft"><Link to={destino}>Empieza tu camino<ArrowRight /></Link></Button>
+            <Button asChild size="lg" className="h-14 w-full justify-center px-6 shadow-soft"><Link to={destino}><Compass />Empieza tu camino</Link></Button>
             <Button asChild size="lg" variant="rubi" className="h-14 w-full justify-center px-6 shadow-soft"><Link to="/auth" onClick={() => guardarIntencion("familia")}><Home />Hazlo en casa con tus peques</Link></Button>
-            <Button asChild size="lg" variant="outline" className="h-14 w-full justify-center px-6 shadow-soft"><a href="#sesion">¿Cómo es una sesión?</a></Button>
+            <Button asChild size="lg" variant="outline" className="h-14 w-full justify-center px-6 shadow-soft"><a href="#sesion"><Sparkles />¿Cómo es una sesión?</a></Button>
           </div>
           <Link to="/familias" className="mt-4 inline-block text-sm font-semibold text-esmeralda underline-offset-4 hover:underline">¿Eres familia? Mira la gema de esta semana →</Link>
         </div>
