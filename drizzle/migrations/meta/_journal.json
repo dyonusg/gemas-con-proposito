@@ -127,6 +127,13 @@
       "when": 1797036852692,
       "tag": "0017_perfil_camino",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797036997625,
+      "tag": "0018_pasos_confirmacion_propia",
+      "breakpoints": true
     }
   ]
 }

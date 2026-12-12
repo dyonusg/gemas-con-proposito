@@ -29,6 +29,11 @@ async function subir(uid: string, e: Estado, version: number) {
   if (filas.length && e.tipo !== "mentor") {
     const { error } = await supabase.from("progreso_pasos").upsert(filas, { onConflict: "user_id,paso", ignoreDuplicates: true });
     if (error) throw error;
+    const propios = PASOS.filter((p) => e.pasos[p.id]?.por === "propio").map((p) => p.id);
+    if (propios.length && !e.mentorCodigo) {
+      const { error: propioError } = await supabase.from("progreso_pasos").update({ confirmado: true, confirmado_tipo: "propio" }).eq("user_id", uid).eq("confirmado", false).in("paso", propios);
+      if (propioError) throw propioError;
+    }
   }
   if (version !== generacion) return;
   const { error: borrarError } = await supabase.from("notas").delete().eq("user_id", uid).eq("tipo", "reflexion");
@@ -61,7 +66,7 @@ export async function sincronizar(uid: string) {
     const raw = guardado.data?.estado;
     const snapshot = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Partial<Estado> : {};
     const progreso: Partial<Record<PasoId, RegistroPaso>> = { ...snapshot.pasos };
-    for (const p of pasos.data ?? []) progreso[p.paso as PasoId] = { dirigido: true, confirmado: p.confirmado, reconocimiento: p.reconocimiento ?? undefined };
+    for (const p of pasos.data ?? []) progreso[p.paso as PasoId] = { dirigido: true, confirmado: p.confirmado, reconocimiento: p.reconocimiento ?? undefined, por: p.confirmado ? (p.confirmado_tipo === "propio" ? "propio" : "mentor") : undefined };
     cargarEstado({ ...ESTADO_INICIAL, ...snapshot,
       alias: perfil.data?.alias_normalizado ? perfil.data.alias : null,
       fechaNacimiento: perfil.data?.fecha_nacimiento ?? null,
@@ -69,6 +74,7 @@ export async function sincronizar(uid: string) {
       camino: (perfil.data?.camino as Estado["camino"]) ?? null,
       tipo: roles.data?.some((r) => r.role === "mentor") ? "mentor" : "formacion",
       mentorCodigo: perfil.data?.mentor_id ?? "",
+      companeroCodigo: perfil.data?.companero_id ?? "",
       pasos: progreso, pasosPareja: snapshot.pasosPareja ?? {},
       reflexiones: snapshot.reflexiones ?? (notas.data ?? []).map((n) => ({ id: n.local_id ?? n.id, fecha: new Date(n.created_at).toLocaleDateString("es-ES"), texto: n.texto, pregunta: n.pregunta ?? undefined, leccion: n.leccion_numero ?? undefined, compartir: n.compartir as Compartir })),
     });

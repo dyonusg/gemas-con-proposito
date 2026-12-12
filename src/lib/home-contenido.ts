@@ -5,12 +5,12 @@ export const GEMAS: { id: string; nombre: string; color: ColorGema; frase: strin
   { id: "amor", nombre: "Amor", color: "coral", frase: "Haces que cada peque se sienta visto y querido.", desbloqueo: "Recibe a los peques por su nombre en tu primer grupo" },
   { id: "paciencia", nombre: "Paciencia", color: "turquesa", frase: "Tu calma les da el tiempo que necesitan para crecer.", desbloqueo: "Acompaña a un peque que necesita más tiempo" },
   { id: "alegria", nombre: "Alegría", color: "ambar", frase: "Tu energía se contagia y los grupos saben a fiesta.", desbloqueo: "Comparte tu primera canción con los peques" },
-  { id: "generosidad", nombre: "Generosidad", color: "amatista", frase: "Das lo mejor de ti y no esperas nada a cambio.", desbloqueo: "Ofrece tu ayuda a tu compañero de camino para preparar la sesión" },
+  { id: "generosidad", nombre: "Generosidad", color: "amatista", frase: "Das lo mejor de ti y no esperas nada a cambio.", desbloqueo: "Ofrece tu ayuda a alguien para preparar o vivir una sesión" },
   { id: "veracidad", nombre: "Veracidad", color: "turquesa", frase: "Tus palabras siembran confianza donde llegan.", desbloqueo: "Escribe tu primera reflexión con sinceridad, tal como te sentiste" },
   { id: "valentia", nombre: "Valentía", color: "coral", frase: "Te lanzas aunque los nervios estén ahí.", desbloqueo: "Dirige tu primera dinámica delante del grupo" },
   { id: "bondad", nombre: "Bondad", color: "ambar", frase: "Tus gestos pequeñitos hacen cosas enormes.", desbloqueo: "Envía tu primera tarjeta a una familia" },
-  { id: "gratitud", nombre: "Gratitud", color: "amatista", frase: "Encuentras lo bueno incluso en los días normales.", desbloqueo: "Da las gracias a tu mentor después de una sesión" },
-  { id: "empatia", nombre: "Empatía", color: "coral", frase: "Sabes leer lo que sienten los demás.", desbloqueo: "Escucha a tu compañero de camino cuando algo no salió bien" },
+  { id: "gratitud", nombre: "Gratitud", color: "amatista", frase: "Encuentras lo bueno incluso en los días normales.", desbloqueo: "Da las gracias a alguien que te ha ayudado a preparar una sesión" },
+  { id: "empatia", nombre: "Empatía", color: "coral", frase: "Sabes leer lo que sienten los demás.", desbloqueo: "Escucha a alguien del grupo cuando algo no salió bien" },
   { id: "constancia", nombre: "Constancia", color: "turquesa", frase: "Vuelves cada semana, y eso lo cambia todo.", desbloqueo: "Completa el camino de una sesión de principio a fin" },
 ];
 
@@ -33,7 +33,7 @@ export const QUIZ: { pregunta: string; opciones: { texto: string; gema: string }
 ];
 
 export const NIVELES: { nombre: string; texto: string; ganas: string; color: ColorGema }[] = [
-  { nombre: "Chispa", texto: "Entras, dices hola y conoces a tu compañero de camino.", ganas: "Confianza para empezar", color: "ambar" },
+  { nombre: "Chispa", texto: "Prepara tu primera sesión y, si quieres, invita a alguien a acompañarte.", ganas: "Confianza para empezar", color: "ambar" },
   { nombre: "Colaborador/a", texto: "Tus primeras misiones: preparar y practicar una sesión.", ganas: "Tu primera gema", color: "turquesa" },
   { nombre: "Primer grupo", texto: "Vives un grupo completo de principio a fin.", ganas: "Tu primer grupo completo", color: "coral" },
   { nombre: "Facilitador/a", texto: "Diriges tu propio grupo y le pones tu sello.", ganas: "Seguridad y propósito", color: "amatista" },

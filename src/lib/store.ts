@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import type { PasoId } from "./contenido";
 
 // Solo memoria durante la sesión; el estado persistente pertenece al usuario en Cloud.
-export type RegistroPaso = { dirigido: boolean; fecha?: string; confirmado?: boolean | undefined; reconocimiento?: string | undefined };
+export type RegistroPaso = { dirigido: boolean; fecha?: string; confirmado?: boolean | undefined; reconocimiento?: string | undefined; por?: "mentor" | "propio" | undefined };
 export type Compartir = "solo_yo" | "mentor" | "todos";
 export type Nota = { id: string; fecha: string; texto: string; pregunta?: string | undefined; leccion?: number | undefined; compartir?: Compartir | undefined; editada?: string | undefined };
 export type Tarjeta = { id: string; fecha: string; virtud: string; cita: string; cancion: string; idea: string; mensaje?: string | undefined; estado: "enviada" | "reenviada" };
@@ -13,6 +13,7 @@ export type Estado = {
   alias: string | null;
   tipo: Tipo | null;
   mentorCodigo: string;
+  companeroCodigo: string;
   fechaNacimiento: string | null;
   consentimiento: boolean;
   avisoPermisoVisto: boolean;
@@ -32,15 +33,16 @@ export const ESTADO_INICIAL: Estado = {
   alias: null,
   tipo: null,
   mentorCodigo: "",
+  companeroCodigo: "",
   fechaNacimiento: null,
   consentimiento: false,
   avisoPermisoVisto: false,
   avisoCaminoVisto: false,
   camino: null,
-  pareja: "Estrella",
+  pareja: "",
   leccionActual: 1,
   pasos: {},
-  pasosPareja: { cita: { dirigido: true, confirmado: true, reconocimiento: "¡Qué energía!" }, cancion: { dirigido: true } },
+  pasosPareja: {},
   reflexiones: [],
   momentos: [],
   tarjetas: [],

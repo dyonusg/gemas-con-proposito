@@ -96,3 +96,13 @@ export function caminosDisponibles(fechaNacimiento: string, hoy: Date = new Date
   const adulta = Boolean(fechaNacimiento) && !Number.isNaN(edad(fechaNacimiento, hoy)) && !esMenor(fechaNacimiento, hoy);
   return adulta ? ["servir", "familia", "mentor"] : ["servir", "mentor"];
 }
+
+/** Sin mentor, un paso hecho queda confirmado por la propia persona; con mentor, espera su confirmación. */
+export function registrarPasoHecho(tieneMentor: boolean, fecha: string): RegistroPaso {
+  return tieneMentor ? { dirigido: true, fecha } : { dirigido: true, fecha, confirmado: true, por: "propio" };
+}
+export function textoEstadoPaso(r: RegistroPaso | undefined, tieneMentor: boolean): string | null {
+  if (!r?.dirigido) return null;
+  if (r.confirmado) return r.por === "propio" ? "Lo has hecho" : "Confirmado por tu mentor";
+  return tieneMentor ? "Pendiente de tu mentor" : "Lo has hecho";
+}

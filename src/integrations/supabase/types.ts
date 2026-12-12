@@ -387,6 +387,7 @@ export type Database = {
         Row: {
           confirmado: boolean
           confirmado_por: string | null
+          confirmado_tipo: string | null
           dirigido_en: string
           id: string
           leccion_numero: number | null
@@ -398,6 +399,7 @@ export type Database = {
         Insert: {
           confirmado?: boolean
           confirmado_por?: string | null
+          confirmado_tipo?: string | null
           dirigido_en?: string
           id?: string
           leccion_numero?: number | null
@@ -408,6 +410,7 @@ export type Database = {
         Update: {
           confirmado?: boolean
           confirmado_por?: string | null
+          confirmado_tipo?: string | null
           dirigido_en?: string
           id?: string
           leccion_numero?: number | null
@@ -506,6 +509,7 @@ export type Database = {
           id: string
         }[]
       }
+      sin_mentor: { Args: Record<PropertyKey, never>; Returns: boolean }
       vinculado_con: {
         Args: { _owner: string; _tipo: string }
         Returns: boolean

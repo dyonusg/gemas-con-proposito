@@ -71,7 +71,7 @@ function Acompanados({ uid }: { uid: string }) {
   });
 
   const confirmar = async (id: string) => {
-    const { error } = await supabase.from("progreso_pasos").update({ confirmado: true, confirmado_por: uid, reconocimiento: texto[id]?.trim() || null }).eq("id", id);
+    const { error } = await supabase.from("progreso_pasos").update({ confirmado: true, confirmado_tipo: "mentor", confirmado_por: uid, reconocimiento: texto[id]?.trim() || null }).eq("id", id);
     if (error) toast.error("No se pudo confirmar"); else { toast.success("Paso confirmado"); qc.invalidateQueries({ queryKey: ["acompanados", uid] }); }
   };
 

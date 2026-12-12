@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Shell";
 import { PASOS } from "@/lib/contenido";
 import { useGemas } from "@/lib/store";
-import { siguientePaso, contarDirigidos } from "@/lib/camino";
+import { siguientePaso, contarDirigidos, textoEstadoPaso } from "@/lib/camino";
+import { TuCompania } from "@/components/gemas/TuCompania";
 
 export const Route = createFileRoute("/_authenticated/camino")({
   head: () => ({
@@ -70,10 +71,10 @@ function Camino() {
                     <span className="block font-bold">{p.titulo}</span>
                     <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{p.descripcion}</span>
                     <span className="mt-2 block text-xs font-bold text-muted-foreground">
-                      {r?.dirigido ? (r.confirmado ? "Confirmado por tu mentor" : p.id === "materiales" ? "Listo · pendiente de confirmar" : "Dirigido · pendiente de confirmar") : esSig ? "Te toca" : "Más adelante"}
+                      {textoEstadoPaso(r, Boolean(e.mentorCodigo)) ?? (esSig ? "Te toca" : "Más adelante")}
                     </span>
                   </span>
-                  {r?.confirmado && <BadgeCheck className="size-5 text-esmeralda" />}
+                  {r?.confirmado && r.por !== "propio" ? <Destello className="size-5" /> : r?.dirigido && <BadgeCheck className="size-5 text-esmeralda" />}
                 </Link>
               </li>
             );
@@ -82,17 +83,11 @@ function Camino() {
       </Seccion>
 
       <Link to="/guardar" className="mt-5 flex items-center justify-between rounded-lg border-2 border-dashed border-border bg-card p-4 text-sm">
-        <span><strong>Mi cuenta</strong> · Perfil y vínculo con tu mentor.</span>
+        <span><strong>Mi cuenta</strong> · Tu perfil y tu camino.</span>
         <span className="font-bold text-esmeralda">Ver</span>
       </Link>
 
-      <Seccion titulo={`Camináis juntos: tú y ${e.pareja}`}>
-        <div className="rounded-lg bg-card p-4 shadow-card">
-          <FilaPareja nombre={e.alias ?? "Tú"} pasos={e.pasos} />
-          <FilaPareja nombre={e.pareja} pasos={e.pasosPareja} />
-          <p className="mt-3 text-xs text-muted-foreground">Preparad juntos el siguiente paso. Sin chat: os veis en persona, en el campus o en vuestro barrio.</p>
-        </div>
-      </Seccion>
+      <TuCompania />
 
       {reconocimientos.length > 0 && (
         <Seccion titulo="Lo que dice tu mentor">
@@ -107,18 +102,5 @@ function Camino() {
         </Seccion>
       )}
     </Shell>
-  );
-}
-
-function FilaPareja({ nombre, pasos }: { nombre: string; pasos: ReturnType<typeof useGemas>["pasos"] }) {
-  return (
-    <div className="flex items-center gap-3 py-1.5">
-      <span className="w-20 truncate text-sm font-bold">{nombre}</span>
-      <div className="flex flex-1 gap-1.5">
-        {PASOS.map((p) => (
-          <span key={p.id} title={p.corto} className={`h-3 flex-1 rounded-full ${pasos[p.id]?.dirigido ? p.color : "bg-muted"}`} />
-        ))}
-      </div>
-    </div>
   );
 }

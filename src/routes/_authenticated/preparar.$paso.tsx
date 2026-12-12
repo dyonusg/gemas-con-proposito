@@ -6,7 +6,7 @@ import { ManualidadIA } from "@/components/gemas/ManualidadIA";
 import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Shell";
 import { PASOS, RUHI, PREGUNTAS_REFLEXION, type PasoId } from "@/lib/contenido";
 import { useLeccion, type Leccion } from "@/lib/leccion";
-import { enPasos, suavizar } from "@/lib/camino";
+import { enPasos, suavizar, registrarPasoHecho } from "@/lib/camino";
 import { actualizar, hoy, nuevoId, useGemas } from "@/lib/store";
 
 export const Route = createFileRoute("/_authenticated/preparar/$paso")({
@@ -54,7 +54,7 @@ function Preparar() {
   };
 
   const marcar = () =>
-    actualizar((s) => ({ ...s, pasos: { ...s.pasos, [paso.id]: { dirigido: true, fecha: hoy() } } }));
+    actualizar((s) => ({ ...s, pasos: { ...s.pasos, [paso.id]: registrarPasoHecho(Boolean(s.mentorCodigo), hoy()) } }));
 
   const esMentor = e.tipo === "mentor";
   const volverA = esMentor ? "/lecciones" : "/camino";
@@ -95,7 +95,7 @@ function Preparar() {
           <>
             <Destello className="mx-auto size-8 animate-pop" />
             <p className="mt-2 font-display text-xl font-bold">{paso.id === "materiales" ? "¡Materiales listos!" : "¡Lo has dirigido!"}</p>
-            <p className="text-sm text-muted-foreground">{registro.confirmado ? "Tu mentor lo ha confirmado." : "Tu mentor lo confirmará pronto."}</p>
+            {registro.confirmado && registro.por !== "propio" ? <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-ambar-suave px-3 py-1 text-sm font-bold"><Destello className="size-4" /> Confirmado por tu mentor</p> : registro.confirmado ? <p className="text-sm text-muted-foreground">Cuenta para tu camino.</p> : <p className="text-sm text-muted-foreground">Pendiente de tu mentor.</p>}
             <div className="mt-4 flex flex-col gap-2">
               <Button asChild variant="esmeralda"><Link to="/gemas">Anotar un momento con los peques</Link></Button>
               <Button asChild variant="soft"><Link to="/tarjeta">Crear la tarjeta para las familias</Link></Button>
@@ -104,7 +104,7 @@ function Preparar() {
         ) : (
           <>
             <p className="font-display text-xl font-bold">{paso.id === "materiales" ? "¿Ya tienes los materiales?" : "¿Ya lo has dirigido en la sesión?"}</p>
-            <Button size="lg" className="mt-3 w-full" onClick={marcar}>{paso.id === "materiales" ? "Sí, los tengo listos" : "Sí, lo he dirigido"}</Button>
+            <Button size="lg" className="mt-3 w-full" onClick={marcar}>{e.mentorCodigo ? (paso.id === "materiales" ? "Sí, los tengo listos" : "Sí, lo he dirigido") : "Lo he hecho"}</Button>
           </>
         )}
       </div>
