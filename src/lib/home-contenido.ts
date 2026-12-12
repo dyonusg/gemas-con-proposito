@@ -33,7 +33,7 @@ export const QUIZ: { pregunta: string; opciones: { texto: string; gema: string }
 ];
 
 export const NIVELES: { nombre: string; texto: string; ganas: string; color: ColorGema }[] = [
-  { nombre: "Chispa", texto: "Prepara tu primera sesión y, si quieres, invita a alguien a acompañarte.", ganas: "Confianza para empezar", color: "ambar" },
+  { nombre: "Chispa", texto: "Entras, eliges tu camino y preparas tu primera sesión.", ganas: "Confianza para empezar", color: "ambar" },
   { nombre: "Colaborador/a", texto: "Tus primeras misiones: preparar y practicar una sesión.", ganas: "Tu primera gema", color: "turquesa" },
   { nombre: "Primer grupo", texto: "Vives un grupo completo de principio a fin.", ganas: "Tu primer grupo completo", color: "coral" },
   { nombre: "Facilitador/a", texto: "Diriges tu propio grupo y le pones tu sello.", ganas: "Seguridad y propósito", color: "amatista" },
@@ -41,9 +41,9 @@ export const NIVELES: { nombre: string; texto: string; ganas: string; color: Col
 ];
 
 export const COMPANIA: { titulo: string; emoji: string; detras: string }[] = [
-  { titulo: "Compañero de camino", emoji: "🤝", detras: "Preparáis y vivís los grupos juntos. Siempre hay alguien a tu lado." },
-  { titulo: "Mentor", emoji: "🌱", detras: "Una persona con experiencia que te acompaña, confirma cada paso y te anima." },
-  { titulo: "Comunidad", emoji: "✨", detras: "Personas como tú, con ganas de aportar algo bueno." },
+  { titulo: "Compañero de camino", emoji: "🤝", detras: "(Opcional) Preparáis y vivís los grupos juntos." },
+  { titulo: "Mentor", emoji: "🌱", detras: "(Opcional) Una persona con experiencia que te acompaña, confirma tus pasos y te anima." },
+  { titulo: "Comunidad", emoji: "✨", detras: "(Opcional) Personas como tú, con ganas de aportar algo bueno." },
 ];
 
 export const gemaPorId = (id: string) => GEMAS.find((g) => g.id === id) ?? GEMAS[0]!;

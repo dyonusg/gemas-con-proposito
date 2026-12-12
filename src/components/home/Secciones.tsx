@@ -6,6 +6,7 @@ import { Gema } from "./Gema";
 import { Reveal, useVisible } from "./Reveal";
 import { GEMAS, QUIZ, NIVELES, COMPANIA, gemaPorId, nombreGema } from "@/lib/home-contenido";
 import { toast } from "sonner";
+import { guardarIntencion } from "@/lib/intencion";
 
 export function Hero({ destino }: { destino: string }) {
   return (
@@ -14,10 +15,11 @@ export function Hero({ destino }: { destino: string }) {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-card">✨ Gratis para familias · Sin publicidad · Para todas las familias</span>
           <h1 className="text-display mt-5">Ayuda a los peques a descubrir lo mejor que llevan dentro.</h1>
-          <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan cualidades como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo y nunca solo.</p>
+          <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan cualidades como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo, por tu cuenta o acompañado.</p>
           <p className="mt-4 font-display text-lg italic text-amatista">Lo mejor de ti puede hacer brillar lo mejor de otros.</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button asChild size="lg" className="h-14 px-7 shadow-soft"><Link to={destino}>Empieza tu camino<ArrowRight /></Link></Button>
+            <Button asChild size="lg" variant="rubi" className="h-14 px-6"><Link to="/auth" onClick={() => guardarIntencion("familia")}><Home />Hazlo en casa con tus peques</Link></Button>
             <Button asChild size="lg" variant="outline" className="h-14 px-6"><a href="#sesion">¿Cómo es una sesión?</a></Button>
           </div>
           <Link to="/familias" className="mt-4 inline-block text-sm font-semibold text-esmeralda underline-offset-4 hover:underline">¿Eres familia? Mira la gema de esta semana →</Link>
@@ -69,9 +71,9 @@ export function PorQueExiste() {
 }
 
 const RUTAS: { icono: LucideIcon; titulo: string; texto: string; boton: string; familias: boolean }[] = [
-  { icono: Sprout, titulo: "Quiero empezar a servir", texto: "No necesitas experiencia. Te enseñamos cómo es una sesión y empiezas por el nivel 1, con un compañero de camino y un mentor.", boton: "Empezar el nivel 1", familias: false },
+  { icono: Sprout, titulo: "Quiero empezar a servir", texto: "No necesitas experiencia. Te enseñamos cómo es una sesión y empiezas por el nivel 1, y, si quieres, con un compañero de camino o un mentor.", boton: "Empezar el nivel 1", familias: false },
   { icono: Music, titulo: "Ya acompaño un grupo", texto: "Prepara la sesión de esta semana: cita, canción, historia, juego y manualidad en un solo lugar.", boton: "Preparar mi sesión", familias: false },
-  { icono: Home, titulo: "Soy madre o padre", texto: "Descubre la gema de la semana y una idea sencilla para seguirla en casa.", boton: "Ver la gema de la semana", familias: true },
+  { icono: Home, titulo: "Soy madre o padre", texto: "Cultiva cualidades en casa con tus hijos y sus amigos. Empieza con la gema de la semana o monta tu propio grupo.", boton: "Ver la gema de la semana", familias: true },
   { icono: Handshake, titulo: "Acompaño a otras personas", texto: "Si eres mentor o coordinas varios grupos, vincula a quien acompañas y sigue sus avances.", boton: "Acompañar", familias: false },
 ];
 
@@ -90,6 +92,7 @@ export function Rutas({ destino }: { destino: string }) {
             <Button asChild variant="esmeralda" className="mt-5 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight">
               {r.familias ? <Link to="/familias">{r.boton}<ArrowRight /></Link> : <Link to={destino}>{r.boton}<ArrowRight /></Link>}
             </Button>
+            {r.familias && <Button asChild variant="outline" className="mt-2 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight"><Link to="/auth" onClick={() => guardarIntencion("familia")}>Empezar en casa<ArrowRight /></Link></Button>}
           </li>
           );
         })}
@@ -275,7 +278,7 @@ export function NeverAlone() {
   const [girada, setGirada] = useState<number | null>(null);
   return (
     <section className="mx-auto max-w-5xl px-6 py-14 md:px-8">
-      <Reveal className="text-center"><h2 className="text-3xl font-semibold md:text-4xl">¡Nunca vas solo/a!</h2><p className="mt-2 text-muted-foreground">Toca cada tarjeta y descubre quién te acompaña</p></Reveal>
+      <Reveal className="text-center"><h2 className="text-3xl font-semibold md:text-4xl">Solo o acompañado, tú eliges</h2><p className="mt-2 text-muted-foreground">Puedes empezar por tu cuenta. Y cuando quieras, suma compañía:</p></Reveal>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {COMPANIA.map((c, i) => (
           <button key={c.titulo} type="button" aria-pressed={girada === i} onClick={() => setGirada(girada === i ? null : i)} className="h-44 rounded-3xl perspective-[900px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

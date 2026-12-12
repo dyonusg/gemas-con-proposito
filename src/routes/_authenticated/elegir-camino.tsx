@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { caminosDisponibles, type CaminoId } from "@/lib/camino";
 import { actualizar, useGemas } from "@/lib/store";
 import { esperarGuardado } from "@/lib/nube";
+import { leerIntencion } from "@/lib/intencion";
 
 export const Route = createFileRoute("/_authenticated/elegir-camino")({
   head: () => ({ meta: [{ title: "Tu camino · Gemas" }, { name: "description", content: "Elige cómo quieres acompañar a los peques." }, { name: "robots", content: "noindex" }] }),
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/elegir-camino")({
 
 function ElegirCaminoPantalla() {
   const e = useGemas(); const { uid } = Route.useRouteContext(); const navigate = useNavigate();
-  const [camino, setCamino] = useState<CaminoId | null>(null);
+  const [camino, setCamino] = useState<CaminoId | null>(() => { const i = typeof window === "undefined" ? null : leerIntencion(); return i && caminosDisponibles(e.fechaNacimiento ?? "").some((o) => o === i) ? i : null; });
   const [ocupado, setOcupado] = useState(false); const [aviso, setAviso] = useState("");
   const guardar = async () => {
     if (!camino) return; setOcupado(true); setAviso("");

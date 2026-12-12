@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Quote, Music, BookOpen, Users, Scissors, Mail, Check, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import { guardarIntencion } from "@/lib/intencion";
 import logo from "@/assets/gemas-logo.svg.asset.json";
 
 const EJEMPLO = { sesion: 5, cualidad: "Generosidad", gema: "Aguamarina", significado: "Compartir con alegría lo que tenemos y lo que somos, sin esperar nada a cambio.", idea: "En la cena, que cada uno cuente algo que ha compartido hoy." };
@@ -85,6 +86,11 @@ function Familias() {
           <Button asChild variant="rubi" size="lg" className="h-12 px-6"><a href="mailto:hola@gemasconproposito.com"><Mail />Escríbenos</a></Button>
           <Link to="/auth" className="text-sm font-semibold text-rubi underline-offset-4 hover:underline">Quiero empezar un grupo</Link>
         </div>
+      </section>
+      <section className="mt-10 rounded-lg bg-rubi-suave p-6">
+        <h2>¿Y si lo hacéis en casa?</h2>
+        <p className="mt-3">Con Gemas puedes vivir cada semana una cualidad con tus hijos y sus amigos: una cita, una canción, una historia, un juego y una manualidad, todo preparado. No necesitas experiencia ni un grupo cerca.</p>
+        <Button asChild variant="rubi" size="lg" className="mt-5 h-12 px-6"><Link to="/auth" onClick={() => guardarIntencion("familia")}>Empezar en casa</Link></Button>
       </section>
       <p className="text-nota mt-6 text-pizarra">Gemas es gratuita y no pide datos a las familias.</p>
     </div>

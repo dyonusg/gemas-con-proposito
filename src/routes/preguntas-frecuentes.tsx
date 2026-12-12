@@ -14,9 +14,11 @@ export const Route = createFileRoute("/preguntas-frecuentes")({
 
 const PREGUNTAS: [string, ReactNode][] = [
   ["¿Qué es un espacio de cualidades?", "Es un encuentro semanal con un pequeño grupo de niñas y niños de 5 a 11 años. En cada sesión se trabaja una cualidad, como la bondad, la paciencia o la generosidad, con una cita de inspiración, una canción, una historia, un juego cooperativo y una manualidad."],
-  ["¿Necesito experiencia?", "No. Empiezas por el nivel 1, con un compañero de camino y un mentor."],
+  ["¿Necesito experiencia?", "No. Empiezas por el nivel 1, a tu ritmo."],
+  ["¿Necesito un mentor o un compañero?", "No. Puedes hacerlo por tu cuenta. Tener a alguien al lado ayuda, y puedes sumarlo cuando quieras. Si tienes mentor, confirma tus pasos; si no, los marcas tú."],
+  ["¿Puedo usar Gemas solo con mis hijos?", "Sí. Elige el camino 'Soy madre o padre' y monta un grupo en casa con tus hijos y, si quieres, con sus amigos. Es gratis."],
   ["¿Cuánto tiempo pide?", "Alrededor de una hora a la semana, más la preparación."],
-  ["¿Tengo que ir a un campus?", "No. Es una forma de empezar; también puedes empezar en tu barrio con un mentor."],
+  ["¿Tengo que ir a un campus?", "No. Es una forma de empezar; también puedes empezar en tu barrio o en casa con tus peques."],
   ["¿Qué edad tengo que tener?", "Puedes crear tu cuenta desde los 13 años. Si tienes 13, tu madre, tu padre o la persona que te tutela tiene que dar su consentimiento antes de empezar. Si tienes menos de 16, también necesitas su permiso para acompañar a los peques. Las familias no necesitan cuenta."],
   ["¿Es para familias de cualquier creencia?", "Sí. Gemas es independiente y no pertenece a ninguna institución ni comunidad. Los espacios están abiertos a todas las familias, tengan la creencia que tengan o ninguna."],
   ["¿De dónde viene el contenido?", <>Las sesiones se inspiran en programas de educación en cualidades con años de experiencia y en las palabras de los grandes educadores espirituales de la humanidad. Puedes ver el detalle en <Link to="/fuentes" className="underline">Fuentes y créditos</Link>.</>],

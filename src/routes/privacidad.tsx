@@ -17,7 +17,8 @@ const DATOS = [
   ["Alias", "Identificarte dentro de la app sin usar tu nombre real.", "Ejecución del servicio (art. 6.1.b RGPD)."],
   ["Fecha de nacimiento", `Comprobar que tienes al menos ${MIN_AGE} años y saber si se necesita el consentimiento en papel de tu familia.`, "Cumplimiento de una obligación legal (art. 6.1.c RGPD y art. 7 LOPDGDD)."],
   ["Reflexiones personales", "Guardar lo que escribes para que puedas volver a leerlo. Solo las ve tu mentor si decides compartirlas.", "Consentimiento (art. 6.1.a RGPD), que puedes retirar borrándolas."],
-  ["Vínculo con un mentor o compañero de camino", "Permitir que la persona que te acompaña vea tus avances.", "Consentimiento (art. 6.1.a RGPD), al introducir su código."],
+  ["Vínculo con un mentor o compañero de camino", "Solo si decides tenerlo: permitir que la persona que te acompaña vea tus avances.", "Consentimiento (art. 6.1.a RGPD), al introducir su código."],
+  ["Tu camino (servir, familia o mentor)", "Para adaptar la app a cómo acompañas a los peques.", "Ejecución del servicio (art. 6.1.b RGPD)."],
   ["Progreso en el camino", "Recordar qué sesiones y pasos has completado.", "Ejecución del servicio (art. 6.1.b RGPD)."],
 ];
 
@@ -33,7 +34,7 @@ function Privacidad() {
         </ul>
       </Apartado>
       <Apartado titulo="Qué no tratamos">
-        <p>Gemas no recoge nombres, fotos ni datos de niñas y niños. Las reflexiones piden expresamente no escribir nombres. Las tarjetas para familias se envían desde el móvil de quien las comparte: Gemas no ve esos contactos.</p>
+        <p>Gemas no recoge nombres, fotos ni datos de niñas y niños. Las reflexiones piden expresamente no escribir nombres. Las tarjetas para familias se envían desde el móvil de quien las comparte: Gemas no ve esos contactos. Los datos de tu grupo en casa son solo un nombre, un número aproximado de peques y sus edades por tramos; nunca nombres ni fotos.</p>
       </Apartado>
       <Apartado titulo="Plazos de conservación">
         <p><Pendiente>plazos de conservación de cada dato</Pendiente></p>
