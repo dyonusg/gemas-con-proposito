@@ -4,6 +4,7 @@ import { actualizar, alGuardar, cargarEstado, ESTADO_INICIAL, type Estado } from
 import { sincronizar } from "./nube";
 import { puedeAccederPorEdad, registrarPasoHecho } from "./camino";
 import { leerIntencion } from "./intencion";
+import { PRIMERA_CUALIDAD } from "./acceso-cualidades";
 
 // Exclusivamente memoria del navegador: nunca datos de otro dispositivo o cuenta.
 let activo = false;
@@ -11,6 +12,7 @@ let avance: Estado | null = null;
 const cualidades = new Map<number, Estado["pasos"]>();
 
 export function cambiarCualidadInvitado(s: Estado, numero: number): Estado {
+  if (numero !== PRIMERA_CUALIDAD) return s;
   cualidades.set(s.leccionActual, s.pasos);
   return { ...s, leccionActual: numero, pasos: cualidades.get(numero) ?? {} };
 }
@@ -23,6 +25,7 @@ export async function prepararCaminoPublico() {
       cargarEstado(avance ?? { ...ESTADO_INICIAL, camino: leerIntencion(), tipo: "formacion", avisoCaminoVisto: true, avisoPermisoVisto: true });
       alGuardar((s) => { avance = s; cualidades.set(s.leccionActual, s.pasos); });
     }
+    actualizar((s) => s.leccionActual === PRIMERA_CUALIDAD ? s : ({ ...s, leccionActual: PRIMERA_CUALIDAD, pasos: {} }));
     return;
   }
   activo = false;

@@ -1,6 +1,6 @@
 # Tareas actuales
 - [x] Quitar las etiquetas iniciales de la portada y comprobar móvil y escritorio.
-- [ ] Confirmar si sin cuenta deben verse las 24 cualidades o solo la primera; pendiente de la respuesta de la propietaria.
+- [x] Limitar el camino sin cuenta a la primera cualidad y pedir entrar por correo para las demás.
 - [x] Actualizar las 24 sesiones y las 72 historias por edad desde el archivo de la propietaria.
 - [x] Adaptar la historia y las alternativas de manualidad con IA a las edades seleccionadas; conservar siempre el refuerzo de la cualidad.
 - [x] Verificar contenido, móvil, escritorio y pruebas.

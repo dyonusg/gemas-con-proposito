@@ -15,7 +15,7 @@ export const Route = createFileRoute("/empezar")({
 function Empezar() {
   return <Shell nav={false}>
     <h1 className="mt-5 text-3xl font-semibold">¿Cómo quieres acompañar a los peques?</h1>
-    <p className="mt-3 text-sm">Puedes empezar sin cuenta. Te pediremos entrar cuando queden dos pasos, para compartir con las familias o para guardar pensamientos y manualidades.</p>
+    <p className="mt-3 text-sm">Puedes explorar la primera cualidad sin cuenta. Para acceder a las demás, completar los dos últimos pasos, compartir con las familias o guardar pensamientos y manualidades, te pediremos entrar con tu correo.</p>
     <div className="mt-5 space-y-4">
       <section className="rounded-lg bg-card p-5 shadow-card"><h2 className="text-xl">Quiero servir con niños</h2><p className="mt-2 text-sm">En un campus, en tu barrio o en un grupo que ya existe. Sin experiencia previa.</p><Button asChild className="mt-4 w-full"><Link to="/camino" onClick={() => { guardarIntencion("servir"); actualizar((s) => ({ ...s, camino: "servir" })); }}>Empezar a servir</Link></Button></section>
       <section className="rounded-lg bg-rubi-suave p-5 shadow-card"><h2 className="text-xl">Soy madre o padre y quiero hacerlo en casa</h2><p className="mt-2 text-sm">Con tus hijos y, si quieres, con sus amigos. A tu ritmo.</p><Button asChild variant="rubi" className="mt-4 w-full"><Link to="/camino" onClick={() => { guardarIntencion("familia"); actualizar((s) => ({ ...s, camino: "familia" })); }}>Empezar en casa</Link></Button></section>

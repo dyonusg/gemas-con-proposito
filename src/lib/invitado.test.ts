@@ -24,11 +24,11 @@ describe("empezar sin cuenta", () => {
   it("una cuenta puede completar los pasos restantes", () => {
     expect(necesitaCuentaParaPaso(cuatro, true)).toBe(false);
   });
-  it("cada cualidad invitada conserva sus propios pasos durante la visita", () => {
+  it("un invitado no puede cambiar de la primera cualidad a otra", () => {
     const primera = { ...ESTADO_INICIAL, leccionActual: 1, pasos: cuatro };
     const segunda = cambiarCualidadInvitado(primera, 2);
-    expect(segunda.pasos).toEqual({});
-    expect(necesitaCuentaParaPaso(segunda.pasos, false)).toBe(false);
+    expect(segunda).toBe(primera);
+    expect(segunda.leccionActual).toBe(1);
     const vuelta = cambiarCualidadInvitado(segunda, 1);
     expect(vuelta.pasos).toEqual(cuatro);
     expect(necesitaCuentaParaPaso(vuelta.pasos, false)).toBe(true);
@@ -38,13 +38,17 @@ describe("empezar sin cuenta", () => {
     sessionStorage.setItem("gemas_intencion_camino", "familia");
     await act(async () => { await prepararCaminoPublico(); });
     expect(result.current.camino).toBe("familia");
+    act(() => actualizar((s) => ({ ...s, leccionActual: 23, pasos: cuatro })));
+    await act(async () => { await prepararCaminoPublico(); });
+    expect(result.current.leccionActual).toBe(1);
+    expect(result.current.pasos).toEqual({});
     sessionStorage.removeItem("gemas_intencion_camino");
-    act(() => actualizar((s) => ({ ...s, leccionActual: 5, pasos: cuatro, reflexiones: [{ id: "borrador", texto: "No importar", fecha: "2026-12-12" }] })));
+    act(() => actualizar((s) => ({ ...s, leccionActual: 1, pasos: cuatro, reflexiones: [{ id: "borrador", texto: "No importar", fecha: "2026-12-12" }] })));
     auth.uid = "cuenta-verificada";
     auth.sincronizar.mockImplementation(async () => cargarEstado({ ...ESTADO_INICIAL, alias: "Rayo", camino: "servir", tipo: "formacion", mentorCodigo: "mentor-vinculado", reflexiones: [] }));
     await act(async () => { await prepararCaminoPublico(); });
     expect(auth.sincronizar).toHaveBeenCalledWith("cuenta-verificada");
-    expect(result.current.leccionActual).toBe(5);
+    expect(result.current.leccionActual).toBe(1);
     expect(result.current.pasos.historia?.dirigido).toBe(true);
     expect(result.current.pasos.historia?.confirmado).toBeUndefined();
     expect(result.current.reflexiones).toEqual([]);

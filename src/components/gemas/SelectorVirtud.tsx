@@ -8,6 +8,7 @@ import { actualizar, useGemas } from "@/lib/store";
 import { useAcceso } from "./Acceso";
 import { cambiarCualidadInvitado } from "@/lib/invitado";
 import { propositoVirtud } from "@/lib/virtudes";
+import { PedirCuenta } from "./PedirCuenta";
 
 export function SelectorLeccion({ etiqueta = "Cualidad de esta semana", valor, onCambiar }: { etiqueta?: string; valor?: number; onCambiar?: (numero: number) => void }) {
   const { uid } = useAcceso();
@@ -58,6 +59,7 @@ export function SelectorLeccion({ etiqueta = "Cualidad de esta semana", valor, o
           </div>
         </PopoverContent>
       </Popover>
+      {!uid && <PedirCuenta motivo="Sin cuenta puedes explorar la primera cualidad. Entra con tu correo para acceder a las otras 23." />}
     </div>
   );
 }
