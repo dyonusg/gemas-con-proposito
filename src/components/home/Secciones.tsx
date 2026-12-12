@@ -14,7 +14,6 @@ export function Hero({ destino }: { destino: string }) {
     <section id="hero" className="relative bg-background">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-8 px-6 pt-8 pb-12 md:grid-cols-2 md:px-8 md:py-20">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-semibold shadow-card">✨ Gratis para familias · Sin publicidad · Para todas las familias</span>
           <h1 className="text-display mt-5">Ayuda a los peques a descubrir lo mejor que llevan dentro.</h1>
           <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan cualidades como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo, por tu cuenta o acompañado.</p>
           <p className="mt-4 font-display text-lg italic text-amatista">Lo mejor de ti puede hacer brillar lo mejor de otros.</p>
