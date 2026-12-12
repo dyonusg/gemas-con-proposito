@@ -13,7 +13,7 @@ export const Route = createFileRoute("/privacidad")({
 });
 
 const DATOS = [
-  ["Correo electrónico", "Crear tu cuenta y permitirte entrar con un código de un solo uso o con Google.", "Ejecución del servicio que solicitas (art. 6.1.b RGPD)."],
+  ["Correo electrónico", "Crear tu cuenta y permitirte entrar con un código de un solo uso.", "Ejecución del servicio que solicitas (art. 6.1.b RGPD)."],
   ["Alias", "Identificarte dentro de la app sin usar tu nombre real.", "Ejecución del servicio (art. 6.1.b RGPD)."],
   ["Fecha de nacimiento", `Comprobar que tienes al menos ${MIN_AGE} años y saber si se necesita el consentimiento en papel de tu familia.`, "Cumplimiento de una obligación legal (art. 6.1.c RGPD y art. 7 LOPDGDD)."],
   ["Reflexiones personales", "Guardar lo que escribes para que puedas volver a leerlo. Solo las ve tu mentor si decides compartirlas.", "Consentimiento (art. 6.1.a RGPD), que puedes retirar borrándolas."],
@@ -29,6 +29,7 @@ function Privacidad() {
         <p><Pendiente>nombre o entidad, NIF y dirección</Pendiente> Email de contacto: <a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a></p>
       </Apartado>
       <Apartado titulo="Qué datos tratamos, para qué y con qué base legal">
+        <p>Puedes empezar el camino sin cuenta. En ese caso, los pasos y los ajustes del grupo en casa se mantienen solo en la memoria de la página y se pierden al recargar. Para completar los últimos dos pasos, compartir con las familias o guardar pensamientos y manualidades necesitas una cuenta. Al entrar y completar tu perfil, el avance de la cualidad que estás recorriendo en esta misma página se incorpora a tu cuenta.</p>
         <ul className="space-y-3">
           {DATOS.map(([d, f, b]) => <li key={d} className="rounded-lg border border-border bg-card p-4"><p className="font-semibold">{d}</p><p className="mt-1">{f}</p><p className="mt-1 text-sm text-pizarra">Base legal: {b}</p></li>)}
         </ul>
@@ -48,7 +49,7 @@ function Privacidad() {
         <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a>. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (<a className="underline" href="https://www.aepd.es" target="_blank" rel="noreferrer">www.aepd.es</a>).</p>
       </Apartado>
       <Apartado titulo="Encargados del tratamiento">
-        <p>Para prestar el servicio trabajamos con: el proveedor de alojamiento y base de datos de la app; Google, si eliges entrar con tu cuenta de Google; y Google Fonts, que sirve las tipografías de la web y recibe la dirección IP del navegador al cargarlas. <Pendiente>confirmar lista</Pendiente></p>
+        <p>Para prestar el servicio trabajamos con: el proveedor de alojamiento y base de datos de la app; Google Fonts, que sirve las tipografías de la web y recibe la dirección IP del navegador al cargarlas. <Pendiente>confirmar lista</Pendiente></p>
       </Apartado>
       <Apartado titulo="Estadísticas de visitas">
         <p>Contamos estadísticas básicas de visitas para todas las personas que visitan la web: páginas visitadas, de dónde llegan, país, navegador, sistema operativo y tipo de dispositivo, tiempo en cada página, velocidad de carga, errores y los botones y enlaces en los que se pulsa. Este recuento no usa cookies, no guarda nada en tu dispositivo, no conserva direcciones IP y no te identifica. Los datos detallados se guardan 90 días y los resúmenes diarios, un año. Lovable recoge estos datos por nosotros; la <a className="underline" href="https://lovable.dev/privacy" target="_blank" rel="noreferrer">política de privacidad de Lovable</a> explica cómo los trata.</p>

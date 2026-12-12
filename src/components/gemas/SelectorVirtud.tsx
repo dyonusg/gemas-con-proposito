@@ -5,9 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useLecciones } from "@/lib/leccion";
 import { actualizar, useGemas } from "@/lib/store";
+import { useAcceso } from "./Acceso";
+import { cambiarCualidadInvitado } from "@/lib/invitado";
 import { propositoVirtud } from "@/lib/virtudes";
 
 export function SelectorLeccion({ etiqueta = "Cualidad de esta semana", valor, onCambiar }: { etiqueta?: string; valor?: number; onCambiar?: (numero: number) => void }) {
+  const { uid } = useAcceso();
   const { leccionActual } = useGemas();
   const seleccion = valor ?? leccionActual;
   const sesiones = useLecciones();
@@ -41,7 +44,7 @@ export function SelectorLeccion({ etiqueta = "Cualidad de esta semana", valor, o
             {visibles.map((l) => (
               <Button key={l.numero} variant="ghost" aria-pressed={l.numero === seleccion} onClick={() => {
                 if (onCambiar) onCambiar(l.numero);
-                else actualizar((s) => ({ ...s, leccionActual: l.numero }));
+                else actualizar((s) => uid ? ({ ...s, leccionActual: l.numero }) : cambiarCualidadInvitado(s, l.numero));
                 setAbierto(false);
               }} className={`h-auto min-h-20 w-full justify-start gap-2 whitespace-normal rounded-xl px-3 py-3 text-left ${l.numero === seleccion ? "bg-esmeralda-suave" : ""}`}>
                 <span className="min-w-0 flex-1">

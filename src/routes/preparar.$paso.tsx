@@ -2,6 +2,10 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Volume2, ExternalLink, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { prepararCaminoPublico } from "@/lib/invitado";
+import { useAcceso } from "@/components/gemas/Acceso";
+import { PedirCuenta } from "@/components/gemas/PedirCuenta";
+import { necesitaCuentaParaPaso } from "@/lib/camino";
 import { ManualidadIA } from "@/components/gemas/ManualidadIA";
 import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Shell";
 import { PASOS, RUHI, PREGUNTAS_REFLEXION, type PasoId } from "@/lib/contenido";
@@ -10,7 +14,9 @@ import { enPasos, suavizar, registrarPasoHecho } from "@/lib/camino";
 import { adaptacionEdades, PARA_CASA, textosPaso } from "@/lib/familia";
 import { actualizar, hoy, nuevoId, useGemas } from "@/lib/store";
 
-export const Route = createFileRoute("/_authenticated/preparar/$paso")({
+export const Route = createFileRoute("/preparar/$paso")({
+  ssr: false,
+  beforeLoad: prepararCaminoPublico,
   loader: ({ params }) => {
     const paso = PASOS.find((p) => p.id === params.paso);
     if (!paso) throw notFound();
@@ -40,6 +46,7 @@ function escuchar(texto: string) {
 
 function Preparar() {
   const { paso } = Route.useLoaderData();
+  const { uid } = useAcceso();
   const e = useGemas();
   const registro = e.pasos[paso.id];
   const leccion = useLeccion(e.leccionActual);
@@ -48,20 +55,24 @@ function Preparar() {
   const [guardada, setGuardada] = useState(false);
 
   const guardarReflexion = () => {
-    if (!reflexion.trim()) return;
+    if (!uid || !reflexion.trim()) return;
     actualizar((s) => ({ ...s, reflexiones: [{ id: nuevoId(), fecha: new Date().toISOString(), leccion: e.leccionActual, texto: reflexion.trim(), pregunta: e.tipo === "mentor" ? "¿Qué observas en los peques? ¿Qué ideas te surgen para el grupo?" : pregunta, compartir: "solo_yo" }, ...s.reflexiones] }));
     setReflexion("");
     setGuardada(true);
   };
 
-  const marcar = () =>
+  const marcar = () => {
+    if (necesitaCuentaParaPaso(e.pasos, Boolean(uid))) return;
     actualizar((s) => ({ ...s, pasos: { ...s.pasos, [paso.id]: registrarPasoHecho(Boolean(s.mentorCodigo), hoy()) } }));
+  };
 
   const esMentor = e.tipo === "mentor";
   const familia = e.camino === "familia";
   const adaptacion = adaptacionEdades(e.grupoCasa?.edades ?? [], paso.id);
   const textos = textosPaso(familia, paso.id === "materiales");
   const volverA = esMentor ? "/lecciones" : "/camino";
+
+  if (!registro?.dirigido && necesitaCuentaParaPaso(e.pasos, Boolean(uid))) return <Shell><Link to="/camino" className="mt-5 inline-block font-bold underline">Volver a Mi camino</Link><h1 className="mt-5 text-3xl">{paso.titulo}</h1><PedirCuenta motivo="Solo te quedan dos pasos de esta cualidad. Entra con tu correo para continuar y conservar tu avance." /></Shell>;
 
   return (
     <Shell>
@@ -94,7 +105,7 @@ function Preparar() {
           <>
             <textarea value={reflexion} onChange={(ev) => setReflexion(ev.target.value)} rows={3} placeholder="Escribe con calma, solo lo ves tú." className="mt-3 w-full rounded-xl border-2 border-input bg-card p-3 text-sm outline-none focus:border-amatista" />
             {esMentor && <p className="mt-1 text-xs text-muted-foreground">Sin nombres ni datos personales de los peques, por favor.</p>}
-            <Button variant="mina" size="sm" className="mt-2" onClick={guardarReflexion} disabled={!reflexion.trim()}>Guardar reflexión</Button>
+            {uid ? <Button variant="mina" size="sm" className="mt-2" onClick={guardarReflexion} disabled={!reflexion.trim()}>Guardar reflexión</Button> : <PedirCuenta motivo="Para guardar tus pensamientos de forma privada necesitas entrar con tu correo. Lo que escribas aquí sin cuenta no se guarda." />}
           </>
         )}
       </div>
@@ -203,10 +214,15 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
         </Seccion>
       )}
       <Seccion titulo="¿Quieres otra idea?">
-        <ManualidadIA virtud={l.cualidad} explicacion={l.explicacion_virtud} leccion={l.numero} />
+        <ManualidadConCuenta virtud={l.cualidad} explicacion={l.explicacion_virtud} leccion={l.numero} />
       </Seccion>
     </>
   );
+}
+
+function ManualidadConCuenta(props: { virtud: string; explicacion: string | null; leccion: number }) {
+  const { uid } = useAcceso();
+  return uid ? <ManualidadIA {...props} /> : <PedirCuenta motivo="Entra para crear y guardar tus ideas de manualidades. La manualidad de la sesión está disponible sin cuenta." />;
 }
 
 function Checklist({ texto, vacio }: { texto: string | null; vacio: string }) {

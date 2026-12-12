@@ -43,6 +43,7 @@ export function Shell({ children, nav = true }: { children: ReactNode; nav?: boo
           <img src={logo.url} alt="Gemas" className="h-9 w-auto" />
         </Link>
         <div className="flex items-center gap-1">
+        {!conCuenta && <Button asChild variant="outline" size="sm"><Link to="/auth">Entrar</Link></Button>}
         {conCuenta && <span className="rounded-full bg-muted px-3 py-1.5 text-xs font-bold text-muted-foreground">
           {tipo === "mentor" ? "Facilitador mentor" : "Facilitador en formación"}
         </span>}

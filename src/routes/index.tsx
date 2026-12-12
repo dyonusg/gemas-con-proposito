@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
 
 function Inicio() {
   const { uid } = useAcceso();
-  const destino = uid ? "/perfil" : "/auth";
+  const destino = uid ? "/camino" : "/empezar";
   const [menu, setMenu] = useState(false);
   const cerrar = () => setMenu(false);
   return <div className="min-h-screen bg-background pb-24 md:pb-0">
@@ -24,7 +24,7 @@ function Inicio() {
         <Link to="/" aria-label="Gemas, inicio"><img src={logo.url} alt="Gemas" className="h-9 w-auto md:h-10" /></Link>
         <nav className="hidden gap-6 text-sm font-semibold md:flex"><a href="#sesion">Cómo es una sesión</a><Link to="/familias">Familias</Link><Link to="/centros">Centros</Link><Link to="/quienes-somos">Quiénes somos</Link></nav>
         <div className="flex items-center gap-2">
-          <Button asChild variant="outline" size="sm"><Link to={destino}>{uid ? "Mi espacio" : "Entrar"}<ArrowRight /></Link></Button>
+          <Button asChild variant="outline" size="sm"><Link to={uid ? "/camino" : "/auth"}>{uid ? "Mi espacio" : "Entrar"}<ArrowRight /></Link></Button>
           <button type="button" className="inline-flex size-9 items-center justify-center rounded-md border border-border md:hidden" aria-label={menu ? "Cerrar menú" : "Abrir menú"} aria-expanded={menu} aria-controls="menu-movil" onClick={() => setMenu(!menu)}>{menu ? <X className="size-5" /> : <Menu className="size-5" />}</button>
         </div>
       </div>

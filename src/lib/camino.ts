@@ -10,6 +10,10 @@ export function contarDirigidos(pasos: Partial<Record<PasoId, RegistroPaso>>) {
   return PASOS.filter((p) => pasos[p.id]?.dirigido).length;
 }
 
+export function necesitaCuentaParaPaso(pasos: Partial<Record<PasoId, RegistroPaso>>, tieneCuenta: boolean): boolean {
+  return !tieneCuenta && PASOS.length - contarDirigidos(pasos) <= 2;
+}
+
 /** Edad mínima para crear una cuenta. Cámbiala solo aquí. */
 export const MIN_AGE = 13;
 export const textoEdadMinima = () => `Gemas es para personas de ${MIN_AGE} años en adelante. ¡Te esperamos dentro de poco! Mientras tanto, tu familia puede ver la gema de la semana sin cuenta.`;

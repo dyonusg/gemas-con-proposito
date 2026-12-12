@@ -5,11 +5,17 @@ import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Sh
 import { PASOS } from "@/lib/contenido";
 import { useGemas } from "@/lib/store";
 import { siguientePaso, contarDirigidos, textoEstadoPaso } from "@/lib/camino";
+import { prepararCaminoPublico } from "@/lib/invitado";
+import { useAcceso } from "@/components/gemas/Acceso";
+import { PedirCuenta } from "@/components/gemas/PedirCuenta";
+import { necesitaCuentaParaPaso } from "@/lib/camino";
 import { TuCompania } from "@/components/gemas/TuCompania";
 import { useLeccion } from "@/lib/leccion";
 import { NIVELES_FAMILIA } from "@/lib/familia";
 
-export const Route = createFileRoute("/_authenticated/camino")({
+export const Route = createFileRoute("/camino")({
+  ssr: false,
+  beforeLoad: prepararCaminoPublico,
   head: () => ({
     meta: [
       { title: "Mi camino · Gemas" },
@@ -25,6 +31,8 @@ export const Route = createFileRoute("/_authenticated/camino")({
 
 function Camino() {
   const e = useGemas();
+  const { uid } = useAcceso();
+  if (!e.camino && !uid) return <Shell nav={false}><h1 className="mt-5 text-3xl">Elige tu camino</h1><Button asChild className="mt-5"><Link to="/empezar">Empezar sin cuenta</Link></Button></Shell>;
   if (e.camino === "familia") return <InicioFamilia />;
   return <CaminoServir />;
 }
@@ -54,7 +62,7 @@ function InicioFamilia() {
         <p className="mt-1 text-sm text-perla/80">{total}/{PASOS.length} momentos vividos. Cita, canción, historia, juego cooperativo y manualidad.</p>
         <Button asChild className="mt-4"><Link to="/preparar/$paso" params={{ paso: sig ?? "materiales" }}>Preparar la sesión</Link></Button>
       </section>
-      <TuCompania />
+      <AccesoCamino />
       <Seccion titulo="Tu camino en casa">
         <ol className="space-y-2">
           {NIVELES_FAMILIA.map((n, i) => (
@@ -135,7 +143,7 @@ function CaminoServir() {
         <span className="font-bold text-esmeralda">Ver</span>
       </Link>
 
-      <TuCompania />
+      <AccesoCamino />
 
       {reconocimientos.length > 0 && (
         <Seccion titulo="Lo que dice tu mentor">
@@ -151,4 +159,11 @@ function CaminoServir() {
       )}
     </Shell>
   );
+}
+
+function AccesoCamino() {
+  const { uid } = useAcceso();
+  const e = useGemas();
+  if (uid) return <TuCompania />;
+  return <><p className="mt-5 text-sm text-muted-foreground">Estás empezando sin cuenta. Tu avance es temporal y no se guarda al recargar.</p>{necesitaCuentaParaPaso(e.pasos, false) && <PedirCuenta motivo="Solo te quedan dos pasos. Entra para completarlos y conservar tu avance." />}<Link to="/empezar" className="mt-3 inline-block text-sm font-bold underline">Cambiar de camino</Link></>;
 }

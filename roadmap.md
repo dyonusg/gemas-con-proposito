@@ -1,18 +1,7 @@
-# Tasks
-- [x] Replace the pending contact-email markers with hola@gemasconproposito.com and keep it in one shared source.
-- [x] Unify the independent/horizontal editorial copy without design changes, audit remaining religious references and verify public pages and session-source links.
-- [ ] Enable the age-13 family email consent flow, signed acceptance, guardian email/date retention, resend and deletion after 15 days; waiting for the owner’s email sending domain.
-- [x] Update privacy with the minimum age, planned guardian email/date retention and withdrawal contact, explicitly marking email consent as not yet enabled.
-- [x] Add under-13 pre-sign-in protection and the one-time family-permission notice; verify the preparatory age-13 block.
-- [ ] Complete post-sign-in cleanup of under-13 provisional identities and enforce pending-consent access in data permissions as part of the family-consent flow.
-- [x] Apply the requested copy consistency changes and verify FAQ, quiz, legal pages and home metadata.
-- [x] Allow account access from age 13, retain family consent for minors and check profile gating and privacy copy.
-- [x] Refresh «Quiénes somos» and verify collaboration links and the /donar redirect.
-- [x] Give personal and child-observation reflections virtue links, saved dates and full CRUD; verify saved changes.
-- [x] Create a welcoming public home explaining Gemas' purpose with clear access and donation links.
-- [x] Replace password access with email OTP while retaining Google and existing profiles.
-- [x] Enforce unique aliases and signed-in owner privacy.
-- [x] Isolate stored information between accounts and clear sessions safely.
-- [x] Verify signed-out access, alias collisions, recovery-link gating and account isolation.
-- [ ] Verify a real Google sign-in and receipt/use of an OTP email; requires the user's Google account and mailbox.
-- [x] Rename the children's session 'círculo' everywhere (home, path, cards, mentor, donations, lesson text).
+# Tareas actuales
+- [x] Quitar Google y permitir empezar sin cuenta en ambos caminos.
+- [x] Exigir cuenta para los últimos dos pasos y para guardar o compartir contenido privado.
+- [x] Comprobar móvil, escritorio y pruebas de acceso.
+- [ ] Consentimiento familiar por correo a los 13 años, espera, reenvío y borrado a los 15 días; pendiente del dominio de envío de la propietaria.
+- [ ] Limpieza de cuentas provisionales de menores de 13 y permisos de datos para consentimiento pendiente; depende del flujo de consentimiento familiar.
+- [ ] Verificar recepción y uso de un código por correo; requiere acceso al correo de la propietaria. La sesión verificada y las pantallas privadas sí se comprobaron.

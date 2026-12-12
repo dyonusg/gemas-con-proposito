@@ -19,7 +19,7 @@ export function Hero({ destino }: { destino: string }) {
           <p className="mt-4 font-display text-lg italic text-amatista">Lo mejor de ti puede hacer brillar lo mejor de otros.</p>
           <div className="mt-7 flex flex-col gap-3">
             <Button asChild size="lg" className="h-14 w-full justify-center px-6 shadow-soft"><Link to={destino}><Compass />Empieza tu camino</Link></Button>
-            <Button asChild size="lg" variant="rubi" className="h-14 w-full justify-center px-6 shadow-soft"><Link to="/auth" onClick={() => guardarIntencion("familia")}><Home />Hazlo en casa con tus peques</Link></Button>
+            <Button asChild size="lg" variant="rubi" className="h-14 w-full justify-center px-6 shadow-soft"><Link to="/grupo-casa" onClick={() => guardarIntencion("familia")}><Home />Hazlo en casa con tus peques</Link></Button>
             <Button asChild size="lg" variant="outline" className="h-14 w-full justify-center px-6 shadow-soft"><a href="#sesion"><Sparkles />¿Cómo es una sesión?</a></Button>
           </div>
           <Link to="/familias" className="mt-4 inline-block text-sm font-semibold text-esmeralda underline-offset-4 hover:underline">¿Eres familia? Mira la gema de esta semana →</Link>
@@ -92,7 +92,7 @@ export function Rutas({ destino }: { destino: string }) {
             <Button asChild variant="esmeralda" className="mt-5 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight">
               {r.familias ? <Link to="/familias">{r.boton}<ArrowRight /></Link> : <Link to={destino}>{r.boton}<ArrowRight /></Link>}
             </Button>
-            {r.familias && <Button asChild variant="outline" className="mt-2 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight"><Link to="/auth" onClick={() => guardarIntencion("familia")}>Empezar en casa<ArrowRight /></Link></Button>}
+            {r.familias && <Button asChild variant="outline" className="mt-2 h-14 w-full justify-center whitespace-normal px-3 text-center text-sm leading-tight"><Link to="/grupo-casa" onClick={() => guardarIntencion("familia")}>Empezar en casa<ArrowRight /></Link></Button>}
           </li>
           );
         })}

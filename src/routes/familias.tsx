@@ -84,13 +84,13 @@ function Familias() {
         <p className="mt-3">Si te ha llegado una tarjeta de Gemas, pregunta a quien acompaña el grupo de tu peque. Si quieres que haya un grupo en tu barrio, escríbenos y te ayudamos a encontrar a alguien, o a dar tú el primer paso.</p>
         <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <Button asChild variant="rubi" size="lg" className="h-12 px-6"><a href="mailto:hola@gemasconproposito.com"><Mail />Escríbenos</a></Button>
-          <Link to="/auth" className="text-sm font-semibold text-rubi underline-offset-4 hover:underline">Quiero empezar un grupo</Link>
+          <Link to="/grupo-casa" className="text-sm font-semibold text-rubi underline-offset-4 hover:underline">Quiero empezar un grupo</Link>
         </div>
       </section>
       <section className="mt-10 rounded-lg bg-rubi-suave p-6">
         <h2>¿Y si lo hacéis en casa?</h2>
         <p className="mt-3">Con Gemas puedes vivir cada semana una cualidad con tus hijos y sus amigos: una cita, una canción, una historia, un juego y una manualidad, todo preparado. No necesitas experiencia ni un grupo cerca.</p>
-        <Button asChild variant="rubi" size="lg" className="mt-5 h-12 px-6"><Link to="/auth" onClick={() => guardarIntencion("familia")}>Empezar en casa</Link></Button>
+        <Button asChild variant="rubi" size="lg" className="mt-5 h-12 px-6"><Link to="/grupo-casa" onClick={() => guardarIntencion("familia")}>Empezar en casa</Link></Button>
       </section>
       <p className="text-nota mt-6 text-pizarra">Gemas es gratuita y no pide datos a las familias.</p>
     </div>

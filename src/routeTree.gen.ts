@@ -13,21 +13,22 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
+import { Route as CaminoRouteImport } from './routes/camino'
 import { Route as CentrosRouteImport } from './routes/centros'
 import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as EmpezarRouteImport } from './routes/empezar'
 import { Route as FamiliasRouteImport } from './routes/familias'
 import { Route as FuentesRouteImport } from './routes/fuentes'
+import { Route as GrupoCasaRouteImport } from './routes/grupo-casa'
 import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
-import { Route as AuthenticatedCaminoRouteImport } from './routes/_authenticated/camino'
 import { Route as AuthenticatedCierreRouteImport } from './routes/_authenticated/cierre'
 import { Route as AuthenticatedElegirCaminoRouteImport } from './routes/_authenticated/elegir-camino'
 import { Route as AuthenticatedEquipoRouteImport } from './routes/_authenticated/equipo'
 import { Route as AuthenticatedGemasRouteImport } from './routes/_authenticated/gemas'
-import { Route as AuthenticatedGrupoCasaRouteImport } from './routes/_authenticated/grupo-casa'
 import { Route as AuthenticatedGuardarRouteImport } from './routes/_authenticated/guardar'
 import { Route as AuthenticatedLeccionesRouteImport } from './routes/_authenticated/lecciones'
 import { Route as AuthenticatedMentorRouteImport } from './routes/_authenticated/mentor'
@@ -36,7 +37,7 @@ import { Route as AuthenticatedReflexionesRouteImport } from './routes/_authenti
 import { Route as AuthenticatedTarjetaRouteImport } from './routes/_authenticated/tarjeta'
 import { Route as DonarIndexRouteImport } from './routes/donar/index'
 import { Route as DonarGraciasRouteImport } from './routes/donar/gracias'
-import { Route as AuthenticatedPrepararPasoRouteImport } from './routes/_authenticated/preparar.$paso'
+import { Route as PrepararPasoRouteImport } from './routes/preparar.$paso'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -58,6 +59,11 @@ const AvisoLegalRoute = AvisoLegalRouteImport.update({
   path: '/aviso-legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaminoRoute = CaminoRouteImport.update({
+  id: '/camino',
+  path: '/camino',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CentrosRoute = CentrosRouteImport.update({
   id: '/centros',
   path: '/centros',
@@ -68,6 +74,11 @@ const CookiesRoute = CookiesRouteImport.update({
   path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmpezarRoute = EmpezarRouteImport.update({
+  id: '/empezar',
+  path: '/empezar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FamiliasRoute = FamiliasRouteImport.update({
   id: '/familias',
   path: '/familias',
@@ -76,6 +87,11 @@ const FamiliasRoute = FamiliasRouteImport.update({
 const FuentesRoute = FuentesRouteImport.update({
   id: '/fuentes',
   path: '/fuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrupoCasaRoute = GrupoCasaRouteImport.update({
+  id: '/grupo-casa',
+  path: '/grupo-casa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
@@ -103,11 +119,6 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedCaminoRoute = AuthenticatedCaminoRouteImport.update({
-  id: '/camino',
-  path: '/camino',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedCierreRoute = AuthenticatedCierreRouteImport.update({
   id: '/cierre',
   path: '/cierre',
@@ -127,11 +138,6 @@ const AuthenticatedEquipoRoute = AuthenticatedEquipoRouteImport.update({
 const AuthenticatedGemasRoute = AuthenticatedGemasRouteImport.update({
   id: '/gemas',
   path: '/gemas',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedGrupoCasaRoute = AuthenticatedGrupoCasaRouteImport.update({
-  id: '/grupo-casa',
-  path: '/grupo-casa',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedGuardarRoute = AuthenticatedGuardarRouteImport.update({
@@ -175,12 +181,11 @@ const DonarGraciasRoute = DonarGraciasRouteImport.update({
   path: '/donar/gracias',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedPrepararPasoRoute =
-  AuthenticatedPrepararPasoRouteImport.update({
-    id: '/preparar/$paso',
-    path: '/preparar/$paso',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
+const PrepararPasoRoute = PrepararPasoRouteImport.update({
+  id: '/preparar/$paso',
+  path: '/preparar/$paso',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -192,21 +197,22 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/camino': typeof CaminoRoute
   '/centros': typeof CentrosRoute
   '/cookies': typeof CookiesRoute
+  '/empezar': typeof EmpezarRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
+  '/grupo-casa': typeof GrupoCasaRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
   '/privacidad': typeof PrivacidadRoute
   '/quienes-somos': typeof QuienesSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/camino': typeof AuthenticatedCaminoRoute
   '/cierre': typeof AuthenticatedCierreRoute
   '/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/equipo': typeof AuthenticatedEquipoRoute
   '/gemas': typeof AuthenticatedGemasRoute
-  '/grupo-casa': typeof AuthenticatedGrupoCasaRoute
   '/guardar': typeof AuthenticatedGuardarRoute
   '/lecciones': typeof AuthenticatedLeccionesRoute
   '/mentor': typeof AuthenticatedMentorRoute
@@ -214,29 +220,30 @@ export interface FileRoutesByFullPath {
   '/reflexiones': typeof AuthenticatedReflexionesRoute
   '/tarjeta': typeof AuthenticatedTarjetaRoute
   '/donar/gracias': typeof DonarGraciasRoute
+  '/preparar/$paso': typeof PrepararPasoRoute
   '/donar/': typeof DonarIndexRoute
-  '/preparar/$paso': typeof AuthenticatedPrepararPasoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/camino': typeof CaminoRoute
   '/centros': typeof CentrosRoute
   '/cookies': typeof CookiesRoute
+  '/empezar': typeof EmpezarRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
+  '/grupo-casa': typeof GrupoCasaRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
   '/privacidad': typeof PrivacidadRoute
   '/quienes-somos': typeof QuienesSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/camino': typeof AuthenticatedCaminoRoute
   '/cierre': typeof AuthenticatedCierreRoute
   '/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/equipo': typeof AuthenticatedEquipoRoute
   '/gemas': typeof AuthenticatedGemasRoute
-  '/grupo-casa': typeof AuthenticatedGrupoCasaRoute
   '/guardar': typeof AuthenticatedGuardarRoute
   '/lecciones': typeof AuthenticatedLeccionesRoute
   '/mentor': typeof AuthenticatedMentorRoute
@@ -244,8 +251,8 @@ export interface FileRoutesByTo {
   '/reflexiones': typeof AuthenticatedReflexionesRoute
   '/tarjeta': typeof AuthenticatedTarjetaRoute
   '/donar/gracias': typeof DonarGraciasRoute
+  '/preparar/$paso': typeof PrepararPasoRoute
   '/donar': typeof DonarIndexRoute
-  '/preparar/$paso': typeof AuthenticatedPrepararPasoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -254,21 +261,22 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/aviso-legal': typeof AvisoLegalRoute
+  '/camino': typeof CaminoRoute
   '/centros': typeof CentrosRoute
   '/cookies': typeof CookiesRoute
+  '/empezar': typeof EmpezarRoute
   '/familias': typeof FamiliasRoute
   '/fuentes': typeof FuentesRoute
+  '/grupo-casa': typeof GrupoCasaRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
   '/privacidad': typeof PrivacidadRoute
   '/quienes-somos': typeof QuienesSomosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
-  '/_authenticated/camino': typeof AuthenticatedCaminoRoute
   '/_authenticated/cierre': typeof AuthenticatedCierreRoute
   '/_authenticated/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/_authenticated/equipo': typeof AuthenticatedEquipoRoute
   '/_authenticated/gemas': typeof AuthenticatedGemasRoute
-  '/_authenticated/grupo-casa': typeof AuthenticatedGrupoCasaRoute
   '/_authenticated/guardar': typeof AuthenticatedGuardarRoute
   '/_authenticated/lecciones': typeof AuthenticatedLeccionesRoute
   '/_authenticated/mentor': typeof AuthenticatedMentorRoute
@@ -276,8 +284,8 @@ export interface FileRoutesById {
   '/_authenticated/reflexiones': typeof AuthenticatedReflexionesRoute
   '/_authenticated/tarjeta': typeof AuthenticatedTarjetaRoute
   '/donar/gracias': typeof DonarGraciasRoute
+  '/preparar/$paso': typeof PrepararPasoRoute
   '/donar/': typeof DonarIndexRoute
-  '/_authenticated/preparar/$paso': typeof AuthenticatedPrepararPasoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -286,21 +294,22 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/aviso-legal'
+    | '/camino'
     | '/centros'
     | '/cookies'
+    | '/empezar'
     | '/familias'
     | '/fuentes'
+    | '/grupo-casa'
     | '/preguntas-frecuentes'
     | '/privacidad'
     | '/quienes-somos'
     | '/reset-password'
     | '/admin'
-    | '/camino'
     | '/cierre'
     | '/elegir-camino'
     | '/equipo'
     | '/gemas'
-    | '/grupo-casa'
     | '/guardar'
     | '/lecciones'
     | '/mentor'
@@ -308,29 +317,30 @@ export interface FileRouteTypes {
     | '/reflexiones'
     | '/tarjeta'
     | '/donar/gracias'
-    | '/donar/'
     | '/preparar/$paso'
+    | '/donar/'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/aviso-legal'
+    | '/camino'
     | '/centros'
     | '/cookies'
+    | '/empezar'
     | '/familias'
     | '/fuentes'
+    | '/grupo-casa'
     | '/preguntas-frecuentes'
     | '/privacidad'
     | '/quienes-somos'
     | '/reset-password'
     | '/admin'
-    | '/camino'
     | '/cierre'
     | '/elegir-camino'
     | '/equipo'
     | '/gemas'
-    | '/grupo-casa'
     | '/guardar'
     | '/lecciones'
     | '/mentor'
@@ -338,8 +348,8 @@ export interface FileRouteTypes {
     | '/reflexiones'
     | '/tarjeta'
     | '/donar/gracias'
-    | '/donar'
     | '/preparar/$paso'
+    | '/donar'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -347,21 +357,22 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/aviso-legal'
+    | '/camino'
     | '/centros'
     | '/cookies'
+    | '/empezar'
     | '/familias'
     | '/fuentes'
+    | '/grupo-casa'
     | '/preguntas-frecuentes'
     | '/privacidad'
     | '/quienes-somos'
     | '/reset-password'
     | '/_authenticated/admin'
-    | '/_authenticated/camino'
     | '/_authenticated/cierre'
     | '/_authenticated/elegir-camino'
     | '/_authenticated/equipo'
     | '/_authenticated/gemas'
-    | '/_authenticated/grupo-casa'
     | '/_authenticated/guardar'
     | '/_authenticated/lecciones'
     | '/_authenticated/mentor'
@@ -369,8 +380,8 @@ export interface FileRouteTypes {
     | '/_authenticated/reflexiones'
     | '/_authenticated/tarjeta'
     | '/donar/gracias'
+    | '/preparar/$paso'
     | '/donar/'
-    | '/_authenticated/preparar/$paso'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -379,15 +390,19 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
+  CaminoRoute: typeof CaminoRoute
   CentrosRoute: typeof CentrosRoute
   CookiesRoute: typeof CookiesRoute
+  EmpezarRoute: typeof EmpezarRoute
   FamiliasRoute: typeof FamiliasRoute
   FuentesRoute: typeof FuentesRoute
+  GrupoCasaRoute: typeof GrupoCasaRoute
   PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
   PrivacidadRoute: typeof PrivacidadRoute
   QuienesSomosRoute: typeof QuienesSomosRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   DonarGraciasRoute: typeof DonarGraciasRoute
+  PrepararPasoRoute: typeof PrepararPasoRoute
   DonarIndexRoute: typeof DonarIndexRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
@@ -422,6 +437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AvisoLegalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/camino': {
+      id: '/camino'
+      path: '/camino'
+      fullPath: '/camino'
+      preLoaderRoute: typeof CaminoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/centros': {
       id: '/centros'
       path: '/centros'
@@ -436,6 +458,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/empezar': {
+      id: '/empezar'
+      path: '/empezar'
+      fullPath: '/empezar'
+      preLoaderRoute: typeof EmpezarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/familias': {
       id: '/familias'
       path: '/familias'
@@ -448,6 +477,13 @@ declare module '@tanstack/react-router' {
       path: '/fuentes'
       fullPath: '/fuentes'
       preLoaderRoute: typeof FuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grupo-casa': {
+      id: '/grupo-casa'
+      path: '/grupo-casa'
+      fullPath: '/grupo-casa'
+      preLoaderRoute: typeof GrupoCasaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/preguntas-frecuentes': {
@@ -485,13 +521,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/camino': {
-      id: '/_authenticated/camino'
-      path: '/camino'
-      fullPath: '/camino'
-      preLoaderRoute: typeof AuthenticatedCaminoRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/cierre': {
       id: '/_authenticated/cierre'
       path: '/cierre'
@@ -518,13 +547,6 @@ declare module '@tanstack/react-router' {
       path: '/gemas'
       fullPath: '/gemas'
       preLoaderRoute: typeof AuthenticatedGemasRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/grupo-casa': {
-      id: '/_authenticated/grupo-casa'
-      path: '/grupo-casa'
-      fullPath: '/grupo-casa'
-      preLoaderRoute: typeof AuthenticatedGrupoCasaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/guardar': {
@@ -583,12 +605,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DonarGraciasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/preparar/$paso': {
-      id: '/_authenticated/preparar/$paso'
+    '/preparar/$paso': {
+      id: '/preparar/$paso'
       path: '/preparar/$paso'
       fullPath: '/preparar/$paso'
-      preLoaderRoute: typeof AuthenticatedPrepararPasoRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof PrepararPasoRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
@@ -602,36 +624,30 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
-  AuthenticatedCaminoRoute: typeof AuthenticatedCaminoRoute
   AuthenticatedCierreRoute: typeof AuthenticatedCierreRoute
   AuthenticatedElegirCaminoRoute: typeof AuthenticatedElegirCaminoRoute
   AuthenticatedEquipoRoute: typeof AuthenticatedEquipoRoute
   AuthenticatedGemasRoute: typeof AuthenticatedGemasRoute
-  AuthenticatedGrupoCasaRoute: typeof AuthenticatedGrupoCasaRoute
   AuthenticatedGuardarRoute: typeof AuthenticatedGuardarRoute
   AuthenticatedLeccionesRoute: typeof AuthenticatedLeccionesRoute
   AuthenticatedMentorRoute: typeof AuthenticatedMentorRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
   AuthenticatedReflexionesRoute: typeof AuthenticatedReflexionesRoute
   AuthenticatedTarjetaRoute: typeof AuthenticatedTarjetaRoute
-  AuthenticatedPrepararPasoRoute: typeof AuthenticatedPrepararPasoRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
-  AuthenticatedCaminoRoute: AuthenticatedCaminoRoute,
   AuthenticatedCierreRoute: AuthenticatedCierreRoute,
   AuthenticatedElegirCaminoRoute: AuthenticatedElegirCaminoRoute,
   AuthenticatedEquipoRoute: AuthenticatedEquipoRoute,
   AuthenticatedGemasRoute: AuthenticatedGemasRoute,
-  AuthenticatedGrupoCasaRoute: AuthenticatedGrupoCasaRoute,
   AuthenticatedGuardarRoute: AuthenticatedGuardarRoute,
   AuthenticatedLeccionesRoute: AuthenticatedLeccionesRoute,
   AuthenticatedMentorRoute: AuthenticatedMentorRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
   AuthenticatedReflexionesRoute: AuthenticatedReflexionesRoute,
   AuthenticatedTarjetaRoute: AuthenticatedTarjetaRoute,
-  AuthenticatedPrepararPasoRoute: AuthenticatedPrepararPasoRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -642,15 +658,19 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   AvisoLegalRoute: AvisoLegalRoute,
+  CaminoRoute: CaminoRoute,
   CentrosRoute: CentrosRoute,
   CookiesRoute: CookiesRoute,
+  EmpezarRoute: EmpezarRoute,
   FamiliasRoute: FamiliasRoute,
   FuentesRoute: FuentesRoute,
+  GrupoCasaRoute: GrupoCasaRoute,
   PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
   PrivacidadRoute: PrivacidadRoute,
   QuienesSomosRoute: QuienesSomosRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   DonarGraciasRoute: DonarGraciasRoute,
+  PrepararPasoRoute: PrepararPasoRoute,
   DonarIndexRoute: DonarIndexRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
