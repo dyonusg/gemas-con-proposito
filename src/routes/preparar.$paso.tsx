@@ -7,6 +7,7 @@ import { useAcceso } from "@/components/gemas/Acceso";
 import { PedirCuenta } from "@/components/gemas/PedirCuenta";
 import { necesitaCuentaParaPaso } from "@/lib/camino";
 import { ManualidadIA } from "@/components/gemas/ManualidadIA";
+import { EdadesEnCasa } from "@/components/gemas/EdadesEnCasa";
 import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Shell";
 import { PASOS, RUHI, PREGUNTAS_REFLEXION, type PasoId } from "@/lib/contenido";
 import { useLeccion, type Leccion } from "@/lib/leccion";
@@ -83,7 +84,8 @@ function Preparar() {
       <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">{paso.titulo}</h1>
       <p className="text-sm text-muted-foreground">{paso.descripcion}</p>
       <SelectorLeccion etiqueta="Cualidad de esta sesión" />
-      {familia && adaptacion.length > 0 && (
+      {familia && (paso.id === "historia" || paso.id === "manualidad") && <EdadesEnCasa />}
+      {familia && (paso.id === "historia" || paso.id === "manualidad") && adaptacion.length > 0 && (
         <section className="mt-5 rounded-lg border-2 border-rubi bg-rubi-suave p-4" aria-label="Adaptación para tus peques">
           <p className="text-xs font-bold uppercase tracking-wider text-rubi">Adaptación para tus peques</p>
           <ul className="mt-2 space-y-1 text-sm">{adaptacion.map((a) => <li key={a.franja}><strong>{a.franja}:</strong> {a.texto}</li>)}</ul>

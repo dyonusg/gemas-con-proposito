@@ -1,4 +1,4 @@
-import { createFileRoute, Navigate, Outlet, redirect, useLocation } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { sincronizar } from "@/lib/nube";
 import { puedeAccederPorEdad, necesitaAvisoPermiso, AVISO_PERMISO_FAMILIAR, AVISO_CAMINO_NUEVO } from "@/lib/camino";
@@ -26,7 +26,6 @@ function PantallasPrivadas() {
   const { perfilCompleto } = Route.useRouteContext();
   const e = useGemas();
   const [ocupado, setOcupado] = useState(false);
-  const pathname = useLocation({ select: (l) => l.pathname });
   if (perfilCompleto && necesitaAvisoPermiso(e.fechaNacimiento ?? "", e.avisoPermisoVisto)) return <main className="mx-auto min-h-screen max-w-md px-6 py-12">
     <h1 className="text-2xl font-semibold">Antes de acompañar a un grupo</h1>
     <p className="mt-4">{AVISO_PERMISO_FAMILIAR}</p>
@@ -37,7 +36,6 @@ function PantallasPrivadas() {
       setOcupado(false);
     }}>Entendido</Button>
   </main>;
-  if (perfilCompleto && e.camino === "familia" && !e.grupoCasaVisto && pathname !== "/grupo-casa" && pathname !== "/perfil") return <Navigate to="/grupo-casa" replace />;
   if (perfilCompleto && e.camino && !e.avisoCaminoVisto) return <main className="mx-auto min-h-screen max-w-md px-6 py-12">
     <h1 className="text-2xl font-semibold">Novedad en Gemas</h1>
     <p className="mt-4">{AVISO_CAMINO_NUEVO}</p>

@@ -35,7 +35,10 @@ describe("empezar sin cuenta", () => {
   });
   it("solo incorpora el avance temporal tras verificar una cuenta y no importa sus pensamientos", async () => {
     const { result } = renderHook(() => useGemas());
+    sessionStorage.setItem("gemas_intencion_camino", "familia");
     await act(async () => { await prepararCaminoPublico(); });
+    expect(result.current.camino).toBe("familia");
+    sessionStorage.removeItem("gemas_intencion_camino");
     act(() => actualizar((s) => ({ ...s, leccionActual: 5, pasos: cuatro, reflexiones: [{ id: "borrador", texto: "No importar", fecha: "2026-12-12" }] })));
     auth.uid = "cuenta-verificada";
     auth.sincronizar.mockImplementation(async () => cargarEstado({ ...ESTADO_INICIAL, alias: "Rayo", camino: "servir", tipo: "formacion", mentorCodigo: "mentor-vinculado", reflexiones: [] }));

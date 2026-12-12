@@ -18,7 +18,7 @@ function Empezar() {
     <p className="mt-3 text-sm">Puedes empezar sin cuenta. Te pediremos entrar cuando queden dos pasos, para compartir con las familias o para guardar pensamientos y manualidades.</p>
     <div className="mt-5 space-y-4">
       <section className="rounded-lg bg-card p-5 shadow-card"><h2 className="text-xl">Quiero servir con niños</h2><p className="mt-2 text-sm">En un campus, en tu barrio o en un grupo que ya existe. Sin experiencia previa.</p><Button asChild className="mt-4 w-full"><Link to="/camino" onClick={() => { guardarIntencion("servir"); actualizar((s) => ({ ...s, camino: "servir" })); }}>Empezar a servir</Link></Button></section>
-      <section className="rounded-lg bg-rubi-suave p-5 shadow-card"><h2 className="text-xl">Soy madre o padre y quiero hacerlo en casa</h2><p className="mt-2 text-sm">Con tus hijos y, si quieres, con sus amigos. A tu ritmo.</p><Button asChild variant="rubi" className="mt-4 w-full"><Link to="/grupo-casa" onClick={() => { guardarIntencion("familia"); actualizar((s) => ({ ...s, camino: "familia" })); }}>Empezar en casa</Link></Button></section>
+      <section className="rounded-lg bg-rubi-suave p-5 shadow-card"><h2 className="text-xl">Soy madre o padre y quiero hacerlo en casa</h2><p className="mt-2 text-sm">Con tus hijos y, si quieres, con sus amigos. A tu ritmo.</p><Button asChild variant="rubi" className="mt-4 w-full"><Link to="/camino" onClick={() => { guardarIntencion("familia"); actualizar((s) => ({ ...s, camino: "familia" })); }}>Empezar en casa</Link></Button></section>
     </div>
     <p className="mt-5 text-xs text-muted-foreground">Sin cuenta, el avance solo dura mientras mantengas esta página abierta; no se guarda al recargar.</p>
   </Shell>;

@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { actualizar, alGuardar, cargarEstado, ESTADO_INICIAL, type Estado } from "./store";
 import { sincronizar } from "./nube";
 import { puedeAccederPorEdad, registrarPasoHecho } from "./camino";
+import { leerIntencion } from "./intencion";
 
 // Exclusivamente memoria del navegador: nunca datos de otro dispositivo o cuenta.
 let activo = false;
@@ -19,7 +20,7 @@ export async function prepararCaminoPublico() {
   if (!data.user) {
     if (!activo) {
       activo = true;
-      cargarEstado(avance ?? { ...ESTADO_INICIAL, tipo: "formacion", avisoCaminoVisto: true, avisoPermisoVisto: true });
+      cargarEstado(avance ?? { ...ESTADO_INICIAL, camino: leerIntencion(), tipo: "formacion", avisoCaminoVisto: true, avisoPermisoVisto: true });
       alGuardar((s) => { avance = s; cualidades.set(s.leccionActual, s.pasos); });
     }
     return;

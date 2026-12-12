@@ -29,13 +29,13 @@ function Privacidad() {
         <p><Pendiente>nombre o entidad, NIF y dirección</Pendiente> Email de contacto: <a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a></p>
       </Apartado>
       <Apartado titulo="Qué datos tratamos, para qué y con qué base legal">
-        <p>Puedes empezar el camino sin cuenta. En ese caso, los pasos y los ajustes del grupo en casa se mantienen solo en la memoria de la página y se pierden al recargar. Para completar los últimos dos pasos, compartir con las familias o guardar pensamientos y manualidades necesitas una cuenta. Al entrar y completar tu perfil, el avance de la cualidad que estás recorriendo en esta misma página se incorpora a tu cuenta.</p>
+        <p>Puedes empezar el camino sin cuenta. En ese caso, los pasos y las franjas de edad elegidas se mantienen solo en la memoria de la página y se pierden al recargar. Para completar los últimos dos pasos, compartir con las familias o guardar pensamientos y manualidades necesitas una cuenta. Al entrar y completar tu perfil, el avance de la cualidad que estás recorriendo en esta misma página se incorpora a tu cuenta.</p>
         <ul className="space-y-3">
           {DATOS.map(([d, f, b]) => <li key={d} className="rounded-lg border border-border bg-card p-4"><p className="font-semibold">{d}</p><p className="mt-1">{f}</p><p className="mt-1 text-sm text-pizarra">Base legal: {b}</p></li>)}
         </ul>
       </Apartado>
       <Apartado titulo="Qué no tratamos">
-        <p>Gemas no recoge nombres, fotos ni datos de niñas y niños. Las reflexiones piden expresamente no escribir nombres. Las tarjetas para familias se envían desde el móvil de quien las comparte: Gemas no ve esos contactos. Los datos de tu grupo en casa son solo un nombre, un número aproximado de peques y sus edades por tramos; nunca nombres ni fotos.</p>
+        <p>Gemas no recoge nombres, fotos ni datos que identifiquen a niñas y niños. Las reflexiones piden expresamente no escribir nombres. Las tarjetas para familias se envían desde el móvil de quien las comparte: Gemas no ve esos contactos. En casa solo preguntamos franjas de edad para adaptar la historia y la manualidad; no pedimos nombre de grupo, número de peques ni día habitual.</p>
       </Apartado>
       <Apartado titulo="Plazos de conservación">
         <p><Pendiente>plazos de conservación de cada dato</Pendiente></p>

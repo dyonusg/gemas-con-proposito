@@ -12,6 +12,7 @@ import { necesitaCuentaParaPaso } from "@/lib/camino";
 import { TuCompania } from "@/components/gemas/TuCompania";
 import { useLeccion } from "@/lib/leccion";
 import { NIVELES_FAMILIA } from "@/lib/familia";
+import { EdadesEnCasa } from "@/components/gemas/EdadesEnCasa";
 
 export const Route = createFileRoute("/camino")({
   ssr: false,
@@ -46,8 +47,9 @@ function InicioFamilia() {
   return (
     <Shell>
       <p className="mt-2 text-sm font-bold text-muted-foreground">¡Hola, {e.alias ?? "familia"}!</p>
-      <h1 className="text-[32px] font-semibold leading-[38px]">{e.grupoCasa?.nombre || "Tu grupo en casa"}</h1>
+      <h1 className="text-[32px] font-semibold leading-[38px]">Tus cualidades en casa</h1>
       <SelectorLeccion />
+      <EdadesEnCasa />
       <section className="mt-5 overflow-hidden rounded-lg bg-rubi-suave shadow-card" aria-labelledby="gema-semana">
         <div className="h-2 bg-rubi" />
         <div className="p-5">
@@ -70,9 +72,6 @@ function InicioFamilia() {
           ))}
         </ol>
       </Seccion>
-      <Link to="/grupo-casa" className="mt-5 flex items-center justify-between rounded-lg border-2 border-dashed border-border bg-card p-4 text-sm">
-        <span><strong>Tu grupo en casa</strong> · Edades y día habitual.</span><span className="font-bold text-rubi">Editar</span>
-      </Link>
     </Shell>
   );
 }

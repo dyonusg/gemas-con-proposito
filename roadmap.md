@@ -1,4 +1,6 @@
 # Tareas actuales
+- [x] Acceso directo a cualidades en casa, sin datos de grupo; solo franjas para historia y manualidad.
+- [x] Comprobar móvil, escritorio y adaptaciones por edad.
 - [x] Quitar Google y permitir empezar sin cuenta en ambos caminos.
 - [x] Exigir cuenta para los últimos dos pasos y para guardar o compartir contenido privado.
 - [x] Comprobar móvil, escritorio y pruebas de acceso.

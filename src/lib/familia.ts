@@ -8,6 +8,11 @@ export const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sáb
 export const AVISO_DATOS_PEQUES = "No te pedimos nombres ni fotos de los peques.";
 export const AVISO_CONTACTOS = "Gemas no ve ni guarda esos contactos.";
 
+/** Compatible con estados antiguos; la experiencia actual solo solicita edades. */
+export function soloEdadesEnCasa(edades: FranjaEdad[]): GrupoCasa {
+  return { nombre: "", peques: null, dia: "", edades: FRANJAS.map((f) => f.id).filter((id) => edades.includes(id)) };
+}
+
 /** Normaliza lo que escribe la familia: todo opcional, peques de 1 a 12. */
 export function limpiarGrupo(g: Partial<GrupoCasa>): GrupoCasa {
   const n = typeof g.peques === "number" && Number.isFinite(g.peques) ? Math.round(g.peques) : null;
