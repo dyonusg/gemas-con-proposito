@@ -17,10 +17,10 @@ export function Hero({ destino }: { destino: string }) {
           <h1 className="text-display mt-5">Ayuda a los peques a descubrir lo mejor que llevan dentro.</h1>
           <p className="text-entradilla mt-5 max-w-lg">Gemas te acompaña a crear y sostener espacios donde niñas y niños de 5 a 11 años cultivan cualidades como la bondad, la paciencia o la generosidad. Paso a paso, a tu ritmo, por tu cuenta o acompañado.</p>
           <p className="mt-4 font-display text-lg italic text-amatista">Lo mejor de ti puede hacer brillar lo mejor de otros.</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg" className="h-14 px-7 shadow-soft"><Link to={destino}>Empieza tu camino<ArrowRight /></Link></Button>
-            <Button asChild size="lg" variant="rubi" className="h-14 px-6"><Link to="/auth" onClick={() => guardarIntencion("familia")}><Home />Hazlo en casa con tus peques</Link></Button>
-            <Button asChild size="lg" variant="outline" className="h-14 px-6"><a href="#sesion">¿Cómo es una sesión?</a></Button>
+          <div className="mt-7 flex flex-col gap-3">
+            <Button asChild size="lg" className="h-14 w-full justify-center px-6 shadow-soft"><Link to={destino}>Empieza tu camino<ArrowRight /></Link></Button>
+            <Button asChild size="lg" variant="rubi" className="h-14 w-full justify-center px-6 shadow-soft"><Link to="/auth" onClick={() => guardarIntencion("familia")}><Home />Hazlo en casa con tus peques</Link></Button>
+            <Button asChild size="lg" variant="outline" className="h-14 w-full justify-center px-6 shadow-soft"><a href="#sesion">¿Cómo es una sesión?</a></Button>
           </div>
           <Link to="/familias" className="mt-4 inline-block text-sm font-semibold text-esmeralda underline-offset-4 hover:underline">¿Eres familia? Mira la gema de esta semana →</Link>
         </div>
@@ -194,9 +194,9 @@ export function GemQuiz({ destino }: { destino: string }) {
             <p className="mt-4 text-sm font-bold text-muted-foreground">Tu gema es…</p>
             <h3 className="text-3xl font-semibold">{nombreGema(ganadora.nombre)}</h3>
             <p className="mx-auto mt-2 max-w-sm leading-relaxed">{ganadora.frase}</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Button asChild size="lg"><Link to={destino}>¡Empieza con tu gema!<ArrowRight /></Link></Button>
-              <Button variant="outline" size="lg" onClick={compartir}><Share2 />Compartir</Button>
+            <div className="mx-auto mt-6 grid max-w-sm gap-3">
+              <Button asChild size="lg" className="h-14 w-full justify-center px-6 shadow-soft"><Link to={destino}>¡Empieza con tu gema!<ArrowRight /></Link></Button>
+              <Button variant="outline" size="lg" onClick={compartir} className="h-14 w-full justify-center px-6 shadow-soft"><Share2 />Compartir</Button>
             </div>
             <button type="button" onClick={() => setRespuestas([])} className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-muted-foreground underline underline-offset-4"><RotateCcw className="size-3.5" />Jugar otra vez</button>
           </div>
@@ -265,9 +265,9 @@ export function Empezando({ destino }: { destino: string }) {
       <Reveal className="rounded-lg bg-esmeralda-suave p-8">
         <h2>Estamos empezando, y queremos hacerlo bien</h2>
         <p className="text-entradilla mx-auto mt-3 max-w-xl">Gemas vive su primer piloto en un campus de invierno, del 18 de diciembre de 2026 al 7 de enero de 2027. Medimos lo que de verdad importa: cuántas personas siguen acompañando a los peques tres meses después. Pronto compartiremos los resultados.</p>
-        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg" variant="esmeralda" className="h-12 px-6"><Link to={destino}>Empezar el nivel 1<ArrowRight /></Link></Button>
-          <Button asChild size="lg" variant="outline" className="h-12 px-6"><Link to="/centros">¿Eres un centro o una entidad?</Link></Button>
+        <div className="mx-auto mt-6 grid max-w-md gap-3">
+          <Button asChild size="lg" variant="esmeralda" className="h-14 w-full justify-center px-6 shadow-soft"><Link to={destino}>Empezar el nivel 1<ArrowRight /></Link></Button>
+          <Button asChild size="lg" variant="outline" className="h-14 w-full justify-center px-6 shadow-soft"><Link to="/centros">¿Eres un centro o una entidad?</Link></Button>
         </div>
       </Reveal>
     </section>
@@ -320,7 +320,7 @@ export function FinalCTA({ destino }: { destino: string }) {
       <div className="relative mx-auto max-w-xl">
         <h2 className="text-3xl font-semibold md:text-4xl">Tus ganas de aportar ya son un comienzo.</h2>
         <p className="mt-3 text-lg font-bold">No hace falta experiencia. Ven como eres.</p>
-        <Button asChild size="lg" variant="outline" className="mt-7 h-14 border-mina bg-mina px-8 text-base text-perla hover:bg-mina/90 hover:text-perla"><Link to={destino}>¡Empezar el nivel 1!<ArrowRight /></Link></Button>
+        <Button asChild size="lg" variant="outline" className="mx-auto mt-7 h-14 w-full max-w-md justify-center border-mina bg-mina px-6 text-base text-perla shadow-soft hover:bg-mina/90 hover:text-perla"><Link to={destino}>¡Empezar el nivel 1!<ArrowRight /></Link></Button>
       </div>
     </section>
   );
