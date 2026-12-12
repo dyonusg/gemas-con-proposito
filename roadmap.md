@@ -9,3 +9,5 @@
 - [ ] Consentimiento familiar por correo a los 13 años, espera, reenvío y borrado a los 15 días; pendiente del dominio de envío de la propietaria.
 - [ ] Limpieza de cuentas provisionales de menores de 13 y permisos de datos para consentimiento pendiente; depende del flujo de consentimiento familiar.
 - [ ] Verificar recepción y uso de un código por correo; requiere acceso al correo de la propietaria.
+
+- [x] Armonizar el texto del bloque que pregunta las edades de los peques.
