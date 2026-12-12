@@ -38,7 +38,7 @@ function QuienesSomos() {
         <ul className="list-disc space-y-2 pl-5">
           <li>Niñas y niños acompañados cada semana.</li>
           <li>Personas que siguen acompañando a los peques tres meses después.</li>
-          <li>Pasos que da quien empieza, confirmados por su mentor.</li>
+          <li>Pasos que da quien empieza, confirmados por su mentor o por la propia persona si camina por su cuenta.</li>
           <li>Familias que reciben la gema de la semana y la viven en casa.</li>
         </ul>
         <p className="text-pizarra">Publicaremos estas cifras cada año, siempre sin datos de niñas y niños.</p>
