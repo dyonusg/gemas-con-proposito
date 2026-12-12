@@ -7,7 +7,6 @@ type Rol = {
   titulo: string;
   para: string;
   hace: string;
-  veras: string;
   extra: string;
   icon: typeof Sprout;
 };
@@ -19,7 +18,6 @@ export const ROLES: Rol[] = [
     titulo: "Facilitador en formación",
     para: "Empiezas tú",
     hace: "Recorres el camino paso a paso: preparas y diriges las sesiones con los peques.",
-    veras: "Camino · Mis gemas · Tarjeta · Cierre",
     extra: "No necesitas ningún código.",
     icon: Sprout,
   },
@@ -28,7 +26,6 @@ export const ROLES: Rol[] = [
     titulo: "Facilitador mentor",
     para: "Ya tienes experiencia dirigiendo",
     hace: "Acompañas a quien se está formando: consultas sesiones, ves los avances que te compartan y guardas tus propias reflexiones.",
-    veras: "Acompañar · Sesiones · Reflexiones · Tarjeta",
     extra: "Necesitas un código que da la administración de Gemas.",
     icon: HeartHandshake,
   },
@@ -42,7 +39,7 @@ export function ElegirRol({ valor, onChange }: { valor: TipoUsuario; onChange: (
         Elige la que más se parezca a ti ahora. El camino va de colaborador a facilitador.
       </p>
       <div className="mt-3 grid gap-2" role="radiogroup" aria-label="Forma de participar en Gemas">
-        {ROLES.map(({ id, titulo, para, hace, veras, extra, icon: Icon }) => {
+        {ROLES.map(({ id, titulo, para, hace, extra, icon: Icon }) => {
           const activo = valor === id;
           return (
             <button
@@ -71,7 +68,6 @@ export function ElegirRol({ valor, onChange }: { valor: TipoUsuario; onChange: (
                 </span>
                 <span className="mt-0.5 block text-xs font-bold text-muted-foreground">{para}</span>
                 <span className="mt-1 block text-sm leading-snug">{hace}</span>
-                <span className="mt-1.5 block text-xs font-bold">Verás: {veras}</span>
                 <span className="mt-0.5 block text-xs text-muted-foreground">{extra}</span>
               </span>
             </button>
