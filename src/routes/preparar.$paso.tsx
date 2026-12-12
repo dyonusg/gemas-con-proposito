@@ -9,6 +9,7 @@ import { useAcceso } from "@/components/gemas/Acceso";
 import { PedirCuenta } from "@/components/gemas/PedirCuenta";
 import { necesitaCuentaParaPaso } from "@/lib/camino";
 import { ManualidadIA } from "@/components/gemas/ManualidadIA";
+import { ChecklistMateriales } from "@/components/gemas/ChecklistMateriales";
 import { EdadesEnCasa } from "@/components/gemas/EdadesEnCasa";
 import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Shell";
 import { PASOS, RUHI, PREGUNTAS_REFLEXION, type PasoId } from "@/lib/contenido";
@@ -152,10 +153,10 @@ function Ensayo({ id, l, edades }: { id: PasoId; l: Leccion; edades: FranjaEdad[
           <p className="rounded-lg bg-amatista-suave p-5">{l.explicacion_virtud}</p>
         </Seccion>
         <Seccion titulo="Para el juego cooperativo">
-          <Checklist texto={l.dinamica_materiales} vacio="Este juego no necesita materiales." />
+          <ChecklistMateriales items={materialesManualidad(l.dinamica_materiales).map(suavizar)} vacio="Este juego no necesita materiales." />
         </Seccion>
         <Seccion titulo="Para la manualidad">
-          <Checklist texto={l.manualidad_materiales} vacio="Esta manualidad no necesita materiales." />
+          <ChecklistMateriales items={materialesManualidad(l.manualidad_materiales).map(suavizar)} vacio="Esta manualidad no necesita materiales." />
         </Seccion>
         <Seccion titulo="Antes de la sesión">
           <Pautas items={["Reúne los materiales unos días antes y guárdalos en una bolsa.", "Prepara un ejemplo terminado para enseñarlo.", "Cuenta los peques que vendrán y prepara material de sobra."]} />
@@ -206,19 +207,17 @@ function Ensayo({ id, l, edades }: { id: PasoId; l: Leccion; edades: FranjaEdad[
   const m = enPasos(l.manualidad_pasos);
   return (
     <>
-      {l.manualidad_materiales && (
-        <Seccion titulo="Materiales">
-          <ul className="list-inside list-disc rounded-lg bg-esmeralda-suave p-4 text-sm">{materialesManualidad(l.manualidad_materiales).map((t) => <li key={t}>{suavizar(t)}</li>)}</ul>
-        </Seccion>
-      )}
-      <Seccion titulo="Manualidad base · Paso a paso">
-        <Pautas items={m.pasos} />
-      </Seccion>
       {l.manualidad_refuerzo && (
         <Seccion titulo="Cómo refuerza la cualidad">
           <p className="rounded-lg bg-amatista-suave p-4 text-sm">{suavizar(l.manualidad_refuerzo)}</p>
         </Seccion>
       )}
+      <Seccion titulo="Materiales">
+        <ChecklistMateriales items={materialesManualidad(l.manualidad_materiales).map(suavizar)} vacio="Esta manualidad no necesita materiales." />
+      </Seccion>
+      <Seccion titulo="Manualidad base · Paso a paso">
+        <Pautas items={m.pasos} />
+      </Seccion>
       <Seccion titulo="¿Quieres otra idea?">
         <ManualidadConCuenta key={`${l.numero}-${edades.join("-")}`} virtud={l.cualidad} explicacion={l.explicacion_virtud} leccion={l.numero} edades={edades} base={`${l.manualidad_pasos ?? ""} Cómo refuerza: ${l.manualidad_refuerzo ?? ""}`} />
       </Seccion>
@@ -229,39 +228,6 @@ function Ensayo({ id, l, edades }: { id: PasoId; l: Leccion; edades: FranjaEdad[
 function ManualidadConCuenta(props: { virtud: string; explicacion: string | null; leccion: number; edades: FranjaEdad[]; base: string }) {
   const { uid } = useAcceso();
   return uid ? <ManualidadIA {...props} /> : <PedirCuenta motivo="Entra para crear y guardar tus ideas de manualidades. La manualidad de la sesión está disponible sin cuenta." />;
-}
-
-function Checklist({ texto, vacio }: { texto: string | null; vacio: string }) {
-  const items = materialesManualidad(texto).map(suavizar);
-  const [marcados, setMarcados] = useState<Set<number>>(new Set());
-  if (!items.length) return <p className="rounded-lg bg-ambar-suave p-4 text-sm">{vacio}</p>;
-  const toggle = (i: number) =>
-    setMarcados((s) => {
-      const n = new Set(s);
-      if (n.has(i)) n.delete(i);
-      else n.add(i);
-      return n;
-    });
-  return (
-    <div>
-      <ul className="space-y-2">
-        {items.map((t, i) => {
-          const hecho = marcados.has(i);
-          return (
-            <li key={i}>
-              <button onClick={() => toggle(i)} aria-pressed={hecho} className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left text-sm shadow-card transition-colors ${hecho ? "bg-esmeralda-suave" : "bg-card"}`}>
-                <span className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${hecho ? "border-esmeralda bg-esmeralda text-primary-foreground" : "border-border bg-card"}`}>
-                  {hecho && <Check className="size-4" strokeWidth={3} />}
-                </span>
-                <span className={hecho ? "text-muted-foreground line-through" : ""}>{t}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="mt-2 text-xs text-muted-foreground">{marcados.size}/{items.length} listos · toca cada material cuando lo tengas</p>
-    </div>
-  );
 }
 
 function Escuchar({ texto }: { texto: string | null }) {

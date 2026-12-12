@@ -4,6 +4,7 @@ import { Heart, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAcceso } from "@/components/gemas/Acceso";
+import { ChecklistMateriales } from "@/components/gemas/ChecklistMateriales";
 import { idearManualidad } from "@/lib/manualidad.functions";
 import type { IdeaManualidad } from "@/lib/manualidad";
 import { FRANJAS, type FranjaEdad } from "@/lib/familia";
@@ -18,7 +19,7 @@ function Ficha({ idea, accion }: { idea: IdeaManualidad; accion: React.ReactNode
       </div>
       <p className="mt-3 rounded-lg bg-amatista-suave p-4 text-sm"><span className="font-semibold">Cómo refuerza la cualidad: </span>{idea.como_refuerza}</p>
       <p className="mt-4 text-sm font-semibold">Materiales</p>
-      <ul className="mt-1 list-disc pl-5 text-sm">{idea.materiales.map((m) => <li key={m}>{m}</li>)}</ul>
+      <ChecklistMateriales items={idea.materiales} vacio="Esta idea no necesita materiales." />
       <p className="mt-4 text-sm font-semibold">Paso a paso</p>
       <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm">{idea.pasos.map((p) => <li key={p}>{p}</li>)}</ol>
     </article>
