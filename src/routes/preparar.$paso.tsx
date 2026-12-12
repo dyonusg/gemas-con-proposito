@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
+import { historiasParaEdades } from "@/lib/historias";
+import { materialesManualidad } from "@/lib/manualidad";
 import { ArrowLeft, ArrowRight, Volume2, ExternalLink, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { prepararCaminoPublico } from "@/lib/invitado";
@@ -12,7 +14,7 @@ import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Sh
 import { PASOS, RUHI, PREGUNTAS_REFLEXION, type PasoId } from "@/lib/contenido";
 import { useLeccion, type Leccion } from "@/lib/leccion";
 import { enPasos, suavizar, registrarPasoHecho } from "@/lib/camino";
-import { adaptacionEdades, PARA_CASA, textosPaso } from "@/lib/familia";
+import { adaptacionEdades, PARA_CASA, textosPaso, type FranjaEdad } from "@/lib/familia";
 import { actualizar, hoy, nuevoId, useGemas } from "@/lib/store";
 
 export const Route = createFileRoute("/preparar/$paso")({
@@ -84,14 +86,14 @@ function Preparar() {
       <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">{paso.titulo}</h1>
       <p className="text-sm text-muted-foreground">{paso.descripcion}</p>
       <SelectorLeccion etiqueta="Cualidad de esta sesión" />
-      {familia && (paso.id === "historia" || paso.id === "manualidad") && <EdadesEnCasa />}
+      {(paso.id === "historia" || paso.id === "manualidad") && <EdadesEnCasa />}
       {familia && (paso.id === "historia" || paso.id === "manualidad") && adaptacion.length > 0 && (
         <section className="mt-5 rounded-lg border-2 border-rubi bg-rubi-suave p-4" aria-label="Adaptación para tus peques">
           <p className="text-xs font-bold uppercase tracking-wider text-rubi">Adaptación para tus peques</p>
           <ul className="mt-2 space-y-1 text-sm">{adaptacion.map((a) => <li key={a.franja}><strong>{a.franja}:</strong> {a.texto}</li>)}</ul>
         </section>
       )}
-      {leccion ? <Ensayo key={`${paso.id}-${leccion.numero}`} id={paso.id} l={leccion} /> : <p className="mt-6 text-sm text-muted-foreground">Cargando la sesión…</p>}
+      {leccion ? <Ensayo key={`${paso.id}-${leccion.numero}`} id={paso.id} l={leccion} edades={e.grupoCasa?.edades ?? []} /> : <p className="mt-6 text-sm text-muted-foreground">Cargando la sesión…</p>}
       {familia && (
         <Seccion titulo="Para hacerlo en casa">
           <ul className="space-y-2 rounded-lg bg-rubi-suave p-4 text-sm">{PARA_CASA[paso.id].map((c) => <li key={c}>• {c}</li>)}</ul>
@@ -115,7 +117,7 @@ function Preparar() {
       <a href={leccion?.historia_url ?? RUHI} target="_blank" rel="noreferrer" className="mt-5 flex items-center justify-between rounded-lg border-2 border-border bg-card p-4 text-sm font-bold">
         Material original de la sesión <ExternalLink className="size-4" />
       </a>
-      <p className="mt-2 text-xs text-muted-foreground">La historia completa está en el material oficial; aquí solo tienes el resumen.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Las historias de esta sesión son originales de Gemas y se muestran completas según las edades elegidas. El enlace lleva al material de referencia de la sesión.</p>
 
       {!esMentor && (
       <div className="mt-7 rounded-lg bg-card p-5 text-center shadow-card">
@@ -142,7 +144,7 @@ function Preparar() {
   );
 }
 
-function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
+function Ensayo({ id, l, edades }: { id: PasoId; l: Leccion; edades: FranjaEdad[] }) {
   if (id === "materiales")
     return (
       <>
@@ -177,17 +179,19 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
   if (id === "historia")
     return (
       <>
-        <Seccion titulo="Historia" extra={<Escuchar texto={l.historia_resumen} />}>
-          <p className="rounded-lg bg-esmeralda-suave p-5">{l.historia_resumen}</p>
-          {l.historia_autor && <p className="mt-3 text-sm"><span className="font-bold">Autor y obra:</span> {l.historia_autor}</p>}
-          {l.historia_url && (
-            <a href={l.historia_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-bold underline">
-              Leer la historia completa en la fuente original <ExternalLink className="size-4" />
-            </a>
-          )}
-        </Seccion>
+        {!edades.length && <p className="mt-5 text-sm text-muted-foreground">Sin edades indicadas, te mostramos la historia de 7–8 años. Marca una o varias franjas para ver sus versiones.</p>}
+        {historiasParaEdades(l.historias_edades, edades).map((h) => (
+          <Seccion key={h.franja} titulo={`${h.titulo} · ${h.franja}`} extra={<Escuchar texto={h.texto} />}>
+            <article aria-label={`Historia para ${h.franja}`} className="rounded-lg bg-esmeralda-suave p-5">
+              <p className="text-xs font-bold text-muted-foreground">Historia original de Gemas · Lectura: {h.lectura}</p>
+              <p className="mt-3 whitespace-pre-line">{h.texto}</p>
+              <p className="mt-4 font-semibold">Para pensar juntos</p>
+              <p className="mt-1">{h.pregunta}</p>
+            </article>
+          </Seccion>
+        ))}
         <Seccion titulo="Pautas para contarla">
-          <Pautas items={["Léela entera dos veces en casa y cuéntala en voz alta una vez.", "No hace falta memorizarla: cuéntala con tus palabras.", "Mira a los peques a los ojos y haz pausas en los momentos clave.", "Si te quedas en blanco, respira y vuelve al resumen."]} />
+          <Pautas items={["Léela entera dos veces en casa y cuéntala en voz alta una vez.", "No hace falta memorizarla: cuéntala con tus palabras.", "Mira a los peques a los ojos y haz pausas en los momentos clave.", "Si te quedas en blanco, respira y retoma la historia."]} />
         </Seccion>
       </>
     );
@@ -204,10 +208,10 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
     <>
       {l.manualidad_materiales && (
         <Seccion titulo="Materiales">
-          <p className="rounded-lg bg-esmeralda-suave p-4 text-sm">{suavizar(l.manualidad_materiales)}</p>
+          <ul className="list-inside list-disc rounded-lg bg-esmeralda-suave p-4 text-sm">{materialesManualidad(l.manualidad_materiales).map((t) => <li key={t}>{suavizar(t)}</li>)}</ul>
         </Seccion>
       )}
-      <Seccion titulo="La manualidad paso a paso">
+      <Seccion titulo="Manualidad base · Paso a paso">
         <Pautas items={m.pasos} />
       </Seccion>
       {l.manualidad_refuerzo && (
@@ -216,22 +220,19 @@ function Ensayo({ id, l }: { id: PasoId; l: Leccion }) {
         </Seccion>
       )}
       <Seccion titulo="¿Quieres otra idea?">
-        <ManualidadConCuenta virtud={l.cualidad} explicacion={l.explicacion_virtud} leccion={l.numero} />
+        <ManualidadConCuenta key={`${l.numero}-${edades.join("-")}`} virtud={l.cualidad} explicacion={l.explicacion_virtud} leccion={l.numero} edades={edades} base={`${l.manualidad_pasos ?? ""} Cómo refuerza: ${l.manualidad_refuerzo ?? ""}`} />
       </Seccion>
     </>
   );
 }
 
-function ManualidadConCuenta(props: { virtud: string; explicacion: string | null; leccion: number }) {
+function ManualidadConCuenta(props: { virtud: string; explicacion: string | null; leccion: number; edades: FranjaEdad[]; base: string }) {
   const { uid } = useAcceso();
   return uid ? <ManualidadIA {...props} /> : <PedirCuenta motivo="Entra para crear y guardar tus ideas de manualidades. La manualidad de la sesión está disponible sin cuenta." />;
 }
 
 function Checklist({ texto, vacio }: { texto: string | null; vacio: string }) {
-  const items = (texto ?? "")
-    .split(/[,;]/)
-    .map((t) => suavizar(t.trim().replace(/\.$/, "")))
-    .filter(Boolean);
+  const items = materialesManualidad(texto).map(suavizar);
   const [marcados, setMarcados] = useState<Set<number>>(new Set());
   if (!items.length) return <p className="rounded-lg bg-ambar-suave p-4 text-sm">{vacio}</p>;
   const toggle = (i: number) =>

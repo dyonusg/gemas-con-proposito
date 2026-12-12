@@ -155,6 +155,7 @@ export type Database = {
           historia_donde: string | null
           historia_resumen: string | null
           historia_url: string | null
+          historias_edades: Json | null
           juego: string | null
           manualidad_materiales: string | null
           manualidad_pasos: string | null
@@ -186,6 +187,7 @@ export type Database = {
           historia_donde?: string | null
           historia_resumen?: string | null
           historia_url?: string | null
+          historias_edades?: Json | null
           juego?: string | null
           manualidad_materiales?: string | null
           manualidad_pasos?: string | null
@@ -216,6 +218,7 @@ export type Database = {
           historia_donde?: string | null
           historia_resumen?: string | null
           historia_url?: string | null
+          historias_edades?: Json | null
           juego?: string | null
           manualidad_materiales?: string | null
           manualidad_pasos?: string | null

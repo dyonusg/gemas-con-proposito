@@ -134,6 +134,13 @@
       "when": 1797036997625,
       "tag": "0018_pasos_confirmacion_propia",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797041198987,
+      "tag": "0019_historias_originales_por_edad",
+      "breakpoints": true
     }
   ]
 }

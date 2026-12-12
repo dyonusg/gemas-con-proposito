@@ -33,7 +33,7 @@ use the editor.
 - All lesson virtue pickers reuse `SelectorVirtud` and its short editorial purposes, so selection stays consistent across the path, gems, cards and mentor lessons.
 - `/` is the public purpose-led home; account actions link to `/auth` or `/perfil` without automatic redirects, keeping the welcome accessible while private screens remain gated.
 - `src/lib/store.ts` is an in-memory session view; `estados_usuario` persists owner-scoped state and legacy unscoped device state is never imported into accounts.
-- Session content (24 sessions) lives in the `lecciones` table (prayers in `oraciones`/`lecciones.oracion*` are deprecated and never shown), loaded from the owner's spreadsheet; full Ruhí stories stay linked (`historia_url`), not reproduced, because rights are not cleared.
+- Session content (24 sessions) lives in the `lecciones` table (prayers in `oraciones`/`lecciones.oracion*` are deprecated and never shown), loaded from the owner's spreadsheet; Gemas stories use `historias_edades`/`historiasParaEdades`; Ruhí stays linked.
 - `src/lib/nube.ts` hydrates only the authenticated owner's Cloud state and serializes saves; linked mentors/companions read only authorized progress and shared notes, never the private snapshot.
 - Path logic (next step, counts) lives in `src/lib/camino.ts` with tests beside it.
 - Profile submission and private-screen gating reuse `puedeAccederPorEdad`; age-13 access also requires verified family acceptance, never a checkbox. Keep it blocked until the family-email flow is connected.
@@ -59,3 +59,5 @@ use the editor.
 - Public "en casa" links store the intent via `src/lib/intencion.ts` (sessionStorage) and `/elegir-camino` only preselects it when `caminosDisponibles` allows it, preserving the choice through email access without changing age rules.
 - `/empezar`, `/camino` and `/preparar/$paso` are public client-only views; `/grupo-casa` redirects to the family path; `prepararCaminoPublico` validates and hydrates signed-in owners, while guests keep temporary per-quality progress in memory only. All private screens and server actions retain their authentication and RLS checks.
 - `necesitaCuentaParaPaso` gates guest completion when two steps remain; saving reflections/crafts and family sharing require verified accounts. Only the current guest quality's in-memory progress is carried into the same tab's verified account after profile eligibility, never legacy device state.
+
+- AI crafts receive ages and base; `esIdea` requires reinforcement. Both official material views use `materialesManualidad` for consistent parsing.

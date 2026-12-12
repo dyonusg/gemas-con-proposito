@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAcceso } from "@/components/gemas/Acceso";
 import { idearManualidad } from "@/lib/manualidad.functions";
 import type { IdeaManualidad } from "@/lib/manualidad";
+import { FRANJAS, type FranjaEdad } from "@/lib/familia";
 
 type Guardada = IdeaManualidad & { id: string; virtud: string };
 
@@ -24,7 +25,7 @@ function Ficha({ idea, accion }: { idea: IdeaManualidad; accion: React.ReactNode
   );
 }
 
-export function ManualidadIA({ virtud, explicacion, leccion }: { virtud: string; explicacion: string | null; leccion: number }) {
+export function ManualidadIA({ virtud, explicacion, leccion, edades = [], base }: { virtud: string; explicacion: string | null; leccion: number; edades?: FranjaEdad[]; base?: string }) {
   const { uid } = useAcceso();
   const idear = useServerFn(idearManualidad);
   const [idea, setIdea] = useState<IdeaManualidad | null>(null);
@@ -42,7 +43,7 @@ export function ManualidadIA({ virtud, explicacion, leccion }: { virtud: string;
   const pedir = async () => {
     setCargando(true); setError("");
     try {
-      const r = await idear({ data: { virtud, explicacion: explicacion ?? undefined, evitar: vistas } });
+      const r = await idear({ data: { virtud, ...(explicacion ? { explicacion } : {}), edades, ...(base ? { base } : {}), evitar: vistas } });
       if ("error" in r) setError(r.error);
       else { setIdea(r.idea); setVistas((v) => [...v, r.idea.titulo].slice(-20)); }
     } catch { setError("No hemos podido crear una idea. Prueba otra vez."); }
@@ -75,7 +76,7 @@ export function ManualidadIA({ virtud, explicacion, leccion }: { virtud: string;
       <Button variant="esmeralda" className="w-full" disabled={cargando} onClick={() => void pedir()}>
         <Sparkles />{cargando ? "Pensando una manualidad…" : idea ? "Otra idea de manualidad" : "Dame una idea de manualidad"}
       </Button>
-      <p className="text-xs text-muted-foreground">Ideas creadas con inteligencia artificial. Revísalas antes de la sesión y adáptalas a tu grupo.</p>
+      <p className="text-xs text-muted-foreground">La manualidad de la sesión es la base. Esta alternativa con IA se adapta {edades.length ? `a ${FRANJAS.filter((f) => edades.includes(f.id)).map((f) => f.label).join(" y ")}` : "a las tres franjas de edad"} y explica cómo refuerza la cualidad. Revísala antes de hacerla con los peques.</p>
       {error && <p role="alert" className="rounded-lg bg-ambar-suave p-3 text-sm">{error}</p>}
       {idea && <Ficha idea={idea} accion={
         <Button variant={megusta ? "rubi" : "outline"} size="sm" aria-pressed={megusta} onClick={() => void alternar(idea)}>
