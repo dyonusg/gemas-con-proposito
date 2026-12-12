@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AVISO_CONTACTOS } from "@/lib/familia";
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,17 +26,18 @@ function TarjetaPage() {
   const e = useGemas();
   const l = useLeccion(e.leccionActual);
   const L = { virtud: l?.cualidad ?? "", cita: l?.cita ?? "", cancion: l?.cancion_titulo ?? "", idea: l?.actividad_familia ?? "" };
+  const familia = e.camino === "familia";
   const [mensaje, setMensaje] = useState("");
   const [enviada, setEnviada] = useState(false);
   const [copiada, setCopiada] = useState(false);
 
   const enviar = async () => {
     const texto = [
-      `✨ Esta semana en el grupo: ${L.virtud}`,
+      `✨ ${familia ? "Esta semana en casa" : "Esta semana en el grupo"}: ${L.virtud}`,
       `“${L.cita}”`,
       `🎵 Canción: ${L.cancion}`,
       `💡 Idea para casa: ${L.idea}`,
-      ...(mensaje.trim() ? [`💌 Mensaje del facilitador: ${mensaje.trim()}`] : []),
+      ...(mensaje.trim() ? [`💌 ${familia ? "Mensaje" : "Mensaje del facilitador"}: ${mensaje.trim()}`] : []),
       "— Enviado desde Gemas",
     ].join("\n");
     actualizar((s) => ({
@@ -67,7 +69,7 @@ function TarjetaPage() {
         <div className="p-5">
           <div className="flex items-center gap-2">
             <img src={isotipo.url} alt="" className="size-8" />
-            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Esta semana en el grupo</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{familia ? "Esta semana en casa" : "Esta semana en el grupo"}</p>
           </div>
           <h2 className="mt-2 text-2xl font-semibold">{L.virtud}</h2>
           <p className="mt-2 text-sm italic">{L.cita}</p>
@@ -82,7 +84,8 @@ function TarjetaPage() {
           {copiada ? "No se pudo abrir el compartir, pero la tarjeta está copiada: pégala donde quieras." : "¡Tarjeta lista! Elige a quién enviarla desde tu móvil."}
         </p>
       )}
-      <Button size="lg" className="mt-4 w-full" onClick={enviar}><Send /> Enviar</Button>
+      <Button size="lg" className={`mt-4 w-full ${familia ? "bg-rubi text-blanco hover:bg-rubi/90" : ""}`} onClick={enviar}><Send /> {familia ? "Compartir con las familias" : "Enviar"}</Button>
+      {familia && <p className="mt-2 text-center text-xs text-muted-foreground">Se abre el menú de compartir de tu móvil (WhatsApp, correo…). {AVISO_CONTACTOS}</p>}
 
       <Seccion titulo="Tarjetas enviadas">
         {e.tarjetas.length === 0 ? (

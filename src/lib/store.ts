@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { PasoId } from "./contenido";
+import type { GrupoCasa } from "./familia";
 
 // Solo memoria durante la sesión; el estado persistente pertenece al usuario en Cloud.
 export type RegistroPaso = { dirigido: boolean; fecha?: string; confirmado?: boolean | undefined; reconocimiento?: string | undefined; por?: "mentor" | "propio" | undefined };
@@ -18,6 +19,8 @@ export type Estado = {
   consentimiento: boolean;
   avisoPermisoVisto: boolean;
   avisoCaminoVisto: boolean;
+  grupoCasa: GrupoCasa | null;
+  grupoCasaVisto: boolean;
   camino: "servir" | "familia" | "mentor" | null;
   pareja: string;
   leccionActual: number;
@@ -38,6 +41,8 @@ export const ESTADO_INICIAL: Estado = {
   consentimiento: false,
   avisoPermisoVisto: false,
   avisoCaminoVisto: false,
+  grupoCasa: null,
+  grupoCasaVisto: false,
   camino: null,
   pareja: "",
   leccionActual: 1,

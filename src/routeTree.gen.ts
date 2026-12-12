@@ -27,6 +27,7 @@ import { Route as AuthenticatedCierreRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedElegirCaminoRouteImport } from './routes/_authenticated/elegir-camino'
 import { Route as AuthenticatedEquipoRouteImport } from './routes/_authenticated/equipo'
 import { Route as AuthenticatedGemasRouteImport } from './routes/_authenticated/gemas'
+import { Route as AuthenticatedGrupoCasaRouteImport } from './routes/_authenticated/grupo-casa'
 import { Route as AuthenticatedGuardarRouteImport } from './routes/_authenticated/guardar'
 import { Route as AuthenticatedLeccionesRouteImport } from './routes/_authenticated/lecciones'
 import { Route as AuthenticatedMentorRouteImport } from './routes/_authenticated/mentor'
@@ -128,6 +129,11 @@ const AuthenticatedGemasRoute = AuthenticatedGemasRouteImport.update({
   path: '/gemas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedGrupoCasaRoute = AuthenticatedGrupoCasaRouteImport.update({
+  id: '/grupo-casa',
+  path: '/grupo-casa',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedGuardarRoute = AuthenticatedGuardarRouteImport.update({
   id: '/guardar',
   path: '/guardar',
@@ -200,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/equipo': typeof AuthenticatedEquipoRoute
   '/gemas': typeof AuthenticatedGemasRoute
+  '/grupo-casa': typeof AuthenticatedGrupoCasaRoute
   '/guardar': typeof AuthenticatedGuardarRoute
   '/lecciones': typeof AuthenticatedLeccionesRoute
   '/mentor': typeof AuthenticatedMentorRoute
@@ -229,6 +236,7 @@ export interface FileRoutesByTo {
   '/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/equipo': typeof AuthenticatedEquipoRoute
   '/gemas': typeof AuthenticatedGemasRoute
+  '/grupo-casa': typeof AuthenticatedGrupoCasaRoute
   '/guardar': typeof AuthenticatedGuardarRoute
   '/lecciones': typeof AuthenticatedLeccionesRoute
   '/mentor': typeof AuthenticatedMentorRoute
@@ -260,6 +268,7 @@ export interface FileRoutesById {
   '/_authenticated/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/_authenticated/equipo': typeof AuthenticatedEquipoRoute
   '/_authenticated/gemas': typeof AuthenticatedGemasRoute
+  '/_authenticated/grupo-casa': typeof AuthenticatedGrupoCasaRoute
   '/_authenticated/guardar': typeof AuthenticatedGuardarRoute
   '/_authenticated/lecciones': typeof AuthenticatedLeccionesRoute
   '/_authenticated/mentor': typeof AuthenticatedMentorRoute
@@ -291,6 +300,7 @@ export interface FileRouteTypes {
     | '/elegir-camino'
     | '/equipo'
     | '/gemas'
+    | '/grupo-casa'
     | '/guardar'
     | '/lecciones'
     | '/mentor'
@@ -320,6 +330,7 @@ export interface FileRouteTypes {
     | '/elegir-camino'
     | '/equipo'
     | '/gemas'
+    | '/grupo-casa'
     | '/guardar'
     | '/lecciones'
     | '/mentor'
@@ -350,6 +361,7 @@ export interface FileRouteTypes {
     | '/_authenticated/elegir-camino'
     | '/_authenticated/equipo'
     | '/_authenticated/gemas'
+    | '/_authenticated/grupo-casa'
     | '/_authenticated/guardar'
     | '/_authenticated/lecciones'
     | '/_authenticated/mentor'
@@ -508,6 +520,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGemasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grupo-casa': {
+      id: '/_authenticated/grupo-casa'
+      path: '/grupo-casa'
+      fullPath: '/grupo-casa'
+      preLoaderRoute: typeof AuthenticatedGrupoCasaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/guardar': {
       id: '/_authenticated/guardar'
       path: '/guardar'
@@ -588,6 +607,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedElegirCaminoRoute: typeof AuthenticatedElegirCaminoRoute
   AuthenticatedEquipoRoute: typeof AuthenticatedEquipoRoute
   AuthenticatedGemasRoute: typeof AuthenticatedGemasRoute
+  AuthenticatedGrupoCasaRoute: typeof AuthenticatedGrupoCasaRoute
   AuthenticatedGuardarRoute: typeof AuthenticatedGuardarRoute
   AuthenticatedLeccionesRoute: typeof AuthenticatedLeccionesRoute
   AuthenticatedMentorRoute: typeof AuthenticatedMentorRoute
@@ -604,6 +624,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedElegirCaminoRoute: AuthenticatedElegirCaminoRoute,
   AuthenticatedEquipoRoute: AuthenticatedEquipoRoute,
   AuthenticatedGemasRoute: AuthenticatedGemasRoute,
+  AuthenticatedGrupoCasaRoute: AuthenticatedGrupoCasaRoute,
   AuthenticatedGuardarRoute: AuthenticatedGuardarRoute,
   AuthenticatedLeccionesRoute: AuthenticatedLeccionesRoute,
   AuthenticatedMentorRoute: AuthenticatedMentorRoute,

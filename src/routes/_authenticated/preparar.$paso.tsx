@@ -7,6 +7,7 @@ import { Shell, Seccion, Destello, SelectorLeccion } from "@/components/gemas/Sh
 import { PASOS, RUHI, PREGUNTAS_REFLEXION, type PasoId } from "@/lib/contenido";
 import { useLeccion, type Leccion } from "@/lib/leccion";
 import { enPasos, suavizar, registrarPasoHecho } from "@/lib/camino";
+import { adaptacionEdades, PARA_CASA, textosPaso } from "@/lib/familia";
 import { actualizar, hoy, nuevoId, useGemas } from "@/lib/store";
 
 export const Route = createFileRoute("/_authenticated/preparar/$paso")({
@@ -57,6 +58,9 @@ function Preparar() {
     actualizar((s) => ({ ...s, pasos: { ...s.pasos, [paso.id]: registrarPasoHecho(Boolean(s.mentorCodigo), hoy()) } }));
 
   const esMentor = e.tipo === "mentor";
+  const familia = e.camino === "familia";
+  const adaptacion = adaptacionEdades(e.grupoCasa?.edades ?? [], paso.id);
+  const textos = textosPaso(familia, paso.id === "materiales");
   const volverA = esMentor ? "/lecciones" : "/camino";
 
   return (
@@ -68,7 +72,18 @@ function Preparar() {
       <h1 className="mt-2 text-[32px] font-semibold leading-[38px]">{paso.titulo}</h1>
       <p className="text-sm text-muted-foreground">{paso.descripcion}</p>
       <SelectorLeccion etiqueta="Cualidad de esta sesión" />
+      {familia && adaptacion.length > 0 && (
+        <section className="mt-5 rounded-lg border-2 border-rubi bg-rubi-suave p-4" aria-label="Adaptación para tus peques">
+          <p className="text-xs font-bold uppercase tracking-wider text-rubi">Adaptación para tus peques</p>
+          <ul className="mt-2 space-y-1 text-sm">{adaptacion.map((a) => <li key={a.franja}><strong>{a.franja}:</strong> {a.texto}</li>)}</ul>
+        </section>
+      )}
       {leccion ? <Ensayo key={`${paso.id}-${leccion.numero}`} id={paso.id} l={leccion} /> : <p className="mt-6 text-sm text-muted-foreground">Cargando la sesión…</p>}
+      {familia && (
+        <Seccion titulo="Para hacerlo en casa">
+          <ul className="space-y-2 rounded-lg bg-rubi-suave p-4 text-sm">{PARA_CASA[paso.id].map((c) => <li key={c}>• {c}</li>)}</ul>
+        </Seccion>
+      )}
 
       <div className="mt-5 rounded-lg bg-amatista-suave p-4">
         <p className="text-xs font-bold uppercase tracking-wider text-amatista">{esMentor ? "Mis observaciones e ideas" : "Antes de la sesión · Mis gemas"}</p>
@@ -94,17 +109,17 @@ function Preparar() {
         {registro?.dirigido ? (
           <>
             <Destello className="mx-auto size-8 animate-pop" />
-            <p className="mt-2 font-display text-xl font-bold">{paso.id === "materiales" ? "¡Materiales listos!" : "¡Lo has dirigido!"}</p>
+            <p className="mt-2 font-display text-xl font-bold">{textos.hecho}</p>
             {registro.confirmado && registro.por !== "propio" ? <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-ambar-suave px-3 py-1 text-sm font-bold"><Destello className="size-4" /> Confirmado por tu mentor</p> : registro.confirmado ? <p className="text-sm text-muted-foreground">Cuenta para tu camino.</p> : <p className="text-sm text-muted-foreground">Pendiente de tu mentor.</p>}
             <div className="mt-4 flex flex-col gap-2">
               <Button asChild variant="esmeralda"><Link to="/gemas">Anotar un momento con los peques</Link></Button>
-              <Button asChild variant="soft"><Link to="/tarjeta">Crear la tarjeta para las familias</Link></Button>
+              <Button asChild variant="soft"><Link to="/tarjeta">{familia ? "Compartir la tarjeta con las familias de sus amigos" : "Crear la tarjeta para las familias"}</Link></Button>
             </div>
           </>
         ) : (
           <>
-            <p className="font-display text-xl font-bold">{paso.id === "materiales" ? "¿Ya tienes los materiales?" : "¿Ya lo has dirigido en la sesión?"}</p>
-            <Button size="lg" className="mt-3 w-full" onClick={marcar}>{e.mentorCodigo ? (paso.id === "materiales" ? "Sí, los tengo listos" : "Sí, lo he dirigido") : "Lo he hecho"}</Button>
+            <p className="font-display text-xl font-bold">{textos.pregunta}</p>
+            <Button size="lg" className="mt-3 w-full" onClick={marcar}>{e.mentorCodigo ? textos.boton : "Lo he hecho"}</Button>
           </>
         )}
       </div>

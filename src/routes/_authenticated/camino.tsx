@@ -6,6 +6,8 @@ import { PASOS } from "@/lib/contenido";
 import { useGemas } from "@/lib/store";
 import { siguientePaso, contarDirigidos, textoEstadoPaso } from "@/lib/camino";
 import { TuCompania } from "@/components/gemas/TuCompania";
+import { useLeccion } from "@/lib/leccion";
+import { NIVELES_FAMILIA } from "@/lib/familia";
 
 export const Route = createFileRoute("/_authenticated/camino")({
   head: () => ({
@@ -22,6 +24,52 @@ export const Route = createFileRoute("/_authenticated/camino")({
 });
 
 function Camino() {
+  const e = useGemas();
+  if (e.camino === "familia") return <InicioFamilia />;
+  return <CaminoServir />;
+}
+
+function InicioFamilia() {
+  const e = useGemas();
+  const l = useLeccion(e.leccionActual);
+  const sig = siguientePaso(e.pasos);
+  const total = contarDirigidos(e.pasos);
+  const nivel = total === 0 ? 0 : total < PASOS.length ? 1 : 2;
+  return (
+    <Shell>
+      <p className="mt-2 text-sm font-bold text-muted-foreground">¡Hola, {e.alias ?? "familia"}!</p>
+      <h1 className="text-[32px] font-semibold leading-[38px]">{e.grupoCasa?.nombre || "Tu grupo en casa"}</h1>
+      <SelectorLeccion />
+      <section className="mt-5 overflow-hidden rounded-lg bg-rubi-suave shadow-card" aria-labelledby="gema-semana">
+        <div className="h-2 bg-rubi" />
+        <div className="p-5">
+          <p id="gema-semana" className="text-xs font-bold uppercase tracking-wider text-rubi">La gema de esta semana</p>
+          <h2 className="mt-1 text-2xl font-semibold">{l?.cualidad ?? "…"}</h2>
+          {l?.actividad_familia && <p className="mt-2 text-sm"><strong>Idea para casa:</strong> {l.actividad_familia}</p>}
+        </div>
+      </section>
+      <section className="mt-5 rounded-lg bg-mina p-5 text-perla shadow-card">
+        <p className="text-xs font-bold uppercase tracking-wider text-ambar">Tu próxima sesión en casa</p>
+        <h2 className="mt-1 text-2xl font-semibold">{sig ? `Sesión ${e.leccionActual}: ${l?.cualidad ?? ""}` : "¡Ciclo completado!"}</h2>
+        <p className="mt-1 text-sm text-perla/80">{total}/{PASOS.length} momentos vividos. Cita, canción, historia, juego cooperativo y manualidad.</p>
+        <Button asChild className="mt-4"><Link to="/preparar/$paso" params={{ paso: sig ?? "materiales" }}>Preparar la sesión</Link></Button>
+      </section>
+      <TuCompania />
+      <Seccion titulo="Tu camino en casa">
+        <ol className="space-y-2">
+          {NIVELES_FAMILIA.map((n, i) => (
+            <li key={n.nombre} className={`rounded-lg p-3 text-sm ${i === nivel ? "bg-rubi-suave ring-2 ring-rubi" : "bg-card"}`}><strong>{i + 1} · {n.nombre}</strong><span className="block text-muted-foreground">{n.texto}</span></li>
+          ))}
+        </ol>
+      </Seccion>
+      <Link to="/grupo-casa" className="mt-5 flex items-center justify-between rounded-lg border-2 border-dashed border-border bg-card p-4 text-sm">
+        <span><strong>Tu grupo en casa</strong> · Edades y día habitual.</span><span className="font-bold text-rubi">Editar</span>
+      </Link>
+    </Shell>
+  );
+}
+
+function CaminoServir() {
   const e = useGemas();
   const sig = siguientePaso(e.pasos);
   const pasoSig = PASOS.find((p) => p.id === sig);
