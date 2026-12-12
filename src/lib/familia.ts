@@ -35,7 +35,7 @@ export function adaptacionEdades(edades: FranjaEdad[], paso: PasoId): { franja: 
 }
 
 export const PARA_CASA: Record<PasoId, string[]> = {
-  materiales: ["Calcula unos 45 minutos para la sesión entera.", "Un rincón despejado del salón o la mesa de la cocina basta.", "Pide a un hermano mayor que te ayude a reunir los materiales."],
+  materiales: ["Calcula entre 45 minutos y una hora para la sesión entera.", "Un rincón despejado del salón o la mesa de la cocina basta.", "Pide a un hermano mayor que te ayude a reunir los materiales."],
   cita: ["Bastan 5 minutos.", "Sentaos en círculo en el suelo o en el sofá.", "Un hermano mayor puede leerla en voz alta."],
   cancion: ["Unos 5 minutos; repetidla al final si apetece.", "Dejad sitio para moverse.", "Los mayores pueden llevar el ritmo con palmas."],
   historia: ["Unos 10 minutos.", "Un sitio cómodo y sin pantallas cerca.", "Un hermano mayor puede hacer las voces de los personajes."],

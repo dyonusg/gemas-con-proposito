@@ -52,7 +52,7 @@ export function PorQueExiste() {
       <div className="mx-auto max-w-5xl px-6 md:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2>Cada peque es una mina llena de gemas</h2>
-          <p className="text-entradilla mt-3">La bondad, la paciencia, la generosidad, la veracidad… Esas gemas no brillan solas: hace falta alguien que se anime a acompañarlas. Gemas existe para que cualquier persona pueda dar ese paso, y no lo dé sola.</p>
+          <p className="text-entradilla mt-3">La bondad, la paciencia, la generosidad, la veracidad… Esas gemas no brillan solas: hace falta alguien que se anime a acompañarlas. Gemas existe para que cualquier persona pueda dar ese paso, por su cuenta o acompañada.</p>
         </div>
         <h3 className="mt-10 text-center">Cada sesión enciende tres brillos</h3>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
@@ -114,7 +114,7 @@ export function AsiEsUnaSesion() {
     <section id="sesion" className="scroll-mt-20 bg-card py-14">
       <div className="mx-auto max-w-6xl px-6 md:px-8">
         <h2 className="text-center">Así es una sesión</h2>
-        <p className="text-entradilla mx-auto mt-3 max-w-xl text-center text-pizarra">Cada sesión gira en torno a una sola cualidad y dura alrededor de una hora.</p>
+        <p className="text-entradilla mx-auto mt-3 max-w-xl text-center text-pizarra">Cada sesión gira en torno a una sola cualidad y dura entre 45 minutos y una hora.</p>
         <ol className="mt-10 grid gap-4 md:grid-cols-5">
           {PASOS_SESION.map((p, i) => (
             <li key={p.titulo} className="rounded-lg border border-border bg-background p-5">

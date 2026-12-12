@@ -73,7 +73,7 @@ function Familias() {
             <li key={texto} className="flex items-start gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-full bg-rubi-suave text-rubi"><I className="size-5" /></span><span className="pt-2">{texto}</span></li>
           ))}
         </ul>
-        <p className="mt-4 text-pizarra">Cada sesión dura alrededor de una hora y gira en torno a una sola cualidad.</p>
+        <p className="mt-4 text-pizarra">Cada sesión dura entre 45 minutos y una hora y gira en torno a una sola cualidad.</p>
       </section>
       <section className="mt-10 rounded-lg bg-rubi-suave p-6">
         <h2>Por qué puedes estar tranquila o tranquilo</h2>

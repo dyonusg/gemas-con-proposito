@@ -15,7 +15,7 @@ export const Route = createFileRoute("/privacidad")({
 const DATOS = [
   ["Correo electrónico", "Crear tu cuenta y permitirte entrar con un código de un solo uso.", "Ejecución del servicio que solicitas (art. 6.1.b RGPD)."],
   ["Alias", "Identificarte dentro de la app sin usar tu nombre real.", "Ejecución del servicio (art. 6.1.b RGPD)."],
-  ["Fecha de nacimiento", `Comprobar que tienes al menos ${MIN_AGE} años y saber si se necesita el consentimiento en papel de tu familia.`, "Cumplimiento de una obligación legal (art. 6.1.c RGPD y art. 7 LOPDGDD)."],
+  ["Fecha de nacimiento", `Comprobar que tienes al menos ${MIN_AGE} años y saber si se necesita el consentimiento de tu familia.`, "Cumplimiento de una obligación legal (art. 6.1.c RGPD y art. 7 LOPDGDD)."],
   ["Reflexiones personales", "Guardar lo que escribes para que puedas volver a leerlo. Solo las ve tu mentor si decides compartirlas.", "Consentimiento (art. 6.1.a RGPD), que puedes retirar borrándolas."],
   ["Vínculo con un mentor o compañero de camino", "Solo si decides tenerlo: permitir que la persona que te acompaña vea tus avances.", "Consentimiento (art. 6.1.a RGPD), al introducir su código."],
   ["Tu camino (servir, familia o mentor)", "Para adaptar la app a cómo acompañas a los peques.", "Ejecución del servicio (art. 6.1.b RGPD)."],
@@ -43,7 +43,7 @@ function Privacidad() {
       <Apartado titulo="Menores de edad">
         <p>La edad mínima para crear una cuenta es de {MIN_AGE} años. Con 13 años, necesitamos el consentimiento de tu madre, tu padre o la persona que ejerce la patria potestad o tutela antes de activar tu cuenta. Una casilla marcada por ti no sustituye ese consentimiento.</p>
         <p>El proceso de consentimiento por correo todavía no está habilitado: por ahora, el acceso con 13 años permanece bloqueado y no recogemos el correo de tu familia. Cuando esté habilitado, de la persona que consienta guardaremos únicamente su correo y la fecha del consentimiento. Podrá retirarlo cuando quiera escribiendo a <a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a>.</p>
-        <p>En España, a partir de los 14 años una persona puede consentir por sí misma el tratamiento de sus datos (art. 7 LOPDGDD). Para menores de 18 años se mantiene el consentimiento en papel de su familia. Si tienes menos de 16 años, también necesitas su permiso para acompañar a niñas y niños.</p>
+        <p>En España, a partir de los 14 años una persona puede consentir por sí misma el tratamiento de sus datos (art. 7 LOPDGDD). Si tienes menos de 16 años, también necesitas su permiso para acompañar a niñas y niños.</p>
       </Apartado>
       <Apartado titulo="Tus derechos">
         <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a className="underline" href={mailtoContacto()}>{EMAIL_CONTACTO}</a>. Si consideras que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (<a className="underline" href="https://www.aepd.es" target="_blank" rel="noreferrer">www.aepd.es</a>).</p>

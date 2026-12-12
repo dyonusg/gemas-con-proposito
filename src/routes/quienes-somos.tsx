@@ -27,7 +27,7 @@ function QuienesSomos() {
     <PaginaLegal titulo="Quiénes somos" entradilla="Gemas es un proyecto educativo e independiente. Lo esencial es gratis para siempre para familias y para quien empieza, sin publicidad y sin vender datos. Acompañamos a personas que quieren crear espacios donde niñas y niños de 5 a 11 años descubren y cultivan sus cualidades.">
       <div className="rounded-lg bg-esmeralda-suave p-6">
         <Apartado titulo="Nuestro propósito">
-          <p className="text-entradilla">Que más niñas y niños descubran y cultiven lo mejor que llevan dentro, gracias a personas que se animaron a acompañarlos y no lo hicieron solas.</p>
+          <p className="text-entradilla">Que más niñas y niños descubran y cultiven lo mejor que llevan dentro, gracias a personas que se animaron a acompañarlos, por su cuenta o con alguien al lado.</p>
         </Apartado>
       </div>
       <Apartado titulo="Por qué «Gemas»">

@@ -1,4 +1,5 @@
 # Tareas actuales
+- [x] Ajustar solo los textos de compañía, consentimiento familiar y duración de la sesión según el adjunto.
 - [x] Quitar las etiquetas iniciales de la portada y comprobar móvil y escritorio.
 - [x] Limitar el camino sin cuenta a la primera cualidad y pedir entrar por correo para las demás.
 - [x] Actualizar las 24 sesiones y las 72 historias por edad desde el archivo de la propietaria.
