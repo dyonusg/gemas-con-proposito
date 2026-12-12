@@ -4,11 +4,12 @@ import { useState } from "react";
 import { CalendarIcon } from "lucide-react";
 import { Shell } from "@/components/gemas/Shell";
 import { ElegirRol } from "@/components/gemas/ElegirRol";
+import { ElegirCamino } from "@/components/gemas/ElegirCamino";
 import { FechaNacimiento, MESES } from "@/components/gemas/FechaNacimiento";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { actualizar, useGemas } from "@/lib/store";
-import { edad, esMenor, esCodigoMentor, cumpleEdadMinima, puedeAccederPorEdad, textoEdadMinima, CONSENTIMIENTO_NO_DISPONIBLE } from "@/lib/camino";
+import { edad, esMenor, esCodigoMentor, cumpleEdadMinima, puedeAccederPorEdad, caminosDisponibles, type CaminoId, textoEdadMinima, CONSENTIMIENTO_NO_DISPONIBLE } from "@/lib/camino";
 import { aliasValido } from "@/lib/cuenta";
 import { esperarGuardado } from "@/lib/nube";
 export const Route = createFileRoute("/_authenticated/perfil")({
@@ -20,6 +21,9 @@ function Perfil() {
   const [tipo, setTipo] = useState(e.tipo ?? "formacion"); const [consiente, setConsiente] = useState(e.consentimiento);
   const [calendario, setCalendario] = useState(false); const [aviso, setAviso] = useState(""); const [ocupado, setOcupado] = useState(false);
   const [mentor, setMentor] = useState(e.mentorCodigo); const [codigo, setCodigo] = useState("");
+  const [camino, setCamino] = useState<CaminoId | null>(e.camino);
+  const opcionesCamino = caminosDisponibles(nacimiento);
+  const caminoGuardado = camino && opcionesCamino.includes(camino) ? camino : e.camino ? "servir" : null;
   const pideCodigo = tipo === "mentor" && e.tipo !== "mentor";
   const menor = nacimiento ? esMenor(nacimiento) : false;
   const [ano, mes, dia] = nacimiento.split("-").map(Number);
@@ -31,17 +35,18 @@ function Perfil() {
       const { data: disponible, error } = await supabase.rpc("alias_disponible", { _alias: alias });
       if (error) throw error;
       if (!disponible) { setAviso("Este alias ya está en uso. Elige otro, por favor."); return; }
-      const { error: perfilError } = await supabase.from("profiles").update({ alias: alias.trim(), alias_normalizado: alias.trim().toLowerCase(), fecha_nacimiento: nacimiento, consentimiento_papel: menor && consiente, mentor_id: tipo !== "mentor" && mentor.trim() && mentor.trim() !== uid ? mentor.trim() : null }).eq("id", uid);
+      const { error: perfilError } = await supabase.from("profiles").update({ alias: alias.trim(), alias_normalizado: alias.trim().toLowerCase(), fecha_nacimiento: nacimiento, consentimiento_papel: menor && consiente, ...(caminoGuardado ? { camino: caminoGuardado } : {}), mentor_id: tipo !== "mentor" && mentor.trim() && mentor.trim() !== uid ? mentor.trim() : null }).eq("id", uid);
       if (perfilError) { setAviso(perfilError.code === "23505" ? "Este alias ya está en uso. Elige otro, por favor." : "No se pudo guardar el perfil. Inténtalo de nuevo."); return; }
       if (pideCodigo) { const { error: codError } = await supabase.rpc("canjear_codigo_mentor", { _codigo: codigo }); if (codError) { setAviso("Ese código de mentor no es válido, ya se usó o está reservado para otro correo. Pídele uno nuevo a la administración."); return; } }
       const { error: rolError } = await supabase.rpc("elegir_tipo", { _tipo: tipo === "mentor" ? "mentor" : "colaborador" }); if (rolError) throw rolError;
-      actualizar((s) => ({ ...s, alias: alias.trim(), fechaNacimiento: nacimiento, consentimiento: menor && consiente, tipo, mentorCodigo: mentor.trim() }));
-      await esperarGuardado(); await navigate({ to: tipo === "mentor" ? "/mentor" : "/camino" });
+      actualizar((s) => ({ ...s, alias: alias.trim(), fechaNacimiento: nacimiento, consentimiento: menor && consiente, tipo, mentorCodigo: mentor.trim(), camino: caminoGuardado }));
+      await esperarGuardado(); await navigate({ to: !caminoGuardado ? "/elegir-camino" : tipo === "mentor" ? "/mentor" : "/camino" });
     } catch { setAviso("No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."); }
     finally { setOcupado(false); }
   };
   return <Shell nav={Boolean(e.alias && e.fechaNacimiento && puedeAccederPorEdad(e.fechaNacimiento, e.consentimiento))}><h1 className="mt-5 text-3xl font-semibold">Tu perfil</h1>
     <form className="mt-5 space-y-4" onSubmit={guardar}>
+      {e.camino && <fieldset><legend className="text-base font-bold">Tu camino con los peques</legend><div className="mt-3"><ElegirCamino opciones={opcionesCamino} valor={caminoGuardado} onChange={setCamino} /></div></fieldset>}
       <ElegirRol valor={tipo} onChange={setTipo} />
       <label className="block text-sm font-bold">Elige un alias<input required minLength={2} maxLength={20} value={alias} onChange={(ev) => setAlias(ev.target.value)} placeholder="Por ejemplo: Rayo" className="mt-1 w-full rounded-xl border-2 border-input bg-card p-3 font-normal" /></label>
       <p className="text-xs text-muted-foreground">Único en Gemas. No uses tu nombre completo.</p>

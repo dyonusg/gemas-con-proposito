@@ -16,6 +16,8 @@ export type Estado = {
   fechaNacimiento: string | null;
   consentimiento: boolean;
   avisoPermisoVisto: boolean;
+  avisoCaminoVisto: boolean;
+  camino: "servir" | "familia" | "mentor" | null;
   pareja: string;
   leccionActual: number;
   pasos: Partial<Record<PasoId, RegistroPaso>>;
@@ -33,6 +35,8 @@ export const ESTADO_INICIAL: Estado = {
   fechaNacimiento: null,
   consentimiento: false,
   avisoPermisoVisto: false,
+  avisoCaminoVisto: false,
+  camino: null,
   pareja: "Estrella",
   leccionActual: 1,
   pasos: {},

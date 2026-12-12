@@ -87,3 +87,12 @@ export function navPara(tipo: TipoUsuario | null) {
     : (["/", "/camino", "/gemas", "/tarjeta", "/cierre"] as const);
 }
 export const esCodigoMentor = (c: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.trim());
+
+/** Los caminos con los que se puede acompañar a los peques. */
+export type CaminoId = "servir" | "familia" | "mentor";
+export const AVISO_CAMINO_NUEVO = "Ahora también puedes usar Gemas en casa con tus peques. Puedes cambiar tu camino en tu perfil.";
+/** «En casa» solo para mayores de edad. */
+export function caminosDisponibles(fechaNacimiento: string, hoy: Date = new Date()): CaminoId[] {
+  const adulta = Boolean(fechaNacimiento) && !Number.isNaN(edad(fechaNacimiento, hoy)) && !esMenor(fechaNacimiento, hoy);
+  return adulta ? ["servir", "familia", "mentor"] : ["servir", "mentor"];
+}

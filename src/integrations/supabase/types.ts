@@ -347,6 +347,7 @@ export type Database = {
         Row: {
           alias: string
           alias_normalizado: string | null
+          camino: string | null
           companero_id: string | null
           consentimiento_papel: boolean
           created_at: string
@@ -359,6 +360,7 @@ export type Database = {
         Insert: {
           alias?: string
           alias_normalizado?: string | null
+          camino?: string | null
           companero_id?: string | null
           consentimiento_papel?: boolean
           created_at?: string
@@ -370,6 +372,7 @@ export type Database = {
         Update: {
           alias?: string
           alias_normalizado?: string | null
+          camino?: string | null
           companero_id?: string | null
           consentimiento_papel?: boolean
           created_at?: string

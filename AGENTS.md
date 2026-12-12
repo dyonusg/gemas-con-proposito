@@ -53,3 +53,4 @@ use the editor.
 - The public contact address comes from `EMAIL_CONTACTO` and `mailtoContacto` in `src/lib/contacto.ts`; screens that show or link it read it there so a pending email marker can never come back.
 - Only technical cookies/storage are used, so there is no cookie banner; adding any non-essential tracker requires a reject-by-default banner first.
 - AI craft ideas come from `idearManualidad` (src/lib/manualidad.functions.ts, auth-required, Lovable AI Gateway, strict JSON validated by `esIdea`); liked crafts live in `manualidades_guardadas`, owner-only via RLS, written from the browser client.
+- The profile's `camino` (servir/familia/mentor) is chosen on `/elegir-camino` after the profile and is editable in Tu perfil; options come from `caminosDisponibles` (familia only 18+, also enforced by a DB trigger). It is separate from the mentor role, which still needs a code. The one-time novelty notice uses owner-scoped `avisoCaminoVisto`.

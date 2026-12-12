@@ -24,6 +24,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCaminoRouteImport } from './routes/_authenticated/camino'
 import { Route as AuthenticatedCierreRouteImport } from './routes/_authenticated/cierre'
+import { Route as AuthenticatedElegirCaminoRouteImport } from './routes/_authenticated/elegir-camino'
 import { Route as AuthenticatedEquipoRouteImport } from './routes/_authenticated/equipo'
 import { Route as AuthenticatedGemasRouteImport } from './routes/_authenticated/gemas'
 import { Route as AuthenticatedGuardarRouteImport } from './routes/_authenticated/guardar'
@@ -111,6 +112,12 @@ const AuthenticatedCierreRoute = AuthenticatedCierreRouteImport.update({
   path: '/cierre',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedElegirCaminoRoute =
+  AuthenticatedElegirCaminoRouteImport.update({
+    id: '/elegir-camino',
+    path: '/elegir-camino',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEquipoRoute = AuthenticatedEquipoRouteImport.update({
   id: '/equipo',
   path: '/equipo',
@@ -190,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/camino': typeof AuthenticatedCaminoRoute
   '/cierre': typeof AuthenticatedCierreRoute
+  '/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/equipo': typeof AuthenticatedEquipoRoute
   '/gemas': typeof AuthenticatedGemasRoute
   '/guardar': typeof AuthenticatedGuardarRoute
@@ -218,6 +226,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/camino': typeof AuthenticatedCaminoRoute
   '/cierre': typeof AuthenticatedCierreRoute
+  '/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/equipo': typeof AuthenticatedEquipoRoute
   '/gemas': typeof AuthenticatedGemasRoute
   '/guardar': typeof AuthenticatedGuardarRoute
@@ -248,6 +257,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/camino': typeof AuthenticatedCaminoRoute
   '/_authenticated/cierre': typeof AuthenticatedCierreRoute
+  '/_authenticated/elegir-camino': typeof AuthenticatedElegirCaminoRoute
   '/_authenticated/equipo': typeof AuthenticatedEquipoRoute
   '/_authenticated/gemas': typeof AuthenticatedGemasRoute
   '/_authenticated/guardar': typeof AuthenticatedGuardarRoute
@@ -278,6 +288,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/camino'
     | '/cierre'
+    | '/elegir-camino'
     | '/equipo'
     | '/gemas'
     | '/guardar'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/camino'
     | '/cierre'
+    | '/elegir-camino'
     | '/equipo'
     | '/gemas'
     | '/guardar'
@@ -335,6 +347,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/camino'
     | '/_authenticated/cierre'
+    | '/_authenticated/elegir-camino'
     | '/_authenticated/equipo'
     | '/_authenticated/gemas'
     | '/_authenticated/guardar'
@@ -474,6 +487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCierreRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/elegir-camino': {
+      id: '/_authenticated/elegir-camino'
+      path: '/elegir-camino'
+      fullPath: '/elegir-camino'
+      preLoaderRoute: typeof AuthenticatedElegirCaminoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/equipo': {
       id: '/_authenticated/equipo'
       path: '/equipo'
@@ -565,6 +585,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedCaminoRoute: typeof AuthenticatedCaminoRoute
   AuthenticatedCierreRoute: typeof AuthenticatedCierreRoute
+  AuthenticatedElegirCaminoRoute: typeof AuthenticatedElegirCaminoRoute
   AuthenticatedEquipoRoute: typeof AuthenticatedEquipoRoute
   AuthenticatedGemasRoute: typeof AuthenticatedGemasRoute
   AuthenticatedGuardarRoute: typeof AuthenticatedGuardarRoute
@@ -580,6 +601,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedCaminoRoute: AuthenticatedCaminoRoute,
   AuthenticatedCierreRoute: AuthenticatedCierreRoute,
+  AuthenticatedElegirCaminoRoute: AuthenticatedElegirCaminoRoute,
   AuthenticatedEquipoRoute: AuthenticatedEquipoRoute,
   AuthenticatedGemasRoute: AuthenticatedGemasRoute,
   AuthenticatedGuardarRoute: AuthenticatedGuardarRoute,

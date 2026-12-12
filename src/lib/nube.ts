@@ -66,6 +66,7 @@ export async function sincronizar(uid: string) {
       alias: perfil.data?.alias_normalizado ? perfil.data.alias : null,
       fechaNacimiento: perfil.data?.fecha_nacimiento ?? null,
       consentimiento: perfil.data?.consentimiento_papel ?? false,
+      camino: (perfil.data?.camino as Estado["camino"]) ?? null,
       tipo: roles.data?.some((r) => r.role === "mentor") ? "mentor" : "formacion",
       mentorCodigo: perfil.data?.mentor_id ?? "",
       pasos: progreso, pasosPareja: snapshot.pasosPareja ?? {},

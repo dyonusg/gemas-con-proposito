@@ -120,6 +120,13 @@
       "when": 1797015132582,
       "tag": "0016_actualizar_lecciones_hoja_4",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797036852692,
+      "tag": "0017_perfil_camino",
+      "breakpoints": true
     }
   ]
 }
