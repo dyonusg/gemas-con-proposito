@@ -7,7 +7,7 @@ export const GEMAS: { id: string; nombre: string; color: ColorGema; frase: strin
   { id: "alegria", nombre: "Alegría", color: "ambar", frase: "Tu energía se contagia y los grupos saben a fiesta.", desbloqueo: "Comparte tu primera canción con los peques" },
   { id: "generosidad", nombre: "Generosidad", color: "amatista", frase: "Das lo mejor de ti y no esperas nada a cambio.", desbloqueo: "Ofrece tu ayuda a alguien para preparar o vivir una sesión" },
   { id: "veracidad", nombre: "Veracidad", color: "turquesa", frase: "Tus palabras siembran confianza donde llegan.", desbloqueo: "Escribe tu primera reflexión con sinceridad, tal como te sentiste" },
-  { id: "valentia", nombre: "Valentía", color: "coral", frase: "Te lanzas aunque los nervios estén ahí.", desbloqueo: "Dirige tu primera dinámica delante del grupo" },
+  { id: "valentia", nombre: "Valentía", color: "coral", frase: "Te lanzas aunque los nervios estén ahí.", desbloqueo: "Vive tu primera sesión, en un grupo o en casa" },
   { id: "bondad", nombre: "Bondad", color: "ambar", frase: "Tus gestos pequeñitos hacen cosas enormes.", desbloqueo: "Envía tu primera tarjeta a una familia" },
   { id: "gratitud", nombre: "Gratitud", color: "amatista", frase: "Encuentras lo bueno incluso en los días normales.", desbloqueo: "Da las gracias a alguien que te ha ayudado a preparar una sesión" },
   { id: "empatia", nombre: "Empatía", color: "coral", frase: "Sabes leer lo que sienten los demás.", desbloqueo: "Escucha a alguien del grupo cuando algo no salió bien" },

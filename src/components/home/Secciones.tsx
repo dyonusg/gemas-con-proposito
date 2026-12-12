@@ -97,7 +97,7 @@ export function Rutas({ destino }: { destino: string }) {
           );
         })}
       </ul>
-      <p className="text-nota mt-6 text-center text-pizarra">Puedes empezar en un campus de verano o de invierno, o en tu barrio con el apoyo de un mentor.</p>
+      <p className="text-nota mt-6 text-center text-pizarra">Puedes empezar en un campus, en tu barrio o en casa con tus peques, por tu cuenta o acompañado.</p>
     </section>
   );
 }

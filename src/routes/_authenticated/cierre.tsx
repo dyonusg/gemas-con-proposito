@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/cierre")({
 
 const PREGUNTAS: { key: keyof Omit<Encuesta, "comentario">; texto: string; opciones: string[] }[] = [
   { key: "sentimiento", texto: "¿Cómo te has sentido sirviendo?", opciones: ["Muy bien", "Bien", "Regular", "Mal"] },
-  { key: "acompanado", texto: "¿Has servido solo o acompañado?", opciones: ["Con mi compañero de camino", "Con mi mentor", "Bastante solo"] },
+  { key: "acompanado", texto: "¿Has servido solo o acompañado?", opciones: ["Con mi compañero de camino", "Con mi mentor", "Por mi cuenta"] },
   { key: "seguir", texto: "¿Quieres seguir sirviendo durante el curso?", opciones: ["Sí, con mi compañero de camino", "Sí", "No lo sé", "Ahora no"] },
 ];
 
@@ -42,11 +42,16 @@ function Cierre() {
         <>
           <div className="mt-5 rounded-lg bg-mina p-5 text-perla shadow-card">
             <Destello className="size-8" />
-            {quiereSeguir ? (
+            {quiereSeguir && e.camino === "familia" ? (
+              <>
+                <h2 className="mt-2 text-2xl font-semibold">Seguid brillando en casa</h2>
+                <p className="mt-1 text-sm text-perla/80">Tu próxima sesión en casa te espera en «Tu camino». Si algún día quieres servir también en un grupo, escríbenos y te ayudamos.</p>
+              </>
+            ) : quiereSeguir ? (
               <>
                 <h2 className="mt-2 text-2xl font-semibold">Te va a escribir tu coordinador</h2>
                 <p className="mt-1 text-sm text-perla/80">
-                  Tu mentor o el equipo de Gemas avisará al coordinador de tu zona. Te invitará en persona a servir en un grupo cerca de casa{e.encuesta.seguir.includes("compañero") ? ", junto a tu compañero de camino si es posible" : ""}.
+                  Tu mentor, si lo tienes, o el equipo de Gemas avisará al coordinador de tu zona. Te invitará en persona a servir en un grupo cerca de casa{e.encuesta.seguir.includes("compañero") ? ", junto a tu compañero de camino si es posible" : ""}.
                 </p>
               </>
             ) : (

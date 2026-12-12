@@ -8,7 +8,7 @@ const CORREO = "mailto:hola@gemasconproposito.com?subject=Centro%20fundador%20Ge
 
 const REGALO: { icono: LucideIcon; titulo: string; texto: string }[] = [
   { icono: BookOpen, titulo: "Sesiones listas", texto: "24 sesiones, cada una con su cita, canción, historia, juego y manualidad, adaptadas por edades." },
-  { icono: Compass, titulo: "Un camino para tu equipo", texto: "Quien empieza avanza paso a paso, en pareja y con un mentor. Nadie se queda solo." },
+  { icono: Compass, titulo: "Un camino para tu equipo", texto: "Quien empieza avanza paso a paso, a su ritmo y, si quiere, con un compañero de camino o un mentor." },
   { icono: LayoutDashboard, titulo: "Coordinación sencilla", texto: "Un panel para asignar sesiones y ver cómo avanza cada grupo, sin datos de niñas y niños." },
   { icono: HeartHandshake, titulo: "Las familias, dentro", texto: "Cada semana, las familias reciben la gema trabajada y una idea para casa." },
 ];
